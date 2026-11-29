@@ -28,6 +28,25 @@
 <footer>استاد درس: دکتر آقایی · گردآورنده: خانم رشیدی · توسعه‌دهنده: امیر لطفی‌فر<br>این درس‌نامه خلاصهٔ تعاملی جزوهٔ کلاس است و جایگزین جزوه یا منبع رسمی نیست؛ ارزیابی دقیق حسی-حرکتی را فرد آموزش‌دیده انجام می‌دهد.</footer>
 
 <script src="assets/js/Learning-Disorders-Animated-Lesson-1.js"></script>
-<script src="assets/js/Learning-Disorders-Animated-Lesson-2.js"></script>
+<script>
+/* RES-LAYER: mind maps + image flashcards + downloads (data from the course folder) */
+function loadMod(src){var g=/mindmap/.test(src)?'LDMindMap':'LDCards';return new Promise(function(res,rej){if(window[g])return res();var s=document.createElement('script');s.src=src;s.onload=function(){res()};s.onerror=rej;document.head.appendChild(s)})}
+window.fillMap=function(sec,i){const p=$('[data-p="3"]',sec);if(p.dataset.done)return;p.dataset.done='1';
+ p.innerHTML=`<div class="lab"><h3>نقشهٔ ذهنی متحرک جلسهٔ ${fa(i+1)}</h3><p class="d">روی هر شاخه بزنید تا باز و بسته شود. «حالت مرور» برگ‌ها را محو می‌کند تا از حافظه بگویید. برای جابه‌جایی و بزرگ‌نمایی کامل، «تمام‌صفحه» را بزنید. (محتوا: نقشه‌های ذهنی دکتر آقایی)</p><div class="mmhost"><div class="mm-wait">در حال بارگذاری نقشه…</div></div><div class="row"><a class="btn" target="_blank" rel="noopener" href="Learning-Disorders-MindMaps.html#s${i+1}">باز کردن در صفحهٔ جدا ↗</a><a class="btn" target="_blank" rel="noopener" href="ld-resources/mindmaps-s1-9.pdf">PDF نقشه‌ها ↗</a></div></div><div class="lab"><h3>فلش‌کارت‌های این جلسه</h3><p class="d">کارت را بزنید تا پاسخ نمایان شود؛ «حالت مرور تک‌کارتی» کارت‌ها را یکی‌یکی می‌پرسد. روی گوشی با کشیدن افقی بین کارت‌ها بروید.</p><div class="icg"></div></div>`;
+ loadMod('ld-modules/ld-mindmap.js').then(function(){LDMindMap.mount($('.mmhost',p),{data:'ld-data/mindmap.json',session:i+1})}).catch(function(){$('.mmhost',p).textContent='بارگذاری نقشه ناموفق بود'});
+ loadMod('ld-modules/ld-cards.js').then(function(){LDCards.mount($('.icg',p),{session:i+1})}).catch(function(){$('.icg',p).textContent='بارگذاری کارت‌ها ناموفق بود'})};
+(()=>{
+ /* global flashcards section (native text cards) */
+ const fc=$('#fcs');
+ fc.insertAdjacentHTML('beforebegin',`<section class="finale" id="icards"><h2>🃏 فلش‌کارت‌های دکتر آقایی</h2><p class="lead">۷۷ فلش‌کارت متنی و متحرک؛ فیلتر جلسه، حالت مرور تک‌کارتی و ذخیرهٔ «بلدم».</p><div id="icb"></div></section>`);
+ const b=$('#icb');
+ let loaded=false;const boot=()=>{if(loaded)return;loaded=true;loadMod('ld-modules/ld-cards.js').then(function(){LDCards.mount(b,{session:0,chips:true})}).catch(function(){b.textContent='بارگذاری کارت‌ها ناموفق بود'})};
+ if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){boot();o.disconnect()}},{rootMargin:'600px'}).observe(b)}else boot();
+ const t=$('#toc a[href="#fcs"]');if(t)t.insertAdjacentHTML('beforebegin','<a href="#icards"><i>🃏</i><span>فلش‌کارت‌های دکتر آقایی</span></a>');
+ /* downloads bar in hero */
+ const cr=$('.hero .credits');
+ if(cr)cr.insertAdjacentHTML('afterend','<div class="res"><a href="Learning-Disorders-MindMaps.html">🗺️ نقشهٔ ذهنی تعاملی ۱–۹</a><a href="#icards">🃏 فلش‌کارت‌های دکتر آقایی</a><a href="ld-resources/illustrated-notes-s1-7.pdf" target="_blank" rel="noopener">📄 جزوهٔ تصویری ۱–۷</a><a href="ld-resources/illustrated-notes-s8-9.pdf" target="_blank" rel="noopener">📄 جزوهٔ تصویری ۸–۹</a><a href="ld-resources/mindmaps-s1-9.pdf" target="_blank" rel="noopener">📄 نقشه‌های ذهنی (PDF)</a></div>');
+})();
+</script>
 <script src="assets/js/lazy-fx.js"></script></body>
 </html>
