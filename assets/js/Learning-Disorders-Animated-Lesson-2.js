@@ -15,8 +15,21 @@ function cardGallery(box,flt){
   if(e.target.closest('.zb')){lightbox(`ld-cards/${id}-${el.classList.contains('flip')?'b':'f'}.webp`);return}
   el.classList.toggle('flip')};
  $('[data-only]',box).onchange=e=>{only=e.target.checked;draw()};draw()}
+function openMap(n){
+ let o=document.getElementById('mmx');
+ if(!o){o=document.createElement('div');o.id='mmx';o.setAttribute('role','dialog');o.setAttribute('aria-label','نقشهٔ ذهنی');
+  o.innerHTML='<header><b id="mmt"></b><a class="btn" id="mml" target="_blank" rel="noopener">تب جدید ↗</a><button class="btn p" id="mmc" type="button">✕ بستن</button></header><iframe title="نقشهٔ ذهنی"></iframe>';
+  document.body.appendChild(o);
+  const close=()=>{o.hidden=true;o.querySelector('iframe').src='about:blank';document.body.style.overflow=''};
+  o.querySelector('#mmc').onclick=close;o._close=close;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!o.hidden)close()})}
+ o.querySelector('#mmt').textContent='🗺️ نقشهٔ ذهنی جلسهٔ '+fa(n);
+ o.querySelector('#mml').href='Learning-Disorders-MindMaps.html#s'+n;
+ o.querySelector('iframe').src='Learning-Disorders-MindMaps.html#s'+n;
+ o.hidden=false;document.body.style.overflow='hidden'}
 window.fillMap=function(sec,i){const p=$('[data-p="3"]',sec);if(p.dataset.done)return;p.dataset.done='1';
- p.innerHTML=`<div class="lab"><h3>نقشهٔ ذهنی تعاملی جلسهٔ ${fa(i+1)}</h3><p class="d">روی گره‌ها بزنید تا باز و بسته شوند؛ با ＋/－ بزرگ‌نمایی کنید یا «تمام‌صفحه» را بزنید. (منبع: نقشه‌های ذهنی دکتر آقایی)</p><iframe class="mmf" loading="lazy" src="Learning-Disorders-MindMaps.html#s${i+1}" title="نقشهٔ ذهنی جلسهٔ ${fa(i+1)}"></iframe><div class="row"><a class="btn" target="_blank" rel="noopener" href="Learning-Disorders-MindMaps.html#s${i+1}">باز کردن در صفحهٔ کامل ↗</a></div></div><div class="lab"><h3>فلش‌کارت‌های تصویری این جلسه</h3><p class="d">کارت را بزنید تا برگردد؛ ✓ برای «بلدم» و 🔍 برای بزرگ‌نمایی.</p><div class="icg"></div></div>`;
+ p.innerHTML=`<div class="lab"><h3>نقشهٔ ذهنی تعاملی جلسهٔ ${fa(i+1)}</h3><p class="d">نقشه بزرگ است؛ برای خواندن راحت آن را در نمای تمام‌صفحه باز کنید (روی گوشی، گوشی را افقی بگیرید). منبع: نقشه‌های ذهنی دکتر آقایی.</p><div class="mmprev" role="button" tabindex="0"><span class="mmi">🗺️</span><b>باز کردن نقشهٔ ذهنی جلسهٔ ${fa(i+1)}</b><small>نمای تمام‌صفحه · بزرگ‌نمایی و جابه‌جایی</small></div><div class="row"><a class="btn" target="_blank" rel="noopener" href="Learning-Disorders-MindMaps.html#s${i+1}">باز کردن در تب جدید ↗</a><a class="btn" target="_blank" rel="noopener" href="ld-resources/mindmaps-s1-9.pdf">PDF نقشه‌ها ↗</a></div></div><div class="lab"><h3>فلش‌کارت‌های تصویری این جلسه</h3><p class="d">کارت را بزنید تا برگردد؛ ✓ برای «بلدم» و 🔍 برای بزرگ‌نمایی. روی گوشی با کشیدن افقی بین کارت‌ها بروید.</p><div class="icg"></div></div>`;
+ const pv=$('.mmprev',p);pv.onclick=()=>openMap(i+1);pv.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMap(i+1)}};
  cardGallery($('.icg',p),c=>c[1].includes(i+1))};
 (()=>{
  /* global gallery section */
