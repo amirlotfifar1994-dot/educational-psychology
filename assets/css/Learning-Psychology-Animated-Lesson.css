@@ -345,6 +345,15 @@ nav .n1{min-width:0}nav .n1 b{min-width:0;overflow:hidden;text-overflow:ellipsis
 .ro{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 /*END-RESP-FIX*/
 
+.kids{display:flex;flex-wrap:wrap;gap:6px;font-size:26px;margin:8px 0}.kid{transition:.5s}
+.soScene{min-height:130px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:12px;border-radius:16px;background:var(--card-s);border:1px solid var(--line)}
+.kc{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:42px}
+.bub{font-style:normal;font-size:13px;padding:6px 12px;border-radius:14px;background:var(--a1);color:#fff;animation:bubin .5s}
+@keyframes bubin{from{opacity:0;transform:scale(.6)}}
+.s7fig{width:100%;border-radius:14px;background:#fff;margin-top:12px}
+#ilSvg,#gzSvg{background:var(--card-s);border-radius:16px;border:1px solid var(--line)}
+#s7 input[type=range]{width:100%}
+
 /* ===== learning-lesson additions ===== */
 .btn.ok{background:#4ade8030!important;border-color:var(--good)!important}
 .btn.no{background:#ff6b8b30!important;border-color:var(--bad)!important}
