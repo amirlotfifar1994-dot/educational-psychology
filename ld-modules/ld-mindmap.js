@@ -217,8 +217,14 @@
         for (var d = 1; d < byD.length; d++) { off[d] = x; x += maxW[d] + 62; }
         mine.forEach(function (n) { n._x = dir > 0 ? off[n._vd] : -off[n._vd] - n._w; });
         var yy = 0;
-        (function placeN(n) { var k = kids(n); if (!k.length) { n._y = yy + n._h / 2; yy += n._h + 11; return; } k.forEach(placeN); n._y = (k[0]._y + k[k.length - 1]._y) / 2; });
-        var place = function (n) { var k = kids(n); if (!k.length) { n._y = yy + n._h / 2; yy += n._h + 11; return; } k.forEach(place); n._y = (k[0]._y + k[k.length - 1]._y) / 2; };
+        var shiftSub = function (n, dy) { n._y += dy; kids(n).forEach(function (c) { shiftSub(c, dy); }); };
+        var place = function (n) {
+          var k = kids(n); if (!k.length) { n._y = yy + n._h / 2; yy += n._h + 11; return; }
+          var start = yy; k.forEach(place);
+          var ext = yy - 11 - start;
+          if (ext < n._h) { var pad = (n._h - ext) / 2; k.forEach(function (c) { shiftSub(c, pad); }); yy += n._h - ext; }
+          n._y = (k[0]._y + k[k.length - 1]._y) / 2;
+        };
         arr.forEach(place);
         var y0 = Math.min.apply(null, mine.map(function (n) { return n._y - n._h / 2; })), y1 = Math.max.apply(null, mine.map(function (n) { return n._y + n._h / 2; }));
         var shift = (y0 + y1) / 2; mine.forEach(function (n) { n._y -= shift; });
