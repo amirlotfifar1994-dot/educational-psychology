@@ -202,6 +202,26 @@ footer{text-align:center;color:var(--muted);padding:30px 16px 50px;font-size:14p
 /*RESP-FIX*/
 @media(max-width:560px){.tabs button{padding:9px 11px;font-size:13px;flex:1 1 auto}nav.top .in{gap:6px;padding-inline:12px}nav.top b{font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis}nav.top input{min-width:0;flex:1 1 90px}}
 /*END-RESP-FIX*/
+
+/* ===== RES-LAYER: mind maps + image flashcards + downloads ===== */
+.res{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.res a{padding:7px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;transition:.25s}
+.res a:hover{border-color:var(--a2);color:var(--a2);transform:translateY(-2px)}
+.mmf{width:100%;height:560px;border:1px solid var(--line);border-radius:14px;background:#fff;display:block}
+.ic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:10px}
+.ic{position:relative;perspective:1100px;aspect-ratio:760/950;cursor:pointer}
+.ic>div{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.ic.flip>div{transform:rotateY(180deg)}
+.ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 12px 30px -16px #000a;border:1px solid var(--line);background:var(--card)}
+.ic img.bk{transform:rotateY(180deg)}
+.ic .tg{position:absolute;bottom:8px;right:8px;font-size:11px;padding:1px 10px;border-radius:99px;background:#000a;color:#fff;pointer-events:none;z-index:2}
+.ic .kb,.ic .zb{position:absolute;top:8px;width:30px;height:30px;border-radius:50%;background:#000a;color:#fff;font-size:14px;z-index:3;border:1px solid #fff4;transition:.2s}
+.ic .kb{left:8px}.ic .zb{left:44px}.ic .kb:hover,.ic .zb:hover{transform:scale(1.15)}
+.ic.got .kb{background:var(--good);color:#04210f}
+.ic.got img{outline:3px solid var(--good)}
+#lbx{position:fixed;inset:0;z-index:100;background:#000c;display:grid;place-items:center;cursor:zoom-out;padding:14px}
+#lbx img{max-width:min(96vw,760px);max-height:94vh;border-radius:14px;box-shadow:0 30px 80px #000}
+@media print{.res,.mmf,#icards{display:none!important}}
 </style>
 </head>
 <body>
@@ -771,12 +791,13 @@ function prog(){const n=read.length;$('#prog').textContent=`پیشرفت: ${fa(n
 S.forEach((s,i)=>{
  const labs=s.labs.filter(l=>LAB[l]&&LAB[l].t);
  main.insertAdjacentHTML('beforeend',`<section class="sess" id="s${i+1}" data-i="${i}" style="--ac:${AC[i]}"><div class="sbar"><div class="no">${fa(i+1)}</div><div><h2>${s.t}</h2><div class="meta"><span class="pill d">${s.d}</span><span class="pill">⏱ حدود ${fa(Math.max(3,Math.round(s.k.map(x=>x[1]).join('').length/700)))} دقیقه + آزمایشگاه</span>${s.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div></div></div><p class="lead">${s.l}</p>
- <div class="tabs"><button class="on" data-t="0">📖 درسنامه</button>${labs.length?`<button data-t="1">🔬 آزمایشگاه (${fa(labs.length)})</button>`:''}<button data-t="2">⚡ مرور سریع</button></div>
+ <div class="tabs"><button class="on" data-t="0">📖 درسنامه</button>${labs.length?`<button data-t="1">🔬 آزمایشگاه (${fa(labs.length)})</button>`:''}<button data-t="3">🗺️ نقشه و کارت</button><button data-t="2">⚡ مرور سریع</button></div>
  <div class="panel on" data-p="0">${s.k.map(([a,b],j)=>`<details class="k" id="k${i}-${j}"><summary>${a}</summary><div class="b">${b.startsWith('<')?b:'<p>'+b+'</p>'}</div></details>`).join('')}</div>
  <div class="panel" data-p="1"></div>
+ <div class="panel" data-p="3"></div>
  <div class="panel" data-p="2"><div class="card"><h4>نکته‌های کلیدی</h4>${li(s.rec)}</div><div class="row" style="margin-top:12px"><button class="btn p" data-read="${i}">${read.includes(i)?'✓ خوانده‌شد':'علامت‌گذاری به‌عنوان خوانده‌شده'}</button></div></div><div class="pn">${i>0?`<a href="#s${i}">→ ${S[i-1].t}</a>`:'<span></span>'}${i<S.length-1?`<a href="#s${i+2}">${S[i+1].t} ←</a>`:'<a href="#fcs">فلش‌کارت‌ها ←</a>'}</div></section>`);
  const sec=$('#s'+(i+1)),tabs=$$('.tabs button',sec),panels=$$('.panel',sec);let built=0;
- tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===b));panels.forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.t));if(b.dataset.t==='1'&&!built)buildLabs()});
+ tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.classList.toggle('on',x===b));panels.forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.t));if(b.dataset.t==='1'&&!built)buildLabs();if(b.dataset.t==='3'&&window.fillMap)fillMap(sec,i)});
  function buildLabs(){built=1;const p=$('[data-p="1"]',sec);labs.forEach(l=>{const d=document.createElement('div');d.className='lab';d.innerHTML=`<h3>${LAB[l].t}</h3><p class="d">${LAB[l].d}</p><div class="body"></div>`;p.appendChild(d);try{LAB[l].init($('.body',d))}catch(e){console.error(l,e)}})}
  sec._build=()=>{if(labs.length&&!built)buildLabs()};
  $('[data-read]',sec).onclick=function(){const k=+this.dataset.read,x=read.indexOf(k);if(x<0)read.push(k);else read.splice(x,1);sv('ldRead',JSON.stringify(read));this.textContent=read.includes(k)?'✓ خوانده‌شد':'علامت‌گذاری به‌عنوان خوانده‌شده';prog();if(read.length===S.length)confetti()}
@@ -932,6 +953,40 @@ addEventListener('scroll',()=>{const h=document.documentElement;$('#bar').style.
  (function f(){c.clearRect(0,0,W,H);const col=getComputedStyle(root).getPropertyValue('--a2');pts.forEach(p=>{if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}});
  for(let i=0;i<pts.length;i++){for(let j=i+1;j<pts.length;j++){const d=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);if(d<120){c.globalAlpha=(1-d/120)*.4;c.strokeStyle=col;c.beginPath();c.moveTo(pts[i].x,pts[i].y);c.lineTo(pts[j].x,pts[j].y);c.stroke()}}c.globalAlpha=.8;c.fillStyle=col;c.beginPath();c.arc(pts[i].x,pts[i].y,2,0,7);c.fill()}
  if(!still)requestAnimationFrame(f)})()})();
+</script>
+<script>
+/* RES-LAYER: mind maps + image flashcards + downloads (data from the course folder) */
+const ICARDS=[["a001",[1],"ارزیابی"],["a002",[1],"ارزیابی"],["a003",[1],"ارزیابی"],["a004",[1],"ارزیابی"],["a005",[1],"ارزیابی"],["a006",[1],"ارزیابی"],["a007",[1],"ارزیابی"],["a008",[2],"اسپسیفایر SID"],["a009",[2],"اسپسیفایر SID"],["a010",[2],"اسپسیفایر SID"],["a011",[2],"اسپسیفایر SID"],["a012",[2],"اسپسیفایر SID"],["a013",[2],"اسپسیفایر SID"],["a014",[2],"اسپسیفایر SID"],["a015",[2],"اسپسیفایر SID"],["a016",[2],"اسپسیفایر SID"],["a017",[2],"اسپسیفایر SID"],["a018",[3],"مداخله‌گر حرکت"],["a019",[3],"مداخله‌گر حرکت"],["a020",[3],"مداخله‌گر حرکت"],["a021",[3],"مداخله‌گر حرکت"],["a022",[3],"مداخله‌گر حرکت"],["a023",[3],"مداخله‌گر حرکت"],["a024",[3],"مداخله‌گر حرکت"],["a025",[3],"مداخله‌گر حرکت"],["a026",[4],"شناختی بالینی"],["a027",[4],"شناختی بالینی"],["a028",[4],"شناختی بالینی"],["a029",[4],"شناختی بالینی"],["a030",[4],"شناختی بالینی"],["a031",[5],"حسی DSM"],["a032",[5],"حسی DSM"],["a033",[5],"حسی DSM"],["a034",[5],"حسی DSM"],["a035",[5],"حسی DSM"],["a036",[5],"حسی DSM"],["a037",[6],"اکتسابی وکسلر"],["a038",[6],"اکتسابی وکسلر"],["a039",[6],"اکتسابی وکسلر"],["a040",[6],"اکتسابی وکسلر"],["a041",[6],"اکتسابی وکسلر"],["a042",[6],"اکتسابی وکسلر"],["a043",[6],"اکتسابی وکسلر"],["a044",[7],"پرورش شناختی"],["a045",[7],"پرورش شناختی"],["a046",[7],"پرورش شناختی"],["a047",[7],"پرورش شناختی"],["a048",[7],"پرورش شناختی"],["a049",[7],"پرورش شناختی"],["a050",[7],"پرورش شناختی"],["a051",[7],"پرورش شناختی"],["b001",[9],"پرسش پاسخ"],["b002",[9],"پرسش پاسخ"],["b003",[9],"پرسش پاسخ"],["b004",[9],"زیر۳سال"],["b005",[9],"زیر۳سال"],["b006",[9],"زیر۳سال"],["b007",[9],"زیر۳سال"],["b008",[9],"زیر۳سال"],["b009",[9],"زیر۳سال"],["b010",[9],"زیر۳سال"],["b011",[9],"زیر۳سال"],["b012",[9],"زیر۳سال"],["b013",[9],"زیر۳سال"],["b014",[9],"۳تا۶سال"],["b015",[9],"۳تا۶سال"],["b016",[9],"۳تا۶سال"],["b017",[9],"۳تا۶سال"],["b018",[9],"۳تا۶سال"],["b019",[9],"۳تا۶سال"],["b020",[8,9],"پرونده دنیا"],["b021",[8,9],"پرونده دنیا"],["b022",[8,9],"پرونده دنیا"],["b023",[8,9],"پرونده دنیا"],["b024",[8,9],"پرونده دنیا"],["b025",[8,9],"پرونده دنیا"],["b026",[8,9],"پرونده دنیا"]];
+function lightbox(src){let o=document.getElementById('lbx');if(!o){o=document.createElement('div');o.id='lbx';o.innerHTML='<img alt="">';o.onclick=()=>{o.hidden=true};document.body.appendChild(o);document.addEventListener('keydown',e=>{if(e.key==='Escape')o.hidden=true})}o.querySelector('img').src=src;o.hidden=false}
+function cardGallery(box,flt){
+ let known=[];try{known=JSON.parse(localStorage.getItem('ldIK')||'[]')}catch{}
+ let only=false;const items=ICARDS.filter(flt);
+ box.innerHTML='<div class="row"><span class="pill" data-n></span><label class="chip" style="cursor:pointer"><input type="checkbox" data-only> فقط بلد نبودن‌ها</label></div><div class="ic-grid"></div>';
+ const g=$('.ic-grid',box);
+ const draw=()=>{const L=items.filter(c=>!only||!known.includes(c[0]));
+  g.innerHTML=L.map(c=>`<div class="ic${known.includes(c[0])?' got':''}" data-id="${c[0]}"><div><img src="ld-cards/${c[0]}-f.webp" loading="lazy" alt="روی کارت"><img class="bk" src="ld-cards/${c[0]}-b.webp" loading="lazy" alt="پشت کارت"></div><span class="tg">${c[2]}</span><button class="kb" type="button" title="بلدم" aria-label="بلدم">✓</button><button class="zb" type="button" title="بزرگ‌نمایی" aria-label="بزرگ‌نمایی">🔍</button></div>`).join('');
+  $('[data-n]',box).textContent=`${fa(L.length)} از ${fa(items.length)} کارت · بلدم: ${fa(items.filter(c=>known.includes(c[0])).length)}`};
+ g.onclick=e=>{const el=e.target.closest('.ic');if(!el)return;const id=el.dataset.id;
+  if(e.target.closest('.kb')){const i=known.indexOf(id);i<0?known.push(id):known.splice(i,1);try{localStorage.setItem('ldIK',JSON.stringify(known))}catch{}draw();return}
+  if(e.target.closest('.zb')){lightbox(`ld-cards/${id}-${el.classList.contains('flip')?'b':'f'}.webp`);return}
+  el.classList.toggle('flip')};
+ $('[data-only]',box).onchange=e=>{only=e.target.checked;draw()};draw()}
+window.fillMap=function(sec,i){const p=$('[data-p="3"]',sec);if(p.dataset.done)return;p.dataset.done='1';
+ p.innerHTML=`<div class="lab"><h3>نقشهٔ ذهنی تعاملی جلسهٔ ${fa(i+1)}</h3><p class="d">روی گره‌ها بزنید تا باز و بسته شوند؛ با ＋/－ بزرگ‌نمایی کنید یا «تمام‌صفحه» را بزنید. (منبع: نقشه‌های ذهنی دکتر آقایی)</p><iframe class="mmf" loading="lazy" src="Learning-Disorders-MindMaps.html#s${i+1}" title="نقشهٔ ذهنی جلسهٔ ${fa(i+1)}"></iframe><div class="row"><a class="btn" target="_blank" rel="noopener" href="Learning-Disorders-MindMaps.html#s${i+1}">باز کردن در صفحهٔ کامل ↗</a></div></div><div class="lab"><h3>فلش‌کارت‌های تصویری این جلسه</h3><p class="d">کارت را بزنید تا برگردد؛ ✓ برای «بلدم» و 🔍 برای بزرگ‌نمایی.</p><div class="icg"></div></div>`;
+ cardGallery($('.icg',p),c=>c[1].includes(i+1))};
+(()=>{
+ /* global gallery section */
+ const fc=$('#fcs');
+ fc.insertAdjacentHTML('beforebegin',`<section class="finale" id="icards"><h2>🖼️ فلش‌کارت‌های تصویری</h2><p class="lead">۷۷ کارت روی/پشت از جزوهٔ دکتر آقایی؛ با فیلتر جلسه.</p><div class="row" id="icf"></div><div id="icb"></div></section>`);
+ const f=$('#icf'),b=$('#icb');
+ f.innerHTML=`<button class="chip on" data-s="0">همهٔ جلسه‌ها</button>`+Array.from({length:9},(_,k)=>`<button class="chip" data-s="${k+1}">جلسهٔ ${fa(k+1)}</button>`).join('');
+ const go=s=>{$$('[data-s]',f).forEach(x=>x.classList.toggle('on',+x.dataset.s===s));cardGallery(b,s?(c=>c[1].includes(s)):(()=>true))};
+ f.onclick=e=>{const x=e.target.closest('[data-s]');if(x)go(+x.dataset.s)};go(0);
+ const t=$('#toc a[href="#fcs"]');if(t)t.insertAdjacentHTML('beforebegin','<a href="#icards"><i>🖼️</i><span>فلش‌کارت‌های تصویری</span></a>');
+ /* downloads bar in hero */
+ const cr=$('.hero .credits');
+ if(cr)cr.insertAdjacentHTML('afterend','<div class="res"><a href="Learning-Disorders-MindMaps.html">🗺️ نقشهٔ ذهنی تعاملی ۱–۹</a><a href="#icards">🖼️ فلش‌کارت‌های تصویری</a><a href="ld-resources/illustrated-notes-s1-7.pdf" target="_blank" rel="noopener">📄 جزوهٔ تصویری ۱–۷</a><a href="ld-resources/illustrated-notes-s8-9.pdf" target="_blank" rel="noopener">📄 جزوهٔ تصویری ۸–۹</a><a href="ld-resources/mindmaps-s1-9.pdf" target="_blank" rel="noopener">📄 نقشه‌های ذهنی (PDF)</a></div>');
+})();
 </script>
 </body>
 </html>
