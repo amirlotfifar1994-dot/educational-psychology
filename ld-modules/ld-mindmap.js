@@ -42,6 +42,16 @@
       '.ldmm .mm-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}',
       '.ldmm .mm-ses{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}',
       '.ldmm .mm-ses::-webkit-scrollbar{display:none}',
+      '.ldmm .mm-bar{gap:6px;padding:8px 10px}',
+      '.ldmm .mm-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:1px 1px 3px}',
+      '.ldmm .mm-row::-webkit-scrollbar{display:none}',
+      '.ldmm .mm-row>*{flex:none}',
+      '.ldmm .mm-row input[type=search]{flex:1 0 140px;min-width:140px}',
+      '.ldmm .mm-r2 button{padding:3px 11px;font-size:12px}',
+      '.ldmm .mm-r2 button.on:before{content:"✓ "}',
+      '.ldmm .mm-row .sep{width:1px;height:18px;background:var(--mm-line);margin:0 2px}',
+      '.ldmm button.ic{padding:5px 11px}',
+      '.ldmm .mm-ses button{padding:4px 11px;font-size:12.5px}',
       '.ldmm button{font:inherit;font-size:13px;border:1px solid var(--mm-line);background:var(--card-s,#f3f0ff);color:inherit;border-radius:99px;padding:5px 13px;cursor:pointer;white-space:nowrap;transition:.2s}',
       '.ldmm button:hover{border-color:var(--mm-acc);color:var(--mm-acc);transform:translateY(-1px)}',
       '.ldmm button.on{background:var(--mm-acc);color:#fff;border-color:var(--mm-acc)}',
@@ -126,13 +136,14 @@
     el.innerHTML = '<div class="mm-bar"><div class="mm-ses" role="tablist"></div><div class="mm-row">' +
       '<input type="search" placeholder="جستجو در نقشه…" aria-label="جستجو در نقشه">' +
       '<button type="button" data-a="tour" title="تور راهنما: شاخه‌ها یکی‌یکی باز می‌شوند">🎬 تور</button>' +
-      '<button type="button" data-a="open">بازکردن همه</button><button type="button" data-a="close">جمع‌کردن</button>' +
+      '<button type="button" data-a="lay" class="ic" title="تغییر نمای نقشه / فهرست">☰ نما</button>' +
+      '<button type="button" data-a="full" class="ic" title="تمام‌صفحه">⛶</button></div>' +
+      '<div class="mm-row mm-r2">' +
+      '<button type="button" data-a="open">＋ بازکردن همه</button><button type="button" data-a="close">－ جمع‌کردن</button><i class="sep"></i>' +
       '<button type="button" data-a="acc" class="on" title="با باز شدن یک شاخه، شاخه‌های هم‌سطح بسته می‌شوند">تک‌شاخه</button>' +
       '<button type="button" data-a="det" class="on" title="مثال، نکته، ارجاع و کلید">جزئیات</button>' +
       '<button type="button" data-a="lnk" class="on" title="خطوط ارتباط بین مفاهیم">روابط</button>' +
-      '<button type="button" data-a="rec" title="متن برگ‌ها محو می‌شود؛ با لمس هر برگ آشکار می‌شود">حالت مرور</button>' +
-      '<button type="button" data-a="lay" title="تغییر نمای نقشه / فهرست">☰ نما</button>' +
-      '<button type="button" data-a="full">⛶ تمام‌صفحه</button></div></div>' +
+      '<button type="button" data-a="rec" title="متن برگ‌ها محو می‌شود؛ با لمس هر برگ آشکار می‌شود">حالت مرور</button></div></div>' +
       '<div class="mm-stage"><svg role="img" aria-label="نقشهٔ ذهنی"><g class="mm-world"><g class="mm-links"></g><g class="mm-x"></g><g class="mm-nodes"></g></g></svg>' +
       '<div class="mm-load">در حال بارگذاری نقشه…</div>' +
       '<div class="mm-zoom"><button type="button" data-a="zin" aria-label="بزرگ‌نمایی">＋</button><button type="button" data-a="zout" aria-label="کوچک‌نمایی">－</button><button type="button" data-a="fit" aria-label="جاگیری">⤢</button></div>' +
@@ -273,9 +284,9 @@
       if (n.c && n.c.length) {
         var open = st.exp.has(n._k), cnt = n.c.length, bx, by = n._h / 2;
         if (st.mode === 'list') bx = -2; else if (n._side === 1) bx = n._w + 2; else if (n._side === -1) bx = -2; else { bx = n._w / 2; by = n._h + 2; }
-        b += '<g transform="translate(' + bx + ',' + by + ')"><circle r="10" fill="' + (open ? 'var(--mm-acc)' : cl.c) + '" stroke="var(--mm-bg)" stroke-width="2.4"/><text class="tg" text-anchor="middle" y="4">' + (open ? '−' : fa(cnt)) + '</text></g>';
+        b += '<g transform="translate(' + bx + ',' + by + ')"><circle r="9" fill="' + (open ? 'var(--mm-acc)' : cl.c) + '" stroke="var(--mm-bg)" stroke-width="2.4"/><text class="tg" text-anchor="middle" y="4">' + (open ? '−' : fa(cnt)) + '</text></g>';
       }
-      if (st.ses && relCount(n)) b += '<g transform="translate(' + (n._w - 4) + ',-4)"><circle r="8.5" fill="#ffcf3d"/><text text-anchor="middle" y="4" font-size="10" style="fill:#3a2d00">🔗</text></g>';
+      if (st.ses && relCount(n)) b += '<g transform="translate(' + (n._w - 4) + ',-4)"><circle r="7.5" fill="#ffcf3d"/><text text-anchor="middle" y="4" font-size="9" style="fill:#3a2d00">🔗</text></g>';
       o.bd.innerHTML = b;
     }
     function update(instant) {
