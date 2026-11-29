@@ -12,4 +12,6 @@
   if(n.nodeType!==1)return;if(n.tagName==='IMG')fx(n);else if(n.querySelectorAll)n.querySelectorAll('img').forEach(fx)})})}).observe(de,{childList:true,subtree:true})}catch(e){}
  /* safety: never leave an image invisible */
  setTimeout(function(){[].forEach.call(document.images,function(i){if(i.complete)ok(i)})},4000);
+ /* offline cache (service worker) */
+ if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 })();
