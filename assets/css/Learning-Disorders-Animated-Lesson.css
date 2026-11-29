@@ -209,4 +209,12 @@ footer{text-align:center;color:var(--muted);padding:30px 16px 50px;font-size:14p
 .ic.got img{outline:3px solid var(--good)}
 #lbx{position:fixed;inset:0;z-index:100;background:#000c;display:grid;place-items:center;cursor:zoom-out;padding:14px}
 #lbx img{max-width:min(96vw,760px);max-height:94vh;border-radius:14px;box-shadow:0 30px 80px #000}
-@media print{.res,.mmf,#icards{display:none!important}}
+.mmprev{display:grid;place-items:center;gap:4px;padding:34px 16px;border-radius:16px;border:2px dashed var(--a2);background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 14%,transparent),color-mix(in srgb,var(--a2) 12%,transparent));cursor:pointer;text-align:center;transition:.25s;margin-bottom:10px}
+.mmprev:hover,.mmprev:focus-visible{transform:translateY(-3px);border-color:var(--a3)}
+.mmprev .mmi{font-size:46px}.mmprev b{font-size:17px}.mmprev small{color:var(--muted)}
+#mmx{position:fixed;inset:0;z-index:120;background:var(--bg);display:flex;flex-direction:column}
+#mmx[hidden]{display:none}
+#mmx header{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+#mmx header b{flex:1;font-size:15px}
+#mmx iframe{flex:1;width:100%;border:0;background:#fff}
+@media(max-width:700px){.ic-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:12px;-webkit-overflow-scrolling:touch}.ic-grid .ic{flex:0 0 82%;scroll-snap-align:center}}@media print{.res,.mmf,#icards{display:none!important}}
