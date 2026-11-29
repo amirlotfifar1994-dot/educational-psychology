@@ -32,7 +32,7 @@ document.getElementById('th').onclick=function(){var n=r.dataset.theme==='dark'?
 <script src="ld-modules/ld-mindmap.js"></script>
 <script>
 var m=location.hash.match(/^#s([1-9])$/);
-LDMindMap.mount(document.getElementById('host'),{data:'ld-data/mindmap.json',session:m?+m[1]:0});
+window._mm=LDMindMap.mount(document.getElementById('host'),{data:'ld-data/mindmap.json',session:m?+m[1]:0});
 addEventListener('hashchange',function(){var k=location.hash.match(/^#s([1-9])$/);if(k)window._mm&&window._mm.setSession(+k[1])});
 </script>
 </body>
