@@ -1,0 +1,6 @@
+/* progressive loading layer */
+html.lz-on img:not(.lz-in){opacity:0}
+html.lz-on img.lz-in{opacity:1;transition:opacity .5s ease}
+html.lz-on img:not(.lz-in):not([src]){opacity:1}
+.topic-shell,.study-card{content-visibility:auto;contain-intrinsic-size:auto 220px}
+@media print{html.lz-on img:not(.lz-in){opacity:1}.topic-shell,.study-card{content-visibility:visible}}
