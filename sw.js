@@ -1,12 +1,12 @@
 /* offline study cache: images/PDFs cache-first, pages/css/js network-first */
-const V='ld-v1',CORE=['./','index.html','manifest.webmanifest'];
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).catch(()=>{}))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+const V='ld-20261130040151',CORE=["./", "manifest.webmanifest", "assets/icons/icon-192.png", "assets/icons/icon-512.png", "Cognitive-Errors-Animated-Lesson.html", "Cognitive-Errors-Film.html", "Cognitive-Psychology-Animated-Lesson.html", "Cognitive-Psychology-Sessions-1-6-Explorer.html", "index.html", "Learning-Disorders-Animated-Lesson.html", "Learning-Disorders-MindMaps.html", "Learning-Disorders-Sessions-1-8-Explorer.html", "Learning-Psychology-Animated-Lesson.html", "Learning-Psychology-Sessions-1-6-Illustrated.html", "assets/css/Cognitive-Errors-Animated-Lesson.css", "assets/css/Cognitive-Errors-Film.css", "assets/css/Cognitive-Psychology-Animated-Lesson.css", "assets/css/Cognitive-Psychology-Sessions-1-6-Explorer.css", "assets/css/lazy-fx.css", "assets/css/Learning-Disorders-Animated-Lesson.css", "assets/css/Learning-Disorders-Sessions-1-8-Explorer.css", "assets/css/Learning-Psychology-Animated-Lesson.css", "assets/css/Learning-Psychology-Sessions-1-6-Illustrated.css", "assets/js/Cognitive-Errors-Animated-Lesson-1.js", "assets/js/Cognitive-Errors-Animated-Lesson-2.js", "assets/js/Cognitive-Errors-Film-1.js", "assets/js/Cognitive-Errors-Film-2.js", "assets/js/Cognitive-Psychology-Animated-Lesson-1.js", "assets/js/Cognitive-Psychology-Sessions-1-6-Explorer-1.js", "assets/js/lazy-fx.js", "assets/js/Learning-Disorders-Animated-Lesson-1.js", "assets/js/Learning-Disorders-Sessions-1-8-Explorer-1.js", "assets/js/Learning-Psychology-Animated-Lesson-1.js", "assets/js/Learning-Psychology-Sessions-1-6-Illustrated-1.js", "assets/js/Learning-Psychology-Sessions-1-6-Illustrated-2.js", "assets/js/Learning-Psychology-Sessions-1-6-Illustrated-3.js", "assets/js/pwa-install.js", "ld-modules/ld-cards.js", "ld-modules/ld-mindmap.js", "ld-modules/ld-orbit.js", "ld-modules/ld-steps.js", "ld-data/cards.json", "ld-data/mindmap.json"];
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='ld-static').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const isStatic=u=>/\.(webp|jpe?g|png|gif|avif|svg|woff2?|pdf)$/i.test(u.pathname);
-const keep=(r,res)=>{if(res&&res.ok&&res.type==='basic'){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res};
+const keep=(r,res,n)=>{if(res&&res.ok&&res.type==='basic'){const cp=res.clone();caches.open(n||V).then(c=>c.put(r,cp))}return res};
 self.addEventListener('fetch',e=>{
  const r=e.request;if(r.method!=='GET'||r.headers.has('range'))return;
  const u=new URL(r.url);if(u.origin!==location.origin)return;
- if(isStatic(u)){e.respondWith(caches.match(r).then(h=>h||fetch(r).then(res=>keep(r,res))));return}
+ if(isStatic(u)){e.respondWith(caches.match(r).then(h=>h||fetch(r).then(res=>keep(r,res,'ld-static'))));return}
  e.respondWith(fetch(r).then(res=>keep(r,res)).catch(()=>caches.match(r,{ignoreSearch:true}).then(h=>h||caches.match('index.html'))));
 });
