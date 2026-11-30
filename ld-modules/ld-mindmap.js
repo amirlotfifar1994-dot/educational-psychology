@@ -12,6 +12,7 @@
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   var norm = function (s) { return String(s).toLowerCase().replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[‌ً-ٟ]/g, '').replace(/\s+/g, ''); };
   var DATA = null, LOADING = null;
+  var BASE = (document.currentScript && document.currentScript.src) || '';
 
   /* ---------- data ---------- */
   function load(url) {
@@ -136,6 +137,7 @@
     el.innerHTML = '<div class="mm-bar"><div class="mm-ses" role="tablist"></div><div class="mm-row">' +
       '<input type="search" placeholder="جستجو در نقشه…" aria-label="جستجو در نقشه">' +
       '<button type="button" data-a="tour" title="تور راهنما: شاخه‌ها یکی‌یکی باز می‌شوند">🎬 تور</button>' +
+      '<button type="button" data-a="orb" title="نمای مداری: مفهوم در مرکز، زیرمفاهیم در مدار">🌌 مدارها</button>' +
       '<button type="button" data-a="lay" class="ic" title="تغییر نمای نقشه / فهرست">☰ نما</button>' +
       '<button type="button" data-a="full" class="ic" title="تمام‌صفحه">⛶</button></div>' +
       '<div class="mm-row mm-r2">' +
@@ -185,6 +187,7 @@
       relBox.innerHTML = h + '</div>'; relBox.hidden = false;
     }
     function setSession(n, keepCam) {
+      if (orbit) closeOrbit();
       stopTour(); st.ses = n; st.focus = n ? DATA.root.c[n - 1] : DATA.root; st.exp = new Set(); st.sel = null; st.reveal = new Set(); st.hl = null; info.hidden = true; st.q = ''; $('input[type=search]').value = '';
       st.exp.add(st.focus._k);
       $$('.mm-ses button').forEach(function (b) { b.classList.toggle('on', +b.dataset.s === n); });
@@ -508,7 +511,20 @@
     }, { passive: false });
     stage.addEventListener('keydown', function (e) { var g = e.target.closest && e.target.closest('.mmn'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(DATA.byKey[g.dataset.k]); } });
     info.addEventListener('click', function (e) { if (e.target.closest('.x')) { info.hidden = true; return; } var a = e.target.closest('[data-go]'); if (a) { var n = DATA.byKey[a.dataset.go]; st.sel = n._k; st.hl = [n._k]; focusNode(n); showInfo(n); setTimeout(function () { st.hl = null; update(); }, 3200); } });
-    function collapse(n) { st.exp.delete(n._k); (n.c || []).forEach(collapse); }
+    var orbit = null;
+    function closeOrbit() { el.classList.remove('orbit'); if (orbit) { orbit.destroy(); orbit = null; } setTimeout(function () { update(true); fit(false); }, 30); }
+    function openOrbit() {
+      var go = function () {
+        if (orbit) orbit.destroy();
+        var top = st.ses && DATA.byId['S' + st.ses] ? DATA.byId['S' + st.ses] : DATA.root;
+        var start = st.sel && DATA.byKey[st.sel]; var ok = false; for (var x = start; x; x = x._p) if (x === top) ok = true;
+        orbit = G.LDOrbit.mount(el, { DATA: DATA, top: top, norm: norm, onClose: closeOrbit });
+        el.classList.add('orbit'); orbit.open(ok ? start : top);
+        if (el.scrollIntoView && !el.classList.contains('mm-full')) { var r = el.getBoundingClientRect(); if (r.top < 0 || r.top > 200) window.scrollTo({ top: scrollY + r.top - 80, behavior: 'smooth' }); }
+      };
+      if (G.LDOrbit) return go();
+      var s = document.createElement('script'); s.src = BASE.replace(/ld-mindmap\.js.*$/, 'ld-orbit.js'); s.onload = go; document.head.appendChild(s);
+    }    function collapse(n) { st.exp.delete(n._k); (n.c || []).forEach(collapse); }
     function toggle(n) {
       if (!n) return; stopTour();
       if (st.recall && !(n.c && n.c.length) && n._vd >= 2) { st.reveal.add(n._k); st.sel = n._k; update(); showInfo(n); return; }
@@ -550,6 +566,7 @@
       else if (a === 'det') { st.kinds = !st.kinds; b.classList.toggle('on', st.kinds); update(); fit(true); }
       else if (a === 'lnk') { st.links = !st.links; b.classList.toggle('on', st.links); drawCross(); }
       else if (a === 'rec') { st.recall = !st.recall; st.reveal = new Set(); b.classList.toggle('on', st.recall); update(); }
+      else if (a === 'orb') { openOrbit(); }
       else if (a === 'lay') { st.pref = st.mode === 'list' ? 'bi' : 'list'; update(true); fit(false); }
       else if (a === 'zin') zoomAt(1.3, W / 2, H / 2);
       else if (a === 'zout') zoomAt(1 / 1.3, W / 2, H / 2);
