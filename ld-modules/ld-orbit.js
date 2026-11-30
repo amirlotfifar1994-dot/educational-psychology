@@ -52,7 +52,7 @@
       '.orb-ob:hover .orb-in{transform:scale(1.12)}',
       '.orb-ob.leaf .orb-in{background:color-mix(in srgb,var(--bc) 14%,var(--mm-bg));color:var(--mm-ink);border:2px dashed var(--bc);box-shadow:none;font-weight:600}',
       '.orb-t{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}',
-      '.orb-n{position:absolute;top:-4px;inset-inline-end:-4px;min-width:21px;height:21px;border-radius:99px;background:var(--mm-bg);color:var(--bc);border:2px solid var(--bc);font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 4px;line-height:1}',
+      '.orb-n{position:absolute;top:-4px;inset-inline-end:-4px;min-width:21px;height:21px;border-radius:99px;background:var(--mm-bg);color:var(--mm-ink);border:2px solid var(--bc);font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 4px;line-height:1}',
       '.orb-ic{position:absolute;top:-6px;inset-inline-end:-4px;font-size:15px}',
       '.ldmm button.orb-core{white-space:normal;position:absolute;left:50%;top:50%;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff;padding:14px;cursor:pointer;border:0;font-weight:800;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--bc) 60%,#fff),var(--bc) 65%);box-shadow:0 0 0 8px color-mix(in srgb,var(--bc) 18%,transparent),0 0 0 18px color-mix(in srgb,var(--bc) 8%,transparent),0 24px 50px -16px var(--bc);animation:orbpop .5s cubic-bezier(.3,1.4,.5,1) both;z-index:3}',
       '.orb-core small{display:block;font-weight:600;font-size:11px;opacity:.85;margin-top:3px}',
