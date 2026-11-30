@@ -382,7 +382,15 @@
         } else {
           var cx1 = a.x + A._w / 2, cy1 = a.y + A._h / 2, cx2 = b.x + B._w / 2, cy2 = b.y + B._h / 2;
           var mx = (cx1 + cx2) / 2 + (cy2 - cy1) * .18, my = (cy1 + cy2) / 2 - (cx2 - cx1) * .18;
-          d = 'M' + cx1 + ' ' + cy1 + 'Q' + mx + ' ' + my + ' ' + cx2 + ' ' + cy2; qx = (cx1 + 2 * mx + cx2) / 4; qy = (cy1 + 2 * my + cy2) / 4;
+          d = 'M' + cx1 + ' ' + cy1 + 'Q' + mx + ' ' + my + ' ' + cx2 + ' ' + cy2;
+          var cw = l.type.length * 7.2 + 18, best = null;
+          [.5, .42, .58, .34, .66, .26, .74, .18, .82].some(function (t) {
+            var px = (1 - t) * (1 - t) * cx1 + 2 * (1 - t) * t * mx + t * t * cx2, py = (1 - t) * (1 - t) * cy1 + 2 * (1 - t) * t * my + t * t * cy2, hit = false;
+            if (!best) best = [px, py];
+            nodes.forEach(function (o) { if (hit || o.gone || o.op < .2) return; if (px + cw / 2 + 4 > o.x && px - cw / 2 - 4 < o.x + o.n._w && py + 14 > o.y && py - 14 < o.y + o.n._h) hit = true; });
+            if (!hit) { best = [px, py]; return true; } return false;
+          });
+          qx = best[0]; qy = best[1];
         }
         var p = document.createElementNS(NS, 'path'); p.setAttribute('class', 'mmx' + (st.rhl === li ? ' hl' : '')); p.setAttribute('d', d); p.style.stroke = col; gX.appendChild(p);
         var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'mmxl'); g.dataset.l = li;
