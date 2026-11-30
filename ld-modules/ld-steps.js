@@ -70,11 +70,11 @@
     var root = document.createElement('div'); root.className = 'stp'; root.tabIndex = 0;
     root.innerHTML = '<div class="stp-top"><button type="button" data-a="x" title="بازگشت به نقشهٔ درختی">✕ نقشه</button><div class="stp-dots"></div></div><div class="stp-bar"><i></i></div>' +
       '<div class="stp-body"></div>' +
-      '<div class="stp-ft"><button type="button" data-a="prev">▶ قبلی</button><div class="sp"></div><button type="button" data-a="all" title="نمایش همهٔ نکته‌های این مرحله">نمایش همه</button><button type="button" data-a="next" class="pri">بعدی ◀</button></div>';
+      '<div class="stp-ft"><button type="button" data-a="prev">▶ قبلی</button><div class="sp"></div><button type="button" data-a="auto" title="پخش خودکار: نکته‌ها و مرحله‌ها خودشان جلو می‌روند">▶ خودکار</button><button type="button" data-a="all" title="نمایش همهٔ نکته‌های این مرحله">نمایش همه</button><button type="button" data-a="next" class="pri">بعدی ◀</button></div>';
     host.appendChild(root);
     var $ = function (q) { return root.querySelector(q); };
     var body = $('.stp-body'), dots = $('.stp-dots'), bar = $('.stp-bar i'), sp = $('.sp');
-    var cur = 0, shown = 0, items = [], ended = false, seen = {}, quiz = null, score = { k: 0, t: 0 };
+    var cur = 0, shown = 0, items = [], ended = false, seen = {}, quiz = null, score = { k: 0, t: 0 }, auto = false, tm = 0;
     var SK = 'ldstp:' + (TOP.id || 'root'), mem = { k: {}, w: {} };
     try { var sv = JSON.parse(localStorage.getItem(SK) || 'null'); if (sv && sv.k && sv.w) mem = sv; } catch (e) {}
     function save() { try { localStorage.setItem(SK, JSON.stringify(mem)); } catch (e) {} }
@@ -157,6 +157,24 @@
       if (quiz.i < quiz.qs.length) { showQuiz(); return; }
       quiz = null; if (cur < steps.length - 1) { cur++; renderStep(0); } else finish();
     }
+    function stopAuto() { auto = false; clearTimeout(tm); var b = $('[data-a=auto]'); if (b) b.textContent = '▶ خودکار'; }
+    function autoStep() {
+      clearTimeout(tm); if (!auto) return;
+      if (ended) { stopAuto(); return; }
+      var last = items[shown - 1], len = last ? last.n.t.length : 30, delay = Math.min(6500, 1500 + len * 38);
+      tm = setTimeout(function () {
+        if (!auto) return;
+        if (shown < items.length) reveal1();
+        else if (cur < steps.length - 1) { cur++; renderStep(0); reveal1(); }
+        else { finish(); stopAuto(); return; }
+        autoStep();
+      }, delay);
+    }
+    function startAuto(fromStep) {
+      quiz = null; if (fromStep != null) { cur = fromStep; renderStep(0); } else if (ended) { cur = 0; seen = {}; renderStep(0); }
+      if (shown === 0 && items.length) reveal1();
+      auto = true; $('[data-a=auto]').textContent = '⏸ توقف'; autoStep();
+    }
     function next() {
       if (ended) { cur = 0; seen = {}; score = { k: 0, t: 0 }; quiz = null; renderStep(0); return; }
       if (quiz && quiz.on) { quiz = null; if (cur < steps.length - 1) { cur++; renderStep(0); } else finish(); return; }
@@ -176,22 +194,24 @@
       var rl = e.target.closest('.rl'); if (rl) { rl.closest('.stp-it').classList.toggle('open'); return; }
       var b = e.target.closest('button'); if (!b || !root.contains(b)) return;
       var a = b.dataset.a;
+      if (a === 'auto') { if (auto) stopAuto(); else startAuto(); return; }
+      if (auto && a !== 'x') stopAuto();
       if (a === 'x') o.onClose && o.onClose();
       else if (a === 'next') next(); else if (a === 'prev') prev(); else if (a === 'all') showAll();
       else if (a === 'qr') { quiz.rev = true; showQuiz(); }
       else if (a === 'qk') quizAns(true); else if (a === 'qn') quizAns(false);
-      else if (b.dataset.s != null) { quiz = null; cur = +b.dataset.s; renderStep(0); }
+      else if (b.dataset.s != null) { startAuto(+b.dataset.s); }
     });
     function kd(e) {
       if (!root.offsetParent || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-      if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'Enter') { if (e.target.closest && e.target.closest('button') && e.key !== 'ArrowLeft') return; e.preventDefault(); next(); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); prev(); }
+      if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'Enter') { if (e.target.closest && e.target.closest('button') && e.key !== 'ArrowLeft') return; e.preventDefault(); stopAuto(); next(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); stopAuto(); prev(); }
     }
     document.addEventListener('keydown', kd);
     return {
       el: root,
       open: function () { cur = 0; seen = {}; quiz = null; score = { k: 0, t: 0 }; steps = TOP.c || []; renderStep(0); next(); },
-      destroy: function () { document.removeEventListener('keydown', kd); root.remove(); }
+      destroy: function () { clearTimeout(tm); document.removeEventListener('keydown', kd); root.remove(); }
     };
   }
   G.LDSteps = { mount: mount };
