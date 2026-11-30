@@ -103,6 +103,16 @@
     opts = opts || {}; css();
     host.innerHTML = '<div class="ldc"><div class="c-bar"><span class="c-cnt">در حال بارگذاری کارت‌ها…</span></div></div>';
     var root = host.firstChild, st = { ses: opts.session || 0, only: false, view: 'grid' };
+    /* tap guard: a scroll / drag / momentum-stop must never count as a tap that flips a card */
+    var tg = null, lastScroll = 0;
+    addEventListener('scroll', function () { lastScroll = Date.now(); if (tg && Math.abs(window.scrollY - tg.sy) > 3) tg.m = true; }, { passive: true, capture: true });
+    root.addEventListener('pointerdown', function (e) { tg = { x: e.clientX, y: e.clientY, sy: window.scrollY, t: Date.now(), m: Date.now() - lastScroll < 220 }; }, true);
+    root.addEventListener('pointermove', function (e) { if (tg && Math.hypot(e.clientX - tg.x, e.clientY - tg.y) > 8) tg.m = true; }, true);
+    root.addEventListener('pointercancel', function () { if (tg) tg.m = true; }, true);
+    root.addEventListener('click', function (e) {
+      var bad = tg && (tg.m || Date.now() - tg.t > 800 || Math.abs(window.scrollY - tg.sy) > 3);
+      tg = null; if (bad) { e.stopImmediatePropagation(); e.preventDefault(); }
+    }, true);
     load(opts.data || 'ld-data/cards.json').then(function () { draw(); }).catch(function () { root.innerHTML = '<p>بارگذاری کارت‌ها ناموفق بود.</p>'; });
 
     function list() { return DATA.filter(function (c) { return !st.ses || c.s.indexOf(st.ses) >= 0; }); }
