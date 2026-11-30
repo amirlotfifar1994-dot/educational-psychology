@@ -525,6 +525,21 @@ if(last&&/^s\d$/.test(last)&&(any||last!=='s1')&&!location.hash){const n=+last.s
  document.body.appendChild(t);$('button',t).onclick=()=>t.remove();$('a',t).onclick=()=>t.remove();setTimeout(()=>t.classList.add('out'),14000);setTimeout(()=>t.remove(),15000)}
 })();
 
+/* ===== a11y: names for charts and sliders ===== */
+(function(){
+const LBL={tol:'نمودار تحمل و رفتار',fg:'نمودار منحنی فراموشی',pbS:'نمودار تمرین',pbC:'نمودار تمرین',mlS:'نمودار یادگیری',sbS:'نمودار شکل‌دهی',exS:'نمودار خاموشی',scRec:'ثبت تجمعی پاسخ‌ها',rc_VR:'ثبت تجمعی، جدول نسبت متغیر',rc_FR:'ثبت تجمعی، جدول نسبت ثابت',rc_VI:'ثبت تجمعی، جدول فاصله متغیر',rc_FI:'ثبت تجمعی، جدول فاصله ثابت'};
+const RL={tolDay:'روز',obR:'مقدار',fgH:'ساعت‌های گذشته',mlR:'مقدار',dpHr:'ساعت',dpWr:'هفته',mtR:'مقدار',slD:'مقدار',prH:'ساعت‌های تمرین'};
+function run(){
+ document.querySelectorAll('svg').forEach(s=>{if(s.closest('template')||s.getAttribute('aria-label')||s.getAttribute('aria-hidden'))return;
+  const w=s.getBoundingClientRect().width;const l=LBL[s.id];
+  if(l){s.setAttribute('role','img');s.setAttribute('aria-label',l)}else if(w>120&&!s.getAttribute('role')){s.setAttribute('role','img');const c=s.closest('.card,figure,.fx');const t=c&&c.querySelector('h3,figcaption');s.setAttribute('aria-label',t?t.textContent.trim().slice(0,60):'تصویر آموزشی')}});
+ document.querySelectorAll('input[type=range]').forEach(i=>{if(i.getAttribute('aria-label')||i.labels&&i.labels.length)return;
+  const c=i.closest('.card');const t=c&&c.querySelector('h3');i.setAttribute('aria-label',(RL[i.id]||'مقدار')+(t?' — '+t.textContent.trim().slice(0,40):''))});
+}
+run();setTimeout(run,800);setTimeout(run,3000);
+new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>n.nodeType===1&&(n.matches('svg,input')||n.querySelector('svg,input')))))run()}).observe(document.body,{childList:true,subtree:true});
+})();
+
 /* ===== highlighter: select text in the notes to mark it; review everything in the side panel ===== */
 (()=>{
 const KEY='lrnHL',COL=['#ffd95e','#4ade80','#ff6bb5','#22d3ee'],CN=['زرد','سبز','صورتی','آبی'];
