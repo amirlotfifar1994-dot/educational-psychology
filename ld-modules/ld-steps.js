@@ -40,6 +40,12 @@
       '.stp-it .rd{display:none;margin-top:6px;font-size:13px;opacity:.9;border-top:1px dashed var(--mm-line);padding-top:5px}',
       '.stp-it.open .rd{display:block}',
       '@keyframes stpin{from{opacity:0;transform:translateX(26px) scale(.97)}to{opacity:1;transform:none}}',
+      '.stp-q{border:1px solid color-mix(in srgb,var(--sc) 35%,transparent);border-radius:18px;padding:16px;background:color-mix(in srgb,var(--sc) 7%,var(--mm-bg));animation:stpin .45s both}',
+      '.stp-qp{font-size:16px;line-height:1.9;margin-bottom:12px}',
+      '.stp-qa{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}',
+      '.stp-qb{display:flex;gap:8px;flex-wrap:wrap}',
+      '.ldmm .stp-qb button{padding:7px 20px;font-size:13.5px}',
+      '.ldmm .stp-qb button.pri{background:var(--sc);color:#fff;border-color:var(--sc);font-weight:800}',
       '.stp-end{text-align:center;padding:26px 8px;animation:stpin .5s both}',
       '.stp-end h3{font-size:20px;margin:6px 0}',
       '.stp-rc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}',
@@ -65,7 +71,7 @@
     host.appendChild(root);
     var $ = function (q) { return root.querySelector(q); };
     var body = $('.stp-body'), dots = $('.stp-dots'), bar = $('.stp-bar i'), sp = $('.sp');
-    var cur = 0, shown = 0, items = [], ended = false, seen = {};
+    var cur = 0, shown = 0, items = [], ended = false, seen = {}, quiz = null, score = { k: 0, t: 0 };
 
     function colorOf(i) { var b = steps[i]; return b && b.col ? b.col : PAL[i % PAL.length]; }
     function flat(n, depth, out) { (n.c || []).forEach(function (c) { out.push({ n: c, d: depth }); flat(c, depth + 1, out); }); return out; }
@@ -110,16 +116,40 @@
     }
     function finish() {
       ended = true; dotsHTML();
-      body.innerHTML = '<div class="stp-end"><div style="font-size:46px">🎉</div><h3>مرور این جلسه تمام شد</h3><div style="opacity:.75">روی هر مرحله بزنید تا دوباره مرورش کنید</div><div class="stp-rc">' +
+      body.innerHTML = '<div class="stp-end"><div style="font-size:46px">🎉</div><h3>مرور این جلسه تمام شد</h3>' + (score.t ? '<div style="font-size:15px;margin:4px 0 8px"><b>نتیجهٔ خودآزمایی: ' + fa(score.k) + ' از ' + fa(score.t) + '</b></div>' : '') + '<div style="opacity:.75">روی هر مرحله بزنید تا دوباره مرورش کنید</div><div class="stp-rc">' +
         steps.map(function (b, i) { return '<button type="button" data-s="' + i + '" style="--c:' + colorOf(i) + '"><b style="color:' + colorOf(i) + '">' + fa(i + 1) + '.</b> ' + esc(b.t) + '</button>'; }).join('') + '</div></div>';
       setProgress();
     }
+    function pickQs() {
+      var c = items.filter(function (x) { return x.n.c && x.n.c.length >= 2 && !x.n.k && x.d <= 1; });
+      if (!c.length && steps[cur].c && steps[cur].c.length >= 2) return [steps[cur]];
+      var qs = []; [0, Math.floor(c.length / 2), c.length - 1].forEach(function (i) { if (c[i] && qs.indexOf(c[i].n) < 0) qs.push(c[i].n); });
+      return qs;
+    }
+    function showQuiz() {
+      quiz.on = true; var q = quiz.qs[quiz.i], b = steps[cur];
+      body.innerHTML = '<div class="stp-hd"><div class="stp-num">🧠</div><div><h3>خودآزمایی مرحلهٔ ' + fa(cur + 1) + '</h3><small>سؤال ' + fa(quiz.i + 1) + ' از ' + fa(quiz.qs.length) + ' · قبل از دیدن پاسخ، در ذهن مرور کنید</small></div></div>' +
+        '<div class="stp-q"><div class="stp-qp">زیرمجموعه‌های «<b>' + esc(q.t) + '</b>» را به یاد بیاورید</div>' +
+        '<div class="stp-qa' + (quiz.rev ? ' on' : '') + '">' + (quiz.rev ? q.c.map(function (c) { return '<div class="stp-it" style="--dp:0;--p:10%">' + esc(c.t) + '</div>'; }).join('') : '') + '</div>' +
+        (quiz.rev ? '<div class="stp-qb"><button type="button" data-a="qk" class="pri">✓ بلدم</button><button type="button" data-a="qn">✗ دوباره می‌خوانم</button></div>' : '<div class="stp-qb"><button type="button" data-a="qr" class="pri">نمایش پاسخ</button></div>') + '</div>';
+      setProgress(); sp.textContent = 'خودآزمایی · ' + fa(quiz.i + 1) + '/' + fa(quiz.qs.length);
+      $('[data-a=next]').textContent = 'رد کردن ◀'; $('[data-a=all]').disabled = true; $('[data-a=prev]').disabled = false;
+    }
+    function quizAns(ok) {
+      score.t++; if (ok) score.k++; else (quiz.redo = quiz.redo || []).push(quiz.qs[quiz.i].t);
+      quiz.i++; quiz.rev = false;
+      if (quiz.i < quiz.qs.length) { showQuiz(); return; }
+      quiz = null; if (cur < steps.length - 1) { cur++; renderStep(0); } else finish();
+    }
     function next() {
-      if (ended) { cur = 0; seen = {}; renderStep(0); return; }
+      if (ended) { cur = 0; seen = {}; score = { k: 0, t: 0 }; quiz = null; renderStep(0); return; }
+      if (quiz && quiz.on) { quiz = null; if (cur < steps.length - 1) { cur++; renderStep(0); } else finish(); return; }
       if (shown < items.length) { reveal1(); return; }
+      if (!quiz) { var qs = pickQs(); if (qs.length) { quiz = { qs: qs, i: 0, rev: false, on: false }; showQuiz(); return; } }
       if (cur < steps.length - 1) { cur++; renderStep(0); } else finish();
     }
     function prev() {
+      if (quiz && quiz.on) { quiz = null; renderStep(items.length); return; }
       if (ended) { cur = steps.length - 1; renderStep(steps.length ? flat(steps[cur], 0, []).length : 0); return; }
       if (shown > 0) { var k = shown - 1; renderStep(k); return; }
       if (cur > 0) { cur--; renderStep(flat(steps[cur], 0, []).length); }
@@ -132,7 +162,9 @@
       var a = b.dataset.a;
       if (a === 'x') o.onClose && o.onClose();
       else if (a === 'next') next(); else if (a === 'prev') prev(); else if (a === 'all') showAll();
-      else if (b.dataset.s != null) { cur = +b.dataset.s; renderStep(0); }
+      else if (a === 'qr') { quiz.rev = true; showQuiz(); }
+      else if (a === 'qk') quizAns(true); else if (a === 'qn') quizAns(false);
+      else if (b.dataset.s != null) { quiz = null; cur = +b.dataset.s; renderStep(0); }
     });
     function kd(e) {
       if (!root.offsetParent || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
@@ -142,7 +174,7 @@
     document.addEventListener('keydown', kd);
     return {
       el: root,
-      open: function () { cur = 0; seen = {}; steps = TOP.c || []; renderStep(0); next(); },
+      open: function () { cur = 0; seen = {}; quiz = null; score = { k: 0, t: 0 }; steps = TOP.c || []; renderStep(0); next(); },
       destroy: function () { document.removeEventListener('keydown', kd); root.remove(); }
     };
   }
