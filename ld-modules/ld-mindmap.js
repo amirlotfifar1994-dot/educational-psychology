@@ -71,8 +71,8 @@
       '.ldmm .mmn .sh{display:none}.ldmm .mmn.d0 .sh,.ldmm .mmn.d1 .sh{display:block}',
       '@keyframes mmflow{to{stroke-dashoffset:-42}}',
       '@keyframes mmbreath{50%{filter:drop-shadow(0 14px 30px var(--gl,#0007))}}',
-      '.ldmm .mml.flow{stroke-dasharray:13 8;animation:mmflow .8s linear infinite;opacity:1!important;filter:drop-shadow(0 0 4px currentColor)}',
-      '.ldmm .mmn.d0 rect:first-child{animation:mmbreath 4.2s ease-in-out infinite}',
+      '.ldmm .mml.flow{opacity:1!important;stroke-width:5px!important}',
+      '.ldmm .mmn.d0 rect:first-child{animation:none}',
       '.ldmm .mmn{transition:opacity .25s,filter .25s}',
       '.ldmm .mmn:hover rect:first-child{filter:brightness(1.08)}',
       '@media(prefers-reduced-motion:reduce){.ldmm .mml.flow,.ldmm .mmn.d0 rect{animation:none!important}}',
@@ -81,8 +81,8 @@
       '.ldmm .mmn text{font-family:inherit;font-size:13px;fill:var(--mm-ink);pointer-events:none}',
       '.ldmm .mmn.d0 text{font-weight:900;font-size:16px;fill:#fff}',
       '.ldmm .mmn.d1 text{font-weight:800;font-size:14px;fill:#fff}',
-      '.ldmm .mmn.d0 rect{filter:drop-shadow(0 10px 20px var(--gl,#0005))}',
-      '.ldmm .mmn.d1 rect{filter:drop-shadow(0 6px 12px var(--gl,#0004))}',
+      '.ldmm .mmn.d0 rect{filter:drop-shadow(0 4px 10px var(--gl,#0003))}',
+      '.ldmm .mmn.d1 rect{filter:drop-shadow(0 2px 6px var(--gl,#0002))}',
       '.ldmm .mmn.dim{opacity:.2!important}.ldmm .mmn.dim2{opacity:.38!important}',
       '.ldmm .mmn.hit rect{stroke:#ffcf3d!important;stroke-width:4.5}',
       '.ldmm .mmn.sel rect{stroke:var(--mm-ink)!important;stroke-width:3.4}',
@@ -91,10 +91,10 @@
       '.ldmm .mmn.blur text{filter:blur(5.5px)}',
       '.ldmm .mmn .tg{font-size:11px;font-weight:800;fill:#fff}',
       '.ldmm .mml{fill:none;stroke-linecap:round;stroke-linejoin:round}',
-      '.ldmm .mmx{fill:none;stroke-width:2.6;stroke-dasharray:7 6;opacity:.9;animation:mmdash 1.3s linear infinite}',
-      '.ldmm .mmx.hl{stroke-width:4.4;opacity:1}',
+      '.ldmm .mmx{fill:none;stroke-width:1.7;stroke-dasharray:3 6;opacity:.42}',
+      '.ldmm .mmx.hl{stroke-width:3.4;opacity:1;stroke-dasharray:7 5}',
       '@keyframes mmdash{to{stroke-dashoffset:-26}}',
-      '.ldmm .mmxl{cursor:pointer}.ldmm .mmxl text{fill:#fff;font-size:11px;font-weight:800}',
+      '.ldmm .mmxl{cursor:pointer;opacity:.0;transition:opacity .2s}.ldmm .mmxl text{fill:#fff;font-size:11px;font-weight:800}.ldmm .mm-stage:hover .mmxl,.ldmm .mmxl:hover{opacity:.95}',
       '.ldmm .mm-info{position:absolute;inset-inline:10px;bottom:10px;background:var(--mm-bg);border:1px solid var(--mm-line);border-radius:16px;padding:12px 16px;box-shadow:0 16px 40px -14px #000b;font-size:14px;line-height:1.85;max-height:46%;overflow:auto;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .3s;z-index:3}',
       '.ldmm .mm-stage.list .mm-info{position:sticky;margin:0 10px 10px;max-height:40vh}',
       '.ldmm .mm-info[hidden]{display:block;transform:translateY(130%);opacity:0;pointer-events:none}',
@@ -105,7 +105,7 @@
       '.ldmm .mm-zoom{position:absolute;top:12px;inset-inline-start:12px;display:flex;flex-direction:column;gap:6px;z-index:2}',
       '.ldmm .mm-stage.list .mm-zoom{display:none}',
       '.ldmm .mm-zoom button{width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:var(--mm-bg)}',
-      '.ldmm .mm-mini{position:absolute;top:12px;inset-inline-end:12px;width:150px;height:96px;border-radius:12px;border:1px solid var(--mm-line);background:color-mix(in srgb,var(--mm-bg) 88%,transparent);backdrop-filter:blur(4px);box-shadow:0 8px 22px -12px #0008;z-index:2;cursor:crosshair;touch-action:none;overflow:hidden}',
+      '.ldmm .mm-mini{position:absolute;top:12px;inset-inline-end:12px;width:150px;height:96px;border-radius:12px;border:1px solid var(--mm-line);background:color-mix(in srgb,var(--mm-bg) 88%,transparent);z-index:2;cursor:crosshair;touch-action:none;overflow:hidden;opacity:.28;transition:opacity .25s}.ldmm .mm-mini:hover,.ldmm .mm-stage:hover .mm-mini{opacity:.95}',
       '.ldmm .mm-mini svg{width:100%;height:100%;display:block}',
       '.ldmm .mm-stage.list .mm-mini,.ldmm.mm-full .mm-mini.hide{display:none}',
       '@media(max-width:700px){.ldmm .mm-mini{width:110px;height:70px}}',
@@ -279,7 +279,7 @@
     function makeNode() {
       var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'mmn'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
       var r = document.createElementNS(NS, 'rect'); g.appendChild(r);
-      if (!svg.querySelector('#mmsheen')) { var df = document.createElementNS(NS, 'defs'); df.innerHTML = '<linearGradient id="mmsheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>'; svg.insertBefore(df, svg.firstChild); }
+      if (!svg.querySelector('#mmsheen')) { var df = document.createElementNS(NS, 'defs'); df.innerHTML = '<linearGradient id="mmsheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>'; svg.insertBefore(df, svg.firstChild); }
       var sh = document.createElementNS(NS, 'rect'); sh.setAttribute('class', 'sh'); sh.setAttribute('fill', 'url(#mmsheen)'); sh.setAttribute('pointer-events', 'none'); g.appendChild(sh); r._sh = sh;
       var t = document.createElementNS(NS, 'text'); t.setAttribute('direction', 'rtl'); t.setAttribute('text-anchor', 'middle'); g.appendChild(t);
       var bd = document.createElementNS(NS, 'g'); g.appendChild(bd);
