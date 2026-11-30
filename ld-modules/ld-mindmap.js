@@ -105,6 +105,10 @@
       '.ldmm .mm-zoom{position:absolute;top:12px;inset-inline-start:12px;display:flex;flex-direction:column;gap:6px;z-index:2}',
       '.ldmm .mm-stage.list .mm-zoom{display:none}',
       '.ldmm .mm-zoom button{width:38px;height:38px;border-radius:50%;padding:0;font-size:17px;background:var(--mm-bg)}',
+      '.ldmm .mm-mini{position:absolute;top:12px;inset-inline-end:12px;width:150px;height:96px;border-radius:12px;border:1px solid var(--mm-line);background:color-mix(in srgb,var(--mm-bg) 88%,transparent);backdrop-filter:blur(4px);box-shadow:0 8px 22px -12px #0008;z-index:2;cursor:crosshair;touch-action:none;overflow:hidden}',
+      '.ldmm .mm-mini svg{width:100%;height:100%;display:block}',
+      '.ldmm .mm-stage.list .mm-mini,.ldmm.mm-full .mm-mini.hide{display:none}',
+      '@media(max-width:700px){.ldmm .mm-mini{width:110px;height:70px}}',
       '.ldmm .mm-hint{position:absolute;bottom:8px;inset-inline-start:14px;font-size:11.5px;color:var(--muted,#667);pointer-events:none}',
       '.ldmm .mm-stage.list .mm-hint{display:none}',
       '.ldmm .mm-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted,#667)}',
@@ -157,11 +161,11 @@
       '<div class="mm-stage"><svg role="img" aria-label="نقشهٔ ذهنی"><g class="mm-world"><g class="mm-links"></g><g class="mm-x"></g><g class="mm-nodes"></g></g></svg>' +
       '<div class="mm-load">در حال بارگذاری نقشه…</div>' +
       '<div class="mm-zoom"><button type="button" data-a="zin" aria-label="بزرگ‌نمایی">＋</button><button type="button" data-a="zout" aria-label="کوچک‌نمایی">－</button><button type="button" data-a="fit" aria-label="جاگیری">⤢</button></div>' +
-      '<div class="mm-hint"></div><div class="mm-info" hidden></div></div><div class="mm-rels" hidden></div>';
+      '<div class="mm-mini" title="مینی‌مپ: بکشید یا بزنید"><svg viewBox="0 0 150 96"></svg></div><div class="mm-hint"></div><div class="mm-info" hidden></div></div><div class="mm-rels" hidden></div>';
     host.innerHTML = ''; host.appendChild(el);
     var $ = function (s) { return el.querySelector(s); };
     var $$ = function (s) { return Array.prototype.slice.call(el.querySelectorAll(s)); };
-    var stage = $('.mm-stage'), svg = $('svg'), world = $('.mm-world'), gL = $('.mm-links'), gX = $('.mm-x'), gN = $('.mm-nodes'), info = $('.mm-info'), hint = $('.mm-hint'), relBox = $('.mm-rels');
+    var stage = $('.mm-stage'), svg = $('svg'), world = $('.mm-world'), gL = $('.mm-links'), gX = $('.mm-x'), gN = $('.mm-nodes'), mini = $('.mm-mini'), msvg = $('.mm-mini svg'), info = $('.mm-info'), hint = $('.mm-hint'), relBox = $('.mm-rels');
     var cam = { s: 1, x: 0, y: 0, ts: 1, tx: 0, ty: 0 };
     var nodes = new Map(), order = [], raf = 0, W = 0, H = 0, destroyed = false, tourT = 0, tourI = -1;
 
@@ -335,6 +339,26 @@
       } else { stage.style.height = ''; svg.style.height = ''; }
       tick();
     }
+    var mb = null;
+    function drawMini() {
+      if (st.mode !== 'bi' || !order.length) return;
+      var b = bbox(), bw = Math.max(1, b.x1 - b.x0), bh = Math.max(1, b.y1 - b.y0), ms = Math.min(138 / bw, 84 / bh), ox = (150 - bw * ms) / 2, oy = (96 - bh * ms) / 2;
+      mb = { b: b, ms: ms, ox: ox, oy: oy };
+      var h = '';
+      order.forEach(function (n) { var o = nodes.get(n._k); if (!o) return; h += '<rect x="' + (ox + (o.x - b.x0) * ms).toFixed(1) + '" y="' + (oy + (o.y - b.y0) * ms).toFixed(1) + '" width="' + Math.max(2, n._w * ms).toFixed(1) + '" height="' + Math.max(1.6, n._h * ms).toFixed(1) + '" rx="1.5" fill="' + nodeStyle(n).c + '" opacity="' + (n._vd < 2 ? 0.95 : 0.55) + '"/>'; });
+      var vx = ox + (-cam.x / cam.s - b.x0) * ms, vy = oy + (-cam.y / cam.s - b.y0) * ms, vw = W / cam.s * ms, vh = H / cam.s * ms;
+      h += '<rect x="' + vx.toFixed(1) + '" y="' + vy.toFixed(1) + '" width="' + vw.toFixed(1) + '" height="' + vh.toFixed(1) + '" fill="none" stroke="var(--mm-acc)" stroke-width="1.6" rx="2"/>';
+      msvg.innerHTML = h;
+    }
+    function miniGo(e) {
+      if (!mb) return; var r = mini.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * 150, py = (e.clientY - r.top) / r.height * 96;
+      var wx = (px - mb.ox) / mb.ms + mb.b.x0, wy = (py - mb.oy) / mb.ms + mb.b.y0;
+      cam.tx = W / 2 - wx * cam.ts; cam.ty = H / 2 - wy * cam.ts; tick();
+    }
+    var mdrag = false;
+    mini.addEventListener('pointerdown', function (e) { e.stopPropagation(); mdrag = true; mini.setPointerCapture(e.pointerId); miniGo(e); });
+    mini.addEventListener('pointermove', function (e) { if (mdrag) { e.stopPropagation(); miniGo(e); } });
+    mini.addEventListener('pointerup', function () { mdrag = false; });
     function tick() { if (!raf && !destroyed) raf = requestAnimationFrame(frame); }
     function frame() {
       raf = 0; if (!DATA || destroyed) return; var moving = false, ease = 0.22;
@@ -366,6 +390,7 @@
       var cd = (cam.ts - cam.s), cx = (cam.tx - cam.x), cy = (cam.ty - cam.y);
       if (st.mode !== 'list' && (Math.abs(cd) > .002 || Math.abs(cx) > .3 || Math.abs(cy) > .3)) { cam.s += cd * .2; cam.x += cx * .2; cam.y += cy * .2; moving = true; } else { cam.s = cam.ts; cam.x = cam.tx; cam.y = cam.ty; }
       world.setAttribute('transform', 'translate(' + cam.x + ',' + cam.y + ') scale(' + cam.s + ')');
+      drawMini();
       if (moving) raf = requestAnimationFrame(frame);
     }
     function drawCross() {
