@@ -150,6 +150,7 @@
       '<input type="search" placeholder="جستجو در نقشه…" aria-label="جستجو در نقشه">' +
       '<button type="button" data-a="tour" title="تور راهنما: شاخه‌ها یکی‌یکی باز می‌شوند">🎬 تور</button>' +
       '<button type="button" data-a="orb" title="نمای مداری: مفهوم در مرکز، زیرمفاهیم در مدار">🌌 مدارها</button>' +
+      '<button type="button" data-a="stp" title="مرور مرحله‌ای: هر شاخه یک مرحله، نکته‌ها یکی‌یکی ظاهر می‌شوند">🪜 مرحله‌ای</button>' +
       '<button type="button" data-a="lay" class="ic" title="تغییر نمای نقشه / فهرست">☰ نما</button>' +
       '<button type="button" data-a="full" class="ic" title="تمام‌صفحه">⛶</button></div>' +
       '<div class="mm-row mm-r2">' +
@@ -561,11 +562,22 @@
     }, { passive: false });
     stage.addEventListener('keydown', function (e) { var g = e.target.closest && e.target.closest('.mmn'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(DATA.byKey[g.dataset.k]); } });
     info.addEventListener('click', function (e) { if (e.target.closest('.x')) { info.hidden = true; return; } var a = e.target.closest('[data-go]'); if (a) { var n = DATA.byKey[a.dataset.go]; st.sel = n._k; st.hl = [n._k]; focusNode(n); showInfo(n); setTimeout(function () { st.hl = null; update(); }, 3200); } });
-    var orbit = null;
-    function closeOrbit() { el.classList.remove('orbit'); if (orbit) { orbit.destroy(); orbit = null; } setTimeout(function () { update(true); fit(false); }, 30); }
+    var orbit = null, stepper = null;
+    function openSteps() {
+      var go = function () {
+        if (orbit) { orbit.destroy(); orbit = null; } if (stepper) stepper.destroy();
+        var top = st.ses && DATA.byId['S' + st.ses] ? DATA.byId['S' + st.ses] : DATA.root;
+        stepper = G.LDSteps.mount(el, { DATA: DATA, top: top, onClose: closeOrbit });
+        el.classList.add('orbit'); stepper.open();
+        if (!el.classList.contains('mm-full')) { var r = el.getBoundingClientRect(); if (r.top < 0 || r.top > 200) window.scrollTo({ top: scrollY + r.top - 80, behavior: 'smooth' }); }
+      };
+      if (G.LDSteps) return go();
+      var s = document.createElement('script'); s.src = BASE.replace(/ld-mindmap\.js.*$/, 'ld-steps.js'); s.onload = go; document.head.appendChild(s);
+    }
+    function closeOrbit() { el.classList.remove('orbit'); if (orbit) { orbit.destroy(); orbit = null; } if (stepper) { stepper.destroy(); stepper = null; } setTimeout(function () { update(true); fit(false); }, 30); }
     function openOrbit() {
       var go = function () {
-        if (orbit) orbit.destroy();
+        if (orbit) orbit.destroy(); if (stepper) { stepper.destroy(); stepper = null; }
         var top = st.ses && DATA.byId['S' + st.ses] ? DATA.byId['S' + st.ses] : DATA.root;
         var start = st.sel && DATA.byKey[st.sel]; var ok = false; for (var x = start; x; x = x._p) if (x === top) ok = true;
         orbit = G.LDOrbit.mount(el, { DATA: DATA, top: top, norm: norm, onClose: closeOrbit });
@@ -617,6 +629,7 @@
       else if (a === 'lnk') { st.links = !st.links; b.classList.toggle('on', st.links); drawCross(); }
       else if (a === 'rec') { st.recall = !st.recall; st.reveal = new Set(); b.classList.toggle('on', st.recall); update(); }
       else if (a === 'orb') { openOrbit(); }
+      else if (a === 'stp') { openSteps(); }
       else if (a === 'lay') { st.pref = st.mode === 'list' ? 'bi' : 'list'; update(true); fit(false); }
       else if (a === 'zin') zoomAt(1.3, W / 2, H / 2);
       else if (a === 'zout') zoomAt(1 / 1.3, W / 2, H / 2);
