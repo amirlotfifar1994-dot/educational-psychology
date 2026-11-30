@@ -229,7 +229,7 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;margin:26px 0;line-
 .tti{flex:1;min-width:0}.tti h3{margin:0;font-size:22px;line-height:1.4}.tti .en{direction:ltr;text-align:right;color:var(--muted);font-size:13.5px}.tti .row{margin-top:6px}
 .tti .no{display:inline-block;font-size:12px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:99px;padding:0 10px;margin-bottom:2px}
 .sg{flex:none;color:var(--text,inherit)}.rg2 .arc{animation:dr 1.2s cubic-bezier(.2,.8,.2,1)}@keyframes dr{from{stroke-dasharray:0 400}}
-.tc .dt{padding:8px 0;position:relative}
+.tc .dt{padding:8px 0;position:relative;scrollbar-width:none}.tc .dt::-webkit-scrollbar{display:none}
 .tc .dt button{transition:background .2s,transform .2s,box-shadow .2s}.tc .dt button:hover{transform:translateY(-2px)}
 .tc .dt button[aria-selected=true]{background:var(--c);box-shadow:0 6px 16px color-mix(in srgb,var(--c) 40%,transparent)}
 .tbd.fd{animation:fd .35s ease}@keyframes fd{from{opacity:0;transform:translateY(8px)}}
