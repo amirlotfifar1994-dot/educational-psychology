@@ -144,7 +144,7 @@
   function mount(host, opts) {
     opts = opts || {};
     css();
-    var st = { focus: null, exp: new Set(), kinds: true, links: true, recall: false, reveal: new Set(), q: '', sel: null, ses: opts.session || 0, acc: true, mode: 'bi', pref: 'auto', relOff: new Set(), hover: null, hl: null, rhl: null };
+    var st = { focus: null, exp: new Set(), kinds: true, links: !(window.matchMedia && matchMedia('(max-width:700px)').matches), recall: false, reveal: new Set(), q: '', sel: null, ses: opts.session || 0, acc: true, mode: 'bi', pref: 'auto', relOff: new Set(), hover: null, hl: null, rhl: null };
     var el = document.createElement('div'); el.className = 'ldmm';
     el.innerHTML = '<div class="mm-bar"><div class="mm-ses" role="tablist"></div><div class="mm-row">' +
       '<input type="search" placeholder="جستجو در نقشه…" aria-label="جستجو در نقشه">' +
@@ -157,7 +157,7 @@
       '<button type="button" data-a="open">＋ بازکردن همه</button><button type="button" data-a="close">－ جمع‌کردن</button><i class="sep"></i>' +
       '<button type="button" data-a="acc" class="on" title="با باز شدن یک شاخه، شاخه‌های هم‌سطح بسته می‌شوند">تک‌شاخه</button>' +
       '<button type="button" data-a="det" class="on" title="مثال، نکته، ارجاع و کلید">جزئیات</button>' +
-      '<button type="button" data-a="lnk" class="on" title="خطوط ارتباط بین مفاهیم">روابط</button>' +
+      '<button type="button" data-a="lnk" class="'+((window.matchMedia && matchMedia('(max-width:700px)').matches)?'':'on')+'" title="خطوط ارتباط بین مفاهیم">روابط</button>' +
       '<button type="button" data-a="rec" title="متن برگ‌ها محو می‌شود؛ با لمس هر برگ آشکار می‌شود">حالت مرور</button></div></div>' +
       '<div class="mm-stage"><svg role="img" aria-label="نقشهٔ ذهنی"><g class="mm-world"><g class="mm-links"></g><g class="mm-x"></g><g class="mm-nodes"></g></g></svg>' +
       '<div class="mm-load">در حال بارگذاری نقشه…</div>' +
