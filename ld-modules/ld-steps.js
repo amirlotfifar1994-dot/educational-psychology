@@ -23,6 +23,9 @@
       '.ldmm .stp-dots button{flex:none;width:32px;height:32px;padding:0;border-radius:50%;font-weight:800;font-size:13px;display:grid;place-items:center;position:relative}',
       '.ldmm .stp-dots button.done{background:color-mix(in srgb,var(--c) 22%,var(--mm-bg));border-color:var(--c);color:var(--mm-ink)}',
       '.ldmm .stp-dots button.cur{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 28%,transparent);transform:scale(1.08)}',
+      '.ldmm .stp-dots button.weak{border-color:#e03131;box-shadow:0 0 0 2px color-mix(in srgb,#e03131 32%,transparent)}',
+      '.ldmm .stp-dots button.mast:after{content:"✓";position:absolute;bottom:-5px;inset-inline-end:-3px;width:15px;height:15px;border-radius:50%;background:#16a34a;color:#fff;font-size:10px;display:grid;place-items:center}',
+      '.stp-wk{margin-top:16px;padding:12px;border-radius:14px;border:1px dashed #e03131;background:color-mix(in srgb,#e03131 7%,var(--mm-bg))}',
       '.stp-bar{height:5px;background:color-mix(in srgb,var(--mm-ink) 9%,transparent);position:relative;overflow:hidden}',
       '.stp-bar i{position:absolute;inset-block:0;inset-inline-start:0;width:0;background:linear-gradient(90deg,var(--sc),color-mix(in srgb,var(--sc) 50%,#fff));transition:width .5s cubic-bezier(.3,.8,.2,1)}',
       '.stp-body{padding:18px 16px 8px;min-height:380px;max-height:min(64vh,620px);overflow:auto;scroll-behavior:smooth;background:radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--sc) 11%,transparent),transparent 55%)}',
@@ -72,6 +75,10 @@
     var $ = function (q) { return root.querySelector(q); };
     var body = $('.stp-body'), dots = $('.stp-dots'), bar = $('.stp-bar i'), sp = $('.sp');
     var cur = 0, shown = 0, items = [], ended = false, seen = {}, quiz = null, score = { k: 0, t: 0 };
+    var SK = 'ldstp:' + (TOP.id || 'root'), mem = { k: {}, w: {} };
+    try { var sv = JSON.parse(localStorage.getItem(SK) || 'null'); if (sv && sv.k && sv.w) mem = sv; } catch (e) {}
+    function save() { try { localStorage.setItem(SK, JSON.stringify(mem)); } catch (e) {} }
+    function candOf(i) { return flat(steps[i], 0, []).filter(function (x) { return x.n.c && x.n.c.length >= 2 && !x.n.k && x.d <= 1; }).map(function (x) { return x.n; }); }
 
     function colorOf(i) { var b = steps[i]; return b && b.col ? b.col : PAL[i % PAL.length]; }
     function flat(n, depth, out) { (n.c || []).forEach(function (c) { out.push({ n: c, d: depth }); flat(c, depth + 1, out); }); return out; }
@@ -80,9 +87,10 @@
     function total() { return steps.reduce(function (a, b, i) { return a + 1 + flat(b, 0, []).length; }, 0); }
     function doneCount() { var c = 0; steps.forEach(function (b, i) { if (i < cur) c += 1 + flat(b, 0, []).length; else if (i === cur) c += shown; }); return ended ? total() : c; }
 
+    function weakCls(i) { var c = candOf(i); if (c.some(function (n) { return mem.w[n.t]; })) return ' weak'; if (c.length && c.every(function (n) { return mem.k[n.t]; })) return ' mast'; return ''; }
     function dotsHTML() {
       dots.innerHTML = steps.map(function (b, i) {
-        return '<button type="button" data-s="' + i + '" style="--c:' + colorOf(i) + '" class="' + (i === cur && !ended ? 'cur' : (seen[i] || i < cur || ended ? 'done' : '')) + '" title="' + esc(b.t) + '">' + fa(i + 1) + '</button>';
+        return '<button type="button" data-s="' + i + '" style="--c:' + colorOf(i) + '" class="' + (i === cur && !ended ? 'cur' : (seen[i] || i < cur || ended ? 'done' : '')) + weakCls(i) + '" title="' + esc(b.t) + '">' + fa(i + 1) + '</button>';
       }).join('');
       var c = dots.querySelector('.cur'); if (c) dots.scrollLeft = c.offsetLeft - dots.clientWidth / 2;
     }
@@ -114,16 +122,24 @@
       var tmp = document.createElement('div'); tmp.innerHTML = itemHTML(items[shown], true); var el = tmp.firstChild; list.appendChild(el); shown++;
       body.scrollTop = el.offsetTop - body.clientHeight + el.offsetHeight + 24; setProgress();
     }
+    function weakHTML() {
+      var w = []; steps.forEach(function (b, i) { candOf(i).forEach(function (n) { if (mem.w[n.t]) w.push({ i: i, t: n.t }); }); });
+      if (!w.length) return '';
+      return '<div class="stp-wk"><b>⚠ برای مرور دوباره (ذخیره شده در این مرورگر)</b><div class="stp-rc">' + w.map(function (x) { return '<button type="button" data-s="' + x.i + '" style="--c:#e03131">' + esc(x.t) + ' <small>· مرحلهٔ ' + fa(x.i + 1) + '</small></button>'; }).join('') + '</div></div>';
+    }
     function finish() {
       ended = true; dotsHTML();
       body.innerHTML = '<div class="stp-end"><div style="font-size:46px">🎉</div><h3>مرور این جلسه تمام شد</h3>' + (score.t ? '<div style="font-size:15px;margin:4px 0 8px"><b>نتیجهٔ خودآزمایی: ' + fa(score.k) + ' از ' + fa(score.t) + '</b></div>' : '') + '<div style="opacity:.75">روی هر مرحله بزنید تا دوباره مرورش کنید</div><div class="stp-rc">' +
-        steps.map(function (b, i) { return '<button type="button" data-s="' + i + '" style="--c:' + colorOf(i) + '"><b style="color:' + colorOf(i) + '">' + fa(i + 1) + '.</b> ' + esc(b.t) + '</button>'; }).join('') + '</div></div>';
+        steps.map(function (b, i) { return '<button type="button" data-s="' + i + '" style="--c:' + colorOf(i) + '"><b style="color:' + colorOf(i) + '">' + fa(i + 1) + '.</b> ' + esc(b.t) + '</button>'; }).join('') + '</div>' + weakHTML() + '</div>';
       setProgress();
     }
     function pickQs() {
       var c = items.filter(function (x) { return x.n.c && x.n.c.length >= 2 && !x.n.k && x.d <= 1; });
       if (!c.length && steps[cur].c && steps[cur].c.length >= 2) return [steps[cur]];
-      var qs = []; [0, Math.floor(c.length / 2), c.length - 1].forEach(function (i) { if (c[i] && qs.indexOf(c[i].n) < 0) qs.push(c[i].n); });
+      var qs = [], pool = c.map(function (x) { return x.n; }), rank = function (n) { return mem.w[n.t] ? 0 : mem.k[n.t] ? 2 : 1; };
+      var pick = [0, Math.floor(pool.length / 2), pool.length - 1].map(function (i) { return pool[i]; }).filter(function (n, i, a) { return n && a.indexOf(n) === i; });
+      pool.forEach(function (n) { if (rank(n) === 0 && pick.indexOf(n) < 0) pick.unshift(n); });
+      qs = pick.sort(function (a, b) { return rank(a) - rank(b); }).slice(0, 3);
       return qs;
     }
     function showQuiz() {
@@ -136,7 +152,7 @@
       $('[data-a=next]').textContent = 'رد کردن ◀'; $('[data-a=all]').disabled = true; $('[data-a=prev]').disabled = false;
     }
     function quizAns(ok) {
-      score.t++; if (ok) score.k++; else (quiz.redo = quiz.redo || []).push(quiz.qs[quiz.i].t);
+      var qt = quiz.qs[quiz.i].t; score.t++; if (ok) { score.k++; mem.k[qt] = 1; delete mem.w[qt]; } else { mem.w[qt] = 1; delete mem.k[qt]; } save();
       quiz.i++; quiz.rev = false;
       if (quiz.i < quiz.qs.length) { showQuiz(); return; }
       quiz = null; if (cur < steps.length - 1) { cur++; renderStep(0); } else finish();
