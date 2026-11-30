@@ -137,7 +137,31 @@
       '.ldmm .mm-rl{display:grid;gap:6px}',
       '.ldmm .mm-ri{display:block;text-align:right;white-space:normal;border-radius:14px;padding:8px 12px;line-height:1.8;font-size:13px}',
       '.ldmm .mm-ri b{font-weight:800}',
-      '@media(prefers-reduced-motion:reduce){.ldmm .mmx,.ldmm .mmn.pulse rect{animation:none}}'
+      '@media(prefers-reduced-motion:reduce){.ldmm .mmx,.ldmm .mmn.pulse rect{animation:none}}',
+      /* ---- v3 modern layer ---- */
+      '.ldmm{border-radius:24px;box-shadow:0 20px 50px -28px color-mix(in srgb,var(--mm-acc) 55%,#000),0 0 0 1px color-mix(in srgb,var(--mm-acc) 8%,transparent)}',
+      '.ldmm .mm-bar{background:linear-gradient(180deg,color-mix(in srgb,var(--mm-acc) 7%,var(--mm-bg)),var(--mm-bg));backdrop-filter:blur(10px);position:relative;z-index:4}',
+      '.ldmm button{box-shadow:0 1px 0 #fff3 inset,0 1px 2px #0001}',
+      '.ldmm button.on{box-shadow:0 4px 12px -4px var(--mm-acc)}',
+      '.ldmm .mm-ses button.on{box-shadow:0 4px 12px -4px var(--c)}',
+      '.ldmm .mmn.d0 rect:first-child,.ldmm .mmn.d1 rect:first-child{filter:drop-shadow(0 6px 12px var(--gl,#0003))}',
+      '.ldmm .mmn.d2 rect:first-child,.ldmm .mmn.d3 rect:first-child{filter:drop-shadow(0 1px 3px #0002)}',
+      '.ldmm .mmn.sel rect:first-child{filter:drop-shadow(0 0 10px var(--gl,#0006))}',
+      '.ldmm .mmn.fdim{opacity:.13!important}',
+      '.ldmm .mm-prog{padding:7px 12px;border-bottom:1px solid var(--mm-line);display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted,#667)}',
+      '.ldmm .mm-row.mm-prog{flex-wrap:wrap;overflow:visible;gap:6px 10px}',
+      '@media(max-width:700px){.ldmm .mm-prog span{order:3;flex:1 1 100%;white-space:normal;font-size:11.5px}.ldmm .mm-prog .bar{flex:1 1 40%}}',
+      '.ldmm .mm-prog .bar{flex:1;height:7px;border-radius:99px;background:color-mix(in srgb,var(--mm-ink) 10%,transparent);overflow:hidden;min-width:60px}',
+      '.ldmm .mm-prog .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2f9e44,#94d82d);transition:width .5s cubic-bezier(.2,.8,.2,1)}',
+      '.ldmm .mm-prog span{white-space:nowrap;font-weight:700;color:var(--mm-ink)}',
+      '.ldmm .mm-prog button{padding:3px 12px;font-size:12px;background:var(--mm-acc);color:#fff;border-color:var(--mm-acc)}',
+      '.ldmm .mm-info{border-radius:20px;border-inline-start:5px solid var(--ic,var(--mm-acc));background:color-mix(in srgb,var(--mm-bg) 92%,transparent);backdrop-filter:blur(12px);box-shadow:0 22px 50px -18px #000b}',
+      '.ldmm .mm-info>b{font-size:15.5px;display:block;margin:2px 0}',
+      '.ldmm .ia{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}',
+      '.ldmm .ia button{font-size:12.5px;padding:4px 12px}',
+      '.ldmm .ia button.ok{background:#2f9e44;border-color:#2f9e44;color:#fff}',
+      '.ldmm .mm-zoom button{backdrop-filter:blur(8px);box-shadow:0 6px 16px -6px #0006}',
+      '.ldmm .mm-mini{border-radius:14px;box-shadow:0 8px 20px -10px #0006}'
     ].join('\n');
     document.head.appendChild(s);
   }
@@ -175,6 +199,7 @@
       '<button type="button" data-a="det" class="on" title="مثال، نکته، ارجاع و کلید">جزئیات</button>' +
       '<button type="button" data-a="lnk" class="'+((window.matchMedia && matchMedia('(max-width:700px)').matches)?'':'on')+'" title="خطوط ارتباط بین مفاهیم">روابط</button>' +
       '<button type="button" data-a="rec" title="متن برگ‌ها محو می‌شود؛ با لمس هر برگ آشکار می‌شود">حالت مرور</button></div></div>' +
+      '<div class="mm-row mm-prog"><div class="bar"><i></i></div><span></span><button type="button" data-a="next" title="رفتن به اولین مفهومی که هنوز «یاد گرفتم» نزده‌اید">⏭ بعدی نخوانده</button><button type="button" data-a="rst" title="پاک‌کردن پیشرفت این جلسه" style="background:transparent;color:inherit;border-color:var(--mm-line)">↺</button></div>' +
       '<div class="mm-stage"><svg role="img" aria-label="نقشهٔ ذهنی"><g class="mm-world"><g class="mm-links"></g><g class="mm-x"></g><g class="mm-nodes"></g></g></svg>' +
       '<div class="mm-load">در حال بارگذاری نقشه…</div>' +
       '<div class="mm-zoom"><button type="button" data-a="zin" aria-label="بزرگ‌نمایی">＋</button><button type="button" data-a="zout" aria-label="کوچک‌نمایی">－</button><button type="button" data-a="fit" aria-label="جاگیری">⤢</button></div>' +
@@ -185,6 +210,31 @@
     var stage = $('.mm-stage'), svg = $('svg'), world = $('.mm-world'), gL = $('.mm-links'), gX = $('.mm-x'), gN = $('.mm-nodes'), mini = $('.mm-mini'), msvg = $('.mm-mini svg'), info = $('.mm-info'), hint = $('.mm-hint'), relBox = $('.mm-rels');
     var cam = { s: 1, x: 0, y: 0, ts: 1, tx: 0, ty: 0 };
     var nodes = new Map(), order = [], raf = 0, W = 0, H = 0, destroyed = false, tourT = 0, tourI = -1;
+    /* ---------- study progress + focus ---------- */
+    var DK = 'ldmm:done', done = new Set();
+    try { done = new Set(JSON.parse(localStorage.getItem(DK) || '[]')); } catch (_) { }
+    function nid(n) { var a = []; for (var x = n; x && x !== DATA.root; x = x._p) a.push(x._n.slice(0, 22)); return a.join('/'); }
+    function saveDone() { try { localStorage.setItem(DK, JSON.stringify(Array.from(done))); } catch (_) { } }
+    function units() {
+      var top = st.ses ? DATA.root.c[st.ses - 1] : DATA.root, u = [];
+      (function w(n) { if (n.k || /^(fullbr|cardsbr)/.test(n.id || '')) return; if (n._dep === 2 || n._dep === 3) u.push(n); if (n._dep < 3) (n.c || []).forEach(w); })(top);
+      return u;
+    }
+    function renderProg() {
+      if (!DATA) return; var u = units(), d = u.filter(function (n) { return done.has(nid(n)); }).length, p = u.length ? Math.round(d * 100 / u.length) : 0;
+      var bar = $('.mm-prog .bar i'); if (bar) bar.style.width = p + '%';
+      var sp = $('.mm-prog span'); if (sp) sp.textContent = fa(d) + ' از ' + fa(u.length) + ' مفهوم یاد گرفته‌اید · ' + fa(p) + '٪';
+    }
+    function applyFocus() {
+      var on = null;
+      if (st.fcs && DATA.byKey[st.fcs]) { on = new Set(); var n = DATA.byKey[st.fcs]; for (var a = n; a; a = a._p) on.add(a._k); (function w(m) { on.add(m._k); (m.c || []).forEach(w); })(n); }
+      nodes.forEach(function (o, k) { o.fdim = !!on && !on.has(k); o.g.classList.toggle('fdim', o.fdim); });
+    }
+    function nextTodo() {
+      var n = units().filter(function (x) { return !done.has(nid(x)); })[0];
+      if (!n) { info.innerHTML = '<button type="button" class="x" aria-label="بستن">✕</button><b>🎉 همهٔ مفهوم‌های این بخش را یاد گرفته‌اید</b>'; info.hidden = false; return; }
+      stopTour(); st.sel = n._k; st.fcs = null; focusNode(n); showInfo(n);
+    }
 
     function setHint() { hint.textContent = el.classList.contains('mm-full') ? 'کشیدن: جابه‌جایی · چرخ یا دو انگشت: بزرگ‌نمایی · لمس گره: باز/بسته' : 'برای جابه‌جایی و بزرگ‌نمایی کامل «تمام‌صفحه» را بزنید · Ctrl+چرخ: زوم'; }
     function size() { var r = stage.getBoundingClientRect(); W = r.width; H = r.height; }
@@ -217,7 +267,7 @@
     }
     function setSession(n, keepCam) {
       if (orbit) closeOrbit();
-      stopTour(); st.ses = n; st.focus = n ? DATA.root.c[n - 1] : DATA.root; st.exp = new Set(); st.sel = null; st.reveal = new Set(); st.hl = null; info.hidden = true; st.q = ''; $('input[type=search]').value = '';
+      stopTour(); st.ses = n; st.focus = n ? DATA.root.c[n - 1] : DATA.root; st.exp = new Set(); st.sel = null; st.fcs = null; st.reveal = new Set(); st.hl = null; info.hidden = true; st.q = ''; $('input[type=search]').value = '';
       st.exp.add(st.focus._k);
       $$('.mm-ses button').forEach(function (b) { b.classList.toggle('on', +b.dataset.s === n); });
       buildRels(); update(true); if (!keepCam) fit(true);
@@ -323,6 +373,7 @@
       }
       if (st.ses && relCount(n)) b += '<g transform="translate(' + (n._w - 4) + ',-4)"><circle r="7.5" fill="#ffcf3d"/><text text-anchor="middle" y="4" font-size="9" style="fill:#3a2d00">🔗</text></g>';
       if (n._vd >= 1 && n._vd <= 2 && n.c && n.c.length) b += '<g class="mmd" transform="translate(5,-4)"><title>مطالب کامل این بخش</title><circle r="8.5" fill="var(--mm-bg)" stroke="var(--mm-acc)" stroke-width="1.6"/><text text-anchor="middle" y="3.6" font-size="10">📖</text></g>';
+      if (n._dep >= 2 && n._dep <= 3 && !n.k && done.has(nid(n))) b += '<g transform="translate(' + (n._w - 6) + ',' + (n._h - 1) + ')"><circle r="8" fill="#2f9e44" stroke="var(--mm-bg)" stroke-width="2"/><text text-anchor="middle" y="3.6" font-size="10" style="fill:#fff;font-weight:900">✓</text></g>';
       o.bd.innerHTML = b;
     }
     function update(instant) {
@@ -350,7 +401,7 @@
           o.top = 0; o.gone = true;
         }
       });
-      order = vis;
+      order = vis; applyFocus(); renderProg();
       if (st.mode === 'list') {
         stage.style.height = Math.ceil(st._contentH) + 'px'; svg.style.height = Math.ceil(st._contentH) + 'px';
         cam.s = cam.ts = 1; cam.x = cam.tx = 0; cam.y = cam.ty = 0;
@@ -402,7 +453,7 @@
         }
         o.path.setAttribute('d', d);
         o.path.style.stroke = c; o.path.style.color = c;o.path.style.strokeWidth = st.mode === 'list' ? 2.4 : Math.max(1.6, 7.5 - n._vd * 1.4);
-        o.path.style.opacity = Math.min(o.op, 1) * (o.dim ? .12 : .8);
+        o.path.style.opacity = Math.min(o.op, 1) * ((o.dim || o.fdim) ? .1 : .8);
       });
       drawCross();
       var cd = (cam.ts - cam.s), cx = (cam.tx - cam.x), cy = (cam.ty - cam.y);
@@ -498,6 +549,12 @@
       var h = '<button type="button" class="x" aria-label="بستن">✕</button>' + (p ? '<small>' + p + '</small>' : '') + '<b>' + (n.k ? KIND[n.k][0] + ' ' + KIND[n.k][1] + ': ' : '') + esc(n.t) + '</b>';
       if (n.c && n.c.length) h += '<small>' + fa(n.c.length) + ' زیرشاخه' + (st.exp.has(n._k) ? '' : ' · برای باز شدن بزنید') + '</small>';
       h += relsOf(n);
+      if (n._dep >= 2 && n !== st.focus) {
+        var dn = done.has(nid(n)), hasK = n.c && n.c.length;
+        h += '<div class="ia" data-n="' + n._k + '">' + (hasK ? '<button type="button" data-ia="full">📖 مطالب کامل</button><button type="button" data-ia="fcs" class="' + (st.fcs === n._k ? 'on' : '') + '">🎯 ' + (st.fcs === n._k ? 'لغو تمرکز' : 'تمرکز روی این شاخه') + '</button>' : '') +
+          '<button type="button" data-ia="done" class="' + (dn ? 'ok' : '') + '">' + (dn ? '✓ یاد گرفته‌ام' : '☐ یاد گرفتم') + '</button></div>';
+      }
+      info.style.setProperty('--ic', branchColor(n));
       info.innerHTML = h; info.hidden = false;
     }
     function showRel(li) {
@@ -596,7 +653,16 @@
       e.preventDefault(); var r = stage.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - r.left, e.clientY - r.top);
     }, { passive: false });
     stage.addEventListener('keydown', function (e) { var g = e.target.closest && e.target.closest('.mmn'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(DATA.byKey[g.dataset.k]); } });
-    info.addEventListener('click', function (e) { if (e.target.closest('.x')) { info.hidden = true; return; } var a = e.target.closest('[data-go]'); if (a) { var n = DATA.byKey[a.dataset.go]; st.sel = n._k; st.hl = [n._k]; focusNode(n); showInfo(n); setTimeout(function () { st.hl = null; update(); }, 3200); } });
+    info.addEventListener('click', function (e) {
+      if (e.target.closest('.x')) { info.hidden = true; return; }
+      var ia = e.target.closest('[data-ia]');
+      if (ia) {
+        var n0 = DATA.byKey[ia.parentNode.dataset.n], k0 = ia.dataset.ia; if (!n0) return;
+        if (k0 === 'full') openFull(n0);
+        else if (k0 === 'fcs') { st.fcs = st.fcs === n0._k ? null : n0._k; if (st.fcs) { expandTo(n0); st.exp.add(n0._k); update(); centerOn([n0].concat(kids(n0)), 1.05); } else applyFocus(); showInfo(n0); tick(); }
+        else if (k0 === 'done') { var id0 = nid(n0); done.has(id0) ? done.delete(id0) : done.add(id0); saveDone(); update(); showInfo(n0); }
+        return;
+      } var a = e.target.closest('[data-go]'); if (a) { var n = DATA.byKey[a.dataset.go]; st.sel = n._k; st.hl = [n._k]; focusNode(n); showInfo(n); setTimeout(function () { st.hl = null; update(); }, 3200); } });
     var orbit = null, stepper = null;
     function openSteps() {
       var go = function () {
@@ -659,6 +725,8 @@
       if (a === 'open') { stopTour(); (function w(x) { if (x.c && x.c.length) { if (/^(fullbr|cardsbr)/.test(x.id || '') && x !== st.focus) return; st.exp.add(x._k); x.c.forEach(w); } })(st.focus); update(); fit(true); }
       else if (a === 'close') { stopTour(); st.exp = new Set([st.focus._k]); update(); fit(true); }
       else if (a === 'tour') startTour();
+      else if (a === 'next') nextTodo();
+      else if (a === 'rst') { if (confirm('پیشرفت این جلسه پاک شود؟')) { units().forEach(function (n) { done.delete(nid(n)); }); saveDone(); update(); } }
       else if (a === 'acc') { st.acc = !st.acc; b.classList.toggle('on', st.acc); }
       else if (a === 'det') { st.kinds = !st.kinds; b.classList.toggle('on', st.kinds); update(); fit(true); }
       else if (a === 'lnk') { st.links = !st.links; b.classList.toggle('on', st.links); drawCross(); }
@@ -677,7 +745,7 @@
       setHint();
       setTimeout(function () { el.style.setProperty('--barh', ($('.mm-bar').offsetHeight || 110) + 'px'); update(true); fit(true); }, 60);
     }
-    var kd = function (e) { if (e.key === 'Escape' && el.classList.contains('mm-full')) setFull(false); };
+    var kd = function (e) { if (e.key === 'Escape') { if (st.fcs) { st.fcs = null; applyFocus(); tick(); } else if (el.classList.contains('mm-full')) setFull(false); } };
     document.addEventListener('keydown', kd);
     var lastW = 0;
     var ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(function () {
