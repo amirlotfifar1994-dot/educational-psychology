@@ -41,7 +41,8 @@ window.fillMap=function(sec,i){const p=$('[data-p="3"]',sec);if(p.dataset.done)r
  fc.insertAdjacentHTML('beforebegin',`<section class="finale" id="icards"><h2>🃏 فلش‌کارت‌های دکتر آقایی</h2><p class="lead">۷۷ فلش‌کارت متنی و متحرک؛ فیلتر جلسه، حالت مرور تک‌کارتی و ذخیرهٔ «بلدم».</p><div id="icb"></div></section>`);
  const b=$('#icb');
  let loaded=false;const boot=()=>{if(loaded)return;loaded=true;loadMod('ld-modules/ld-cards.js').then(function(){LDCards.mount(b,{session:0,chips:true})}).catch(function(){b.textContent='بارگذاری کارت‌ها ناموفق بود'})};
- if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){boot();o.disconnect()}},{rootMargin:'600px'}).observe(b)}else boot();
+ if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){boot();o.disconnect()}},{rootMargin:'900px'}).observe($('#icards'))}else boot();
+ addEventListener('hashchange',()=>{if(location.hash==='#icards')boot()});if(location.hash==='#icards')boot();document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href="#icards"]'))boot()},true);
  const t=$('#toc a[href="#fcs"]');if(t)t.insertAdjacentHTML('beforebegin','<a href="#icards"><i>🃏</i><span>فلش‌کارت‌های دکتر آقایی</span></a>');
  /* downloads bar in hero */
  const cr=$('.hero .credits');
