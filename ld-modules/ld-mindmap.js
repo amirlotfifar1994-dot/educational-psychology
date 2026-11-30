@@ -109,6 +109,22 @@
       '.ldmm .mm-mini svg{width:100%;height:100%;display:block}',
       '.ldmm .mm-stage.list .mm-mini,.ldmm.mm-full .mm-mini.hide{display:none}',
       '@media(max-width:700px){.ldmm .mm-mini{width:110px;height:70px}}',
+      '.ldmm .mmd{cursor:pointer}.ldmm .mmd:hover circle{fill:var(--mm-acc)}.ldmm .mmd text{pointer-events:none}',
+      '.mmfp{position:fixed;inset:0;z-index:200;background:#0007;display:grid;place-items:center;padding:14px;direction:rtl;animation:mmfin .25s both}',
+      '@keyframes mmfin{from{opacity:0}to{opacity:1}}',
+      '.mmfp .box{background:var(--mm-bg,#fff);color:var(--mm-ink,#1b1840);width:min(760px,100%);max-height:92vh;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px -20px #000c;font-family:inherit;animation:mmfup .3s cubic-bezier(.3,1.2,.4,1) both}',
+      '@keyframes mmfup{from{transform:translateY(24px) scale(.97);opacity:0}to{transform:none;opacity:1}}',
+      '.mmfp .hd{padding:16px 18px 12px;border-bottom:1px solid var(--mm-line,#0002);background:linear-gradient(135deg,color-mix(in srgb,var(--fc) 16%,transparent),transparent)}',
+      '.mmfp .hd h3{margin:0 0 4px;font-size:18px;line-height:1.7}.mmfp .hd small{opacity:.7;font-size:12.5px}',
+      '.mmfp .bd{padding:14px 18px;overflow:auto;line-height:1.95;font-size:14.5px}',
+      '.mmfp .bd ul{margin:4px 0;padding-inline-start:20px;list-style:none;border-inline-start:2px solid color-mix(in srgb,var(--fc) 35%,transparent)}',
+      '.mmfp .bd li{margin:3px 0;padding-inline-start:4px}.mmfp .bd li>b{font-weight:800}',
+      '.mmfp .bd .kd{display:inline-block;font-size:11px;font-weight:800;color:#fff;border-radius:99px;padding:0 8px;margin-inline-end:6px;vertical-align:1px}',
+      '.mmfp .rl{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}.mmfp .rl span{font-size:12.5px;border:1px solid var(--c);border-radius:12px;padding:3px 10px;line-height:1.6}',
+      '.mmfp .ft{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px;border-top:1px solid var(--mm-line,#0002)}',
+      '.mmfp .ft a,.mmfp .ft button{font:inherit;font-size:13px;border-radius:99px;padding:6px 16px;border:1px solid var(--mm-line,#0003);background:var(--card-s,#f3f0ff);color:inherit;text-decoration:none;cursor:pointer}',
+      '.mmfp .ft a.pri{background:var(--fc);border-color:var(--fc);color:#fff;font-weight:800}',
+      '.mmfp .ft .src{flex:1;font-size:12px;opacity:.65;min-width:150px}',
       '.ldmm .mm-hint{position:absolute;bottom:8px;inset-inline-start:14px;font-size:11.5px;color:var(--muted,#667);pointer-events:none}',
       '.ldmm .mm-stage.list .mm-hint{display:none}',
       '.ldmm .mm-load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted,#667)}',
@@ -306,6 +322,7 @@
         b += '<g transform="translate(' + bx + ',' + by + ')"><circle r="9" fill="' + (open ? 'var(--mm-acc)' : cl.c) + '" stroke="var(--mm-bg)" stroke-width="2.4"/><text class="tg" text-anchor="middle" y="4">' + (open ? '−' : fa(cnt)) + '</text></g>';
       }
       if (st.ses && relCount(n)) b += '<g transform="translate(' + (n._w - 4) + ',-4)"><circle r="7.5" fill="#ffcf3d"/><text text-anchor="middle" y="4" font-size="9" style="fill:#3a2d00">🔗</text></g>';
+      if (n._vd >= 1 && n._vd <= 2 && n.c && n.c.length) b += '<g class="mmd" transform="translate(5,-4)"><title>مطالب کامل این بخش</title><circle r="8.5" fill="var(--mm-bg)" stroke="var(--mm-acc)" stroke-width="1.6"/><text text-anchor="middle" y="3.6" font-size="10">📖</text></g>';
       o.bd.innerHTML = b;
     }
     function update(instant) {
@@ -516,7 +533,7 @@
       if (e.target.closest('.mm-zoom,.mm-info')) return;
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pts.size === 2) { var a = Array.from(pts.values()); pinch0 = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); }
-      drag = { x: e.clientX, y: e.clientY, tx: cam.tx, ty: cam.ty, moved: false, t: e.target.closest('.mmn'), l: e.target.closest('.mmxl') };
+      drag = { x: e.clientX, y: e.clientY, tx: cam.tx, ty: cam.ty, moved: false, t: e.target.closest('.mmn'), l: e.target.closest('.mmxl'), d: e.target.closest('.mmd') };
       if (st.mode === 'bi' && (el.classList.contains('mm-full') || e.pointerType === 'mouse')) { try { stage.setPointerCapture(e.pointerId); } catch (_) { } }
     });
     stage.addEventListener('pointermove', function (e) {
@@ -532,6 +549,23 @@
       if (Math.abs(dx) + Math.abs(dy) > 5) { drag.moved = true; stage.classList.add('drag'); }
       if (drag.moved && (el.classList.contains('mm-full') || e.pointerType === 'mouse')) { cam.tx = drag.tx + dx; cam.ty = drag.ty + dy; cam.x = cam.tx; cam.y = cam.ty; world.setAttribute('transform', 'translate(' + cam.x + ',' + cam.y + ') scale(' + cam.s + ')'); }
     });
+    function nearestX(n) { for (var a = n; a; a = a._p) if (a.x) return a.x; return null; }
+    function openFull(n) {
+      if (!n) return; var old = document.querySelector('.mmfp'); if (old) old.remove();
+      var col = branchColor(n), base = BASE.replace(/ld-modules\/[^\/]*$/, ''), x = nearestX(n), sr = sessionRoot(n), pg = sr && DATA.pages && DATA.pages[sr.id];
+      var list = function (m, d) { var h = '<ul>'; (m.c || []).forEach(function (c) { var k = c.k ? KIND[c.k] : null; h += '<li>' + (k ? '<span class="kd" style="background:' + KCOL[c.k] + '">' + k[0] + ' ' + k[1] + '</span>' : '') + ((c.c && c.c.length) ? '<b>' + esc(c.t) + '</b>' : esc(c.t)) + ((c.c && c.c.length) ? list(c, d + 1) : '') + '</li>'; }); return h + '</ul>'; };
+      var rs = []; (function w(m) { if (m.id) DATA.links.forEach(function (l) { var o = l.a === m.id ? DATA.byId[l.b] : l.b === m.id ? DATA.byId[l.a] : null; if (o) rs.push('<span style="--c:' + (DATA.rel[l.type] || '#777') + '"><b style="color:' + (DATA.rel[l.type] || '#777') + '">' + esc(l.type) + ':</b> ' + esc(o.t) + '</span>'); }); (m.c || []).forEach(w); })(n);
+      var path = []; for (var a = n._p; a && a !== DATA.root; a = a._p) path.unshift(esc(a.t));
+      var ov = document.createElement('div'); ov.className = 'mmfp'; ov.style.setProperty('--fc', col);
+      ov.innerHTML = '<div class="box" role="dialog" aria-modal="true"><div class="hd"><small>' + path.join(' ‹ ') + '</small><h3>' + esc(n.t) + '</h3></div><div class="bd">' + list(n, 0) + (rs.length ? '<div class="rl">' + rs.slice(0, 12).join('') + '</div>' : '') + '</div>' +
+        '<div class="ft">' + (x ? '<a class="pri" href="' + base + 'Learning-Disorders-Sessions-1-8-Explorer.html#' + x + '" target="_blank" rel="noopener">📖 متن کامل این بخش در مرورگر جلسات</a>' : '') +
+        '<a href="' + base + 'Learning-Disorders-Animated-Lesson.html" target="_blank" rel="noopener">🎓 درس تعاملی</a><button type="button" data-x>بستن ✕</button>' + (pg ? '<span class="src">منبع: ' + esc(pg) + '</span>' : '') + '</div></div>';
+      var close = function () { ov.remove(); document.removeEventListener('keydown', kk); };
+      var kk = function (e) { if (e.key === 'Escape') close(); };
+      ov.addEventListener('click', function (e) { if (e.target === ov || e.target.closest('[data-x]')) close(); });
+      document.addEventListener('keydown', kk); document.body.appendChild(ov);
+    }
+    function nearestXDummy() { }
     function flowFor(k) {
       var key = k || st.sel, on = new Set();
       if (key && DATA.byKey[key]) { var n = DATA.byKey[key]; while (n) { on.add(n._k); n = n._p; } (DATA.byKey[key].c || []).forEach(function (c) { on.add(c._k); }); }
@@ -549,7 +583,8 @@
     function up(e) {
       pts.delete(e.pointerId); pinch0 = 0; stage.classList.remove('drag');
       if (drag && !drag.moved) {
-        if (drag.l) { showRel(+drag.l.dataset.l); }
+        if (drag.d && drag.t) { openFull(DATA.byKey[drag.t.dataset.k]); }
+        else if (drag.l) { showRel(+drag.l.dataset.l); }
         else if (drag.t) toggle(DATA.byKey[drag.t.dataset.k]);
         else info.hidden = true;
       }
@@ -621,7 +656,7 @@
       var b = e.target.closest('button[data-a],button[data-s]'); if (!b) return;
       if (b.dataset.s !== undefined) { setSession(+b.dataset.s); return; }
       var a = b.dataset.a;
-      if (a === 'open') { stopTour(); (function w(x) { if (x.c && x.c.length) { st.exp.add(x._k); x.c.forEach(w); } })(st.focus); update(); fit(true); }
+      if (a === 'open') { stopTour(); (function w(x) { if (x.c && x.c.length) { if (/^(fullbr|cardsbr)/.test(x.id || '') && x !== st.focus) return; st.exp.add(x._k); x.c.forEach(w); } })(st.focus); update(); fit(true); }
       else if (a === 'close') { stopTour(); st.exp = new Set([st.focus._k]); update(); fit(true); }
       else if (a === 'tour') startTour();
       else if (a === 'acc') { st.acc = !st.acc; b.classList.toggle('on', st.acc); }
@@ -657,6 +692,7 @@
       setSession(st.ses, false); size(); fit(false);
       if (opts.full) setFull(true);
     }).catch(function (err) { var l = $('.mm-load'); if (l) l.textContent = 'بارگذاری نقشه ناموفق بود'; console.error(err); });
+    el._dbg = { st: st, nodes: nodes, cam: cam, byKey: function (k) { return DATA.byKey[k]; } };
     return { el: el, setSession: function (n) { if (DATA) setSession(n); else opts.session = n; }, destroy: function () { destroyed = true; stopTour(); document.removeEventListener('keydown', kd); if (ro) ro.disconnect(); } };
   }
   G.LDMindMap = { mount: mount };
