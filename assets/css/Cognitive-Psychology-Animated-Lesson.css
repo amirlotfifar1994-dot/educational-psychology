@@ -353,3 +353,4 @@ nav .n1{min-width:0}nav .n1 b{min-width:0;overflow:hidden;text-overflow:ellipsis
 .s7fig{width:100%;border-radius:14px;background:#fff;margin-top:12px}
 #ilSvg,#gzSvg{background:var(--card-s);border-radius:16px;border:1px solid var(--line)}
 #s7 input[type=range]{width:100%}
+.aiWrap{display:grid;place-items:center;padding:10px}.aiSq{position:relative;width:min(240px,70vw);aspect-ratio:1;border-radius:18px;background:#ff3b6b;transition:background .4s}.aiSq i{position:absolute;inset:0;margin:auto;width:14px;height:14px;border-radius:50%;background:#fff}
