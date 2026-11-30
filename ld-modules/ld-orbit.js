@@ -54,10 +54,10 @@
       '.orb-t{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}',
       '.orb-n{position:absolute;top:-4px;inset-inline-end:-4px;min-width:21px;height:21px;border-radius:99px;background:var(--mm-bg);color:var(--bc);border:2px solid var(--bc);font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 4px;line-height:1}',
       '.orb-ic{position:absolute;top:-6px;inset-inline-end:-4px;font-size:15px}',
-      '.ldmm button.orb-core{white-space:normal;position:absolute;left:50%;top:50%;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff;padding:14px;cursor:pointer;border:0;font-weight:800;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--bc) 60%,#fff),var(--bc) 65%);box-shadow:0 0 0 8px color-mix(in srgb,var(--bc) 18%,transparent),0 0 0 18px color-mix(in srgb,var(--bc) 8%,transparent),0 24px 50px -16px var(--bc);animation:orbpop .5s cubic-bezier(.3,1.4,.5,1) both;transform:translate(-50%,-50%);z-index:3}',
+      '.ldmm button.orb-core{white-space:normal;position:absolute;left:50%;top:50%;border-radius:50%;display:grid;place-items:center;text-align:center;color:#fff;padding:14px;cursor:pointer;border:0;font-weight:800;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--bc) 60%,#fff),var(--bc) 65%);box-shadow:0 0 0 8px color-mix(in srgb,var(--bc) 18%,transparent),0 0 0 18px color-mix(in srgb,var(--bc) 8%,transparent),0 24px 50px -16px var(--bc);animation:orbpop .5s cubic-bezier(.3,1.4,.5,1) both;z-index:3}',
       '.orb-core small{display:block;font-weight:600;font-size:11px;opacity:.85;margin-top:3px}',
       '.ldmm button.orb-core.leafc{background:var(--mm-bg);color:var(--mm-ink);border:3px solid var(--bc);cursor:default}',
-      '.ldmm button.orb-core:hover{transform:translate(-50%,-50%)}.ldmm button.orb-core:not(.leafc):hover{filter:brightness(1.08);color:#fff}',
+      '.ldmm button.orb-core:hover{transform:none}.ldmm button.orb-core:not(.leafc):hover{filter:brightness(1.08);color:#fff}',
       '.orb-bar{position:absolute;bottom:8px;inset-inline:0;display:flex;justify-content:center;gap:6px;z-index:4;pointer-events:none}',
       '.orb-bar button{pointer-events:auto;font-size:12px;padding:3px 12px;background:var(--mm-bg)}',
       '.orb-pn{border-top:1px solid var(--mm-line);padding:12px 14px;font-size:14px;line-height:1.95;max-height:230px;overflow:auto;background:color-mix(in srgb,var(--mm-bg) 96%,var(--oc))}',
@@ -66,6 +66,16 @@
       '.orb-pn .rl button{white-space:normal;text-align:start;font-size:12.5px;border-radius:14px;padding:4px 12px;border-color:var(--c);line-height:1.6}',
       '.orb-pn .rl button b{color:var(--c)}',
       '.orb-pn .go{background:var(--oc);color:#fff;border-color:var(--oc)}',
+      '@keyframes orbfloat{50%{translate:0 -6px}}',
+      '@keyframes orbfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}',
+      '@keyframes orbdrift{to{background-position:0 0,48px 24px}}',
+      '@keyframes orbring{from{transform:scale(1);opacity:.55}to{transform:scale(1.75);opacity:0}}',
+      '.orb-st{animation:orbdrift 14s linear infinite}',
+      '.ldmm button.orb-ob{animation:orbpop .5s cubic-bezier(.3,1.5,.5,1) both,orbfloat 5.5s ease-in-out infinite;animation-delay:var(--d,0ms),calc(var(--d,0ms) + 500ms)}',
+      '.ldmm button.orb-core:before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--bc);animation:orbring 2.8s ease-out infinite;pointer-events:none}',
+      '.orb-pn>*{animation:orbfade .35s both}',
+      '.orb-fly{position:absolute;z-index:8;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;text-align:center;padding:8px;font-size:13px;background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--bc) 60%,#fff),var(--bc) 65%);box-shadow:0 0 0 8px color-mix(in srgb,var(--bc) 20%,transparent),0 24px 50px -16px var(--bc);pointer-events:none;transform-origin:50% 50%}',
+      '.orb-sc.dive.out{transform:none;opacity:0}',
       '@media(max-width:700px){.orb-st{min-height:480px;height:62vh}.orb-top .sr{flex-basis:120px}}',
       '@media(prefers-reduced-motion:reduce){.orb-ring,.orb-in{animation:none!important}}'
     ].join('\n');
@@ -143,7 +153,7 @@
           var a = off + (2 * Math.PI * j / list.length), x = Math.cos(a) * rad, y = Math.sin(a) * rad, cc = colorFor(c, kids.indexOf(c)), leaf = !(c.c && c.c.length), fs = r >= 50 ? 13 : r >= 38 ? 12 : 11;
           var lines = Math.max(2, Math.floor(r * 1.55 / (fs * 1.45)));
           s += '<div class="orb-sp" style="--bc:' + cc + ';--rot:rotate(' + a + 'rad);width:' + rad + 'px;transform:rotate(' + a + 'rad) scaleX(0)"></div>';
-          s += '<button type="button" class="orb-ob ' + (leaf ? 'leaf' : '') + '" data-k="' + c._k + '" style="--bc:' + cc + ';left:' + (x - r).toFixed(1) + 'px;top:' + (y - r).toFixed(1) + 'px;width:' + 2 * r + 'px;height:' + 2 * r + 'px;animation-delay:' + (kids.indexOf(c) * 38) + 'ms" title="' + esc(c.t) + '">' +
+          s += '<button type="button" class="orb-ob ' + (leaf ? 'leaf' : '') + '" data-k="' + c._k + '" style="--bc:' + cc + ';left:' + (x - r).toFixed(1) + 'px;top:' + (y - r).toFixed(1) + 'px;width:' + 2 * r + 'px;height:' + 2 * r + 'px;--d:' + (kids.indexOf(c) * 38) + 'ms" title="' + esc(c.t) + '">' +
             '<span class="orb-in"><span class="orb-t" style="font-size:' + fs + 'px;-webkit-line-clamp:' + lines + '">' + esc(short(c.t, 70)) + '</span></span>' +
             (c.k ? '<span class="orb-ic">' + KIND[c.k][0] + '</span>' : (c.c && c.c.length ? '<span class="orb-n">' + fa(c.c.length) + '</span>' : '')) + '</button>';
         });
@@ -155,14 +165,23 @@
       if (kids.length) { h += ringOf(kin, Rin, a0, 'r1'); if (two) h += ringOf(kout, R, a0 + Math.PI / Math.max(1, kout.length), 'r2'); }
       var isLeafCore = !kids.length, fsC = Rc > 70 ? 15 : 13, linesC = Math.floor(Rc * 1.5 / (fsC * 1.5));
       var cr2 = isLeafCore ? Math.min(base - 24, 130) : Rc;
-      h += '<button type="button" class="orb-core ' + (isLeafCore ? 'leafc' : '') + '" data-a="up" style="--bc:' + col + ';width:' + 2 * cr2 + 'px;height:' + 2 * cr2 + 'px" title="' + (C === TOP ? '' : 'بازگشت یک سطح') + '"><span><span class="orb-t" style="font-size:' + (isLeafCore ? 14 : fsC) + 'px;-webkit-line-clamp:' + (isLeafCore ? 6 : linesC) + '">' + esc(short(C.t, 90)) + '</span>' +
+      h += '<button type="button" class="orb-core ' + (isLeafCore ? 'leafc' : '') + '" data-a="up" style="--bc:' + col + ';width:' + 2 * cr2 + 'px;height:' + 2 * cr2 + 'px;margin:' + (-cr2) + 'px 0 0 ' + (-cr2) + 'px" title="' + (C === TOP ? '' : 'بازگشت یک سطح') + '"><span><span class="orb-t" style="font-size:' + (isLeafCore ? 14 : fsC) + 'px;-webkit-line-clamp:' + (isLeafCore ? 6 : linesC) + '">' + esc(short(C.t, 90)) + '</span>' +
         (C !== TOP ? '<small>⤴ بالا</small>' : '<small>' + fa(kids.length) + ' شاخه</small>') + '</span></button>';
       sc.innerHTML = h;
       sc.className = 'orb-sc';
       crumbs(); sel = C; panel(C);
     }
 
-    function go(n, up) {
+    function fly(b, n) {
+      if (reduce || !b.animate) return;
+      var sr = st.getBoundingClientRect(), br = b.getBoundingClientRect(), core = sc.querySelector('.orb-core'), cr0 = core.getBoundingClientRect();
+      var el = document.createElement('div'); el.className = 'orb-fly';
+      el.style.cssText = '--bc:' + b.style.getPropertyValue('--bc') + ';left:' + (br.left - sr.left) + 'px;top:' + (br.top - sr.top) + 'px;width:' + br.width + 'px;height:' + br.height + 'px';
+      el.textContent = short(n.t, 40); st.appendChild(el);
+      var dx = (sr.width / 2) - (br.left - sr.left) - br.width / 2, dy = (sr.height / 2) - (br.top - sr.top) - br.height / 2, k = cr0.width / br.width;
+      var an = el.animate([{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k * 1.02 + ')' }], { duration: 420, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
+      an.onfinish = function () { setTimeout(function () { el.remove(); }, 120); };
+    }    function go(n, up, dive) {
       if (!n || busy) return;
       if (!(n.c && n.c.length)) { C ? 0 : 0; }
       var target = n;
@@ -171,12 +190,12 @@
       busy = true;
       var d = up ? ' up' : '';
       if (!C || reduce) { C = target; render(); busy = false; if (target !== n) select(n); return; }
-      sc.className = 'orb-sc out' + d;
+      sc.className = 'orb-sc out' + d + (dive ? ' dive' : '');
       setTimeout(function () {
         C = target; sc.className = 'orb-sc inn' + d; render();
         sc.className = 'orb-sc inn' + d; void sc.offsetWidth; sc.className = 'orb-sc' + d;
         busy = false; if (target !== n) select(n);
-      }, 240);
+      }, dive ? 380 : 240);
     }
     function select(n) {
       sel = n; panel(n);
@@ -194,7 +213,7 @@
       if (b.closest('.orb-crumbs')) { var t = DATA.byKey[b.dataset.k]; if (t !== C) go(t, true); return; }
       if (b.classList.contains('orb-ob')) {
         var n = DATA.byKey[b.dataset.k];
-        if (n.c && n.c.length) go(n); else select(n);
+        if (n.c && n.c.length) { fly(b, n); go(n, false, true); } else select(n);
       }
     });
     root.addEventListener('mouseover', function (e) { var b = e.target.closest('.orb-ob'); if (b && !busy) { var n = DATA.byKey[b.dataset.k]; if (n !== sel) { sel = n; panel(n); } } });
