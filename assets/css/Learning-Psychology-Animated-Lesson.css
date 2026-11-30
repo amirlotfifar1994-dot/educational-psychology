@@ -472,3 +472,9 @@ nav .n1 b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 .btn[data-cz].on{background:linear-gradient(135deg,var(--a1),var(--a3));color:#fff;border-color:transparent}
 #quiz .note a.btn{display:inline-block;margin:2px 3px;text-decoration:none}
 
+/* touch targets */
+@media (pointer:coarse),(max-width:700px){
+#glbtn,#hlbtn,.x{min-width:44px;min-height:44px}
+input[type=range]{min-height:32px;padding:8px 0;background-clip:content-box}
+}
+
