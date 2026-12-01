@@ -928,6 +928,13 @@ ANI.hull=(st,ct)=>{let Dv=50,H=30;
  const b=$$('.bz',st);const draw=()=>{const E=(Dv/100)*(H/100);setbz(b[0],Dv/100);setbz(b[1],H/100);setbz(b[2],E);$('#hr',st).style.transform='translateX('+(-E*180)+'px)';$('#hlx',st).textContent=Dv<10?'بدون سائق (سیری) واکنشی نیست، حتی با عادت قوی.':H<10?'بدون عادت (تقویت‌های قبلی) سائق به‌تنهایی رفتار هدفمند نمی‌سازد.':E>.5?'پتانسیل بالا: موش سریع و مطمئن می‌دود.':'پتانسیل متوسط: واکنش کند یا ضعیف.'};
  mkr(ct,'گرسنگی (سائق)',0,100,Dv,1,v=>{Dv=v;draw()});mkr(ct,'تعداد تقویت‌های قبلی (عادت)',0,100,H,1,v=>{H=v;draw()});};
 
+
+/* ---- one-time cache cleanup per build ---- */
+(function(){const B='tw-20261201c';try{if(localStorage.getItem('tw-build')===B)return;localStorage.setItem('tw-build',B)}catch(e){return}
+ (async()=>{try{if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.update().catch(()=>{})}
+  if('caches' in window){for(const k of await caches.keys()){const c=await caches.open(k);for(const rq of await c.keys()){if(/Learning-Theories-World|Skinner-Critique|\/index\.html|\/$/.test(rq.url))await c.delete(rq)}}}
+  if(!sessionStorage.getItem('tw-rl')){sessionStorage.setItem('tw-rl','1');location.reload()}}catch(e){}})()})();
+
 /* ---------- sheet ---------- */
 function openF(fam,focus,tab){S.cat=fam;S.sel=focus||('_'+fam);if(focus&&tab)(TS[focus]=TS[focus]||{tab:'sum',step:0}).tab=tab;drawCat();$('#md').classList.add('on');document.body.style.overflow='hidden';
  const want=focus?'#t/'+focus:'#c/'+fam;if(location.hash!==want)history.pushState(null,'',want);
@@ -993,7 +1000,7 @@ function drawCat(){const fam=S.cat,l=famList(fam),F=FAM[fam];const sh=$('#sheet'
  <section class="tc in"><header><div class="tti"><h3>دسته‌های دیگر</h3></div></header><div class="ctl">${Object.keys(FAM).filter(k=>k!==fam).map(k=>`<button class="btn g" data-cat="${k}" style="border-color:hsl(${FAM[k].c} 60% 50%)">${FAM[k].i} ${SHORT[k]}</button>`).join('')}</div></section><p class="hint" style="padding:10px 0 40px">تصاویر و خلاصه‌های «درباره» از ویکی‌پدیا و ویکی‌مدیا کامنز با مجوز آزاد هستند.</p></main><button class="fab" id="fab" aria-label="بازگشت به بالا">↑</button>`;
  sh.scrollTop=0;$('#cl').onclick=closeT;
  const hero=$('.ch',sh),hb=$('#hb',sh);
- const act=id=>{$$('.nd',sh).forEach(g=>g.classList.toggle('act',g.dataset.n===id));$$('.lk',sh).forEach(k=>k.classList.toggle('on',!!id&&(k.dataset.a===id||k.dataset.b===id)));$('#cs').classList.toggle('has',!!id)};
+ const act=id=>{$$('.nd',sh).forEach(g=>g.classList.toggle('act',g.dataset.n===id));$$('.lk',sh).forEach(k=>k.classList.toggle('on',!!id&&(k.dataset.a===id||k.dataset.b===id)));const _cs=$('#cs');if(_cs)_cs.classList.toggle('has',!!id)};
  const show=g=>{const t=BY[g.dataset.n];act(t.id);const hr=$('.cs',sh).getBoundingClientRect(),r=g.getBoundingClientRect();
   hb.innerHTML=`<div class="hbr">${pic(t)}<div><b>${t.fa}</b><small>${t.en} — ${t.who} — ${fa(t.y)}</small></div></div>${t.ess}<div class="ctl"><button class="btn" data-open="${t.id}">صفحهٔ نظریه ←</button></div>`;hb.hidden=false;
   const w=Math.min(310,hr.width-16);hb.style.width=w+'px';let x=r.left+r.width/2-hr.left-w/2;x=Math.max(8,Math.min(hr.width-w-8,x));hb.style.left=x+'px';
@@ -1059,7 +1066,7 @@ function drawT(id){window.__thp=1;Promise.resolve().then(()=>{window.__thp=0});i
   if(b=g('[data-nav]')){openT(b.dataset.nav);return}
   if(g('[data-jump]')){const k=g('[data-jump]').dataset.jump;if(k==='top')sh.scrollTo({top:0,behavior:'smooth'});else jumpTo(k);return}
   shClick(e)};
- sh.onscroll=()=>{const m=sh.scrollHeight-sh.clientHeight;$('#pg').style.transform='scaleX('+(m>0?sh.scrollTop/m:0)+')';$('#fab').classList.toggle('on',sh.scrollTop>700);const cur=sh.scrollTop+160>=($('#rel').offsetTop)?'rel':sh.scrollTop+160>=$('#tabs').offsetTop?'tabs':'top';$$('.isn [data-jump]',sh).forEach(x=>x.classList.toggle('on',x.dataset.jump===cur))};sh.onscroll();
+ sh.onscroll=()=>{if(!$('#pg')||!$('#fab')||!$('#rel')||!$('#tabs'))return;const m=sh.scrollHeight-sh.clientHeight;$('#pg').style.transform='scaleX('+(m>0?sh.scrollTop/m:0)+')';$('#fab').classList.toggle('on',sh.scrollTop>700);const cur=sh.scrollTop+160>=($('#rel').offsetTop)?'rel':sh.scrollTop+160>=$('#tabs').offsetTop?'tabs':'top';$$('.isn [data-jump]',sh).forEach(x=>x.classList.toggle('on',x.dataset.jump===cur))};sh.onscroll();
  sh.classList.remove('sail');void sh.offsetWidth;sh.classList.add('sail')}
 
 /* ---- modern popup (quick-look) system ---- */
