@@ -4,15 +4,15 @@ const HUE={'روش‌شناسی':215,'زیستی':150,'شناختی':265,'اجت
 const ICO={'روش‌شناسی':'🧪','زیستی':'🧬','شناختی':'🧠','اجتماعی':'👥','انگیزشی':'🎯','عصب‌شناختی':'⚡','اخلاقی':'⚖️'};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-let V={};try{V=JSON.parse(localStorage.getItem('sk-v2')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('sk-v2',JSON.stringify(V))}catch(e){}};
+let V={};try{V=JSON.parse(localStorage.getItem('sk-v3')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('sk-v3',JSON.stringify(V))}catch(e){}};
 let f='همه';
 const ANG=['همه',...Object.keys(HUE)];
 /* ---- scale ---- */
 let cur=0,tgt=0,raf=0;
 function drawScale(a){const cx=150,cy=46,L=104,r=a*Math.PI/180;const R=[cx+Math.cos(r)*L,cy+Math.sin(r)*L],Lf=[cx-Math.cos(r)*L,cy-Math.sin(r)*L];
  const pan=(p,col,lab)=>`<g><path d="M${p[0]} ${p[1]}L${p[0]-34} ${p[1]+70}M${p[0]} ${p[1]}L${p[0]+34} ${p[1]+70}" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M${p[0]-44} ${p[1]+70}h88a44 26 0 0 1-88 0z" fill="${col}" fill-opacity=".45" stroke="#fff" stroke-width="2.5"/><text x="${p[0]}" y="${p[1]+120}" text-anchor="middle" fill="#fff" font-size="13" font-family="inherit">${lab}</text></g>`;
- $('#sc').innerHTML=`<path d="M150 46V170M104 178h92" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M${Lf[0]} ${Lf[1]}L${R[0]} ${R[1]}" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="46" r="10" fill="#fff"/>${pan(R,'#ff7a6b','شاکی')}${pan(Lf,'#4cc38a','متهم')}`}
+ $('#sc').innerHTML=`<path d="M150 46V170M104 178h92" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M${Lf[0]} ${Lf[1]}L${R[0]} ${R[1]}" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="46" r="10" fill="#fff"/>${pan(R,'#ff7a6b','نقد')}${pan(Lf,'#4cc38a','پاسخ')}`}
 function anim(){cur+=(tgt-cur)*.12;if(Math.abs(tgt-cur)<.05)cur=tgt;drawScale(cur);if(cur!==tgt)raf=requestAnimationFrame(anim)}
 function setScale(a){tgt=a;cancelAnimationFrame(raf);if(matchMedia('(prefers-reduced-motion:reduce)').matches){cur=a;drawScale(a)}else anim()}
 /* ---- cases ---- */
@@ -20,24 +20,23 @@ const meter=n=>`<span class="meter" aria-label="${fa(n)} از ۳">${[1,2,3].map(
 function draw(){
  $('#angles').innerHTML=ANG.map(a=>`<button class="chip" aria-pressed="${a===f}" data-a="${a}">${ICO[a]||'📁'} ${a}</button>`).join('');
  $('#cases').innerHTML=C.map((c,i)=>{if(f!=='همه'&&c.a!==f)return'';const m=c.s.match(/^(.*?\(\d{4}[^)]*\))(.*)$/);const v=V[i];
- return `<article class="case ${v!==undefined?'voted':''}" style="--h:${HUE[c.a]}" id="c${i}"><span class="stamp">رأی ثبت شد</span>
- <div class="ch"><div class="badge" aria-hidden="true">${ICO[c.a]}</div><div><div class="cn">پروندهٔ ${fa(i+1)} از ${fa(C.length)} — ${c.a} — سال ${fa(c.y)}</div><h2>${c.n}</h2></div></div>
- <div class="parties"><div><small>شاکی</small>${c.n}</div><div><small>متهم</small>نظریهٔ تقویت اسکینر</div></div>
+ return `<article class="case ${v!==undefined?'voted':''}" style="--h:${HUE[c.a]}" id="c${i}"><span class="stamp">نظر شما ثبت شد</span>
+ <div class="ch"><div class="badge" aria-hidden="true">${ICO[c.a]}</div><div><div class="cn">نقد ${fa(i+1)} از ${fa(C.length)} — ${c.a} — سال ${fa(c.y)}</div><h2>${c.n}</h2></div></div>
  <div class="body"><div class="chips"><span class="pill">قوت شواهد ${meter(c.ev)} ${c.evt}</span><span class="pill">اثر بر نظریه: ${c.ef}</span></div>
  <div class="src">${m?'<b>'+m[1]+'</b>'+m[2]:c.s}</div>
- <div class="box b-no"><b>🔎 ادعای شاکی</b>${c.p}</div>
- <details><summary>🛡️ دفاعیهٔ متهم و ارزیابی</summary><div class="box b-ok"><b>دفاعیه</b>${c.d}</div><div class="box b-a"><b>📌 ارزیابی</b>${c.i}</div></details>
- <details><summary>💡 نظریه و راهکار برآمده از این پرونده</summary><div class="box b-a"><b>نظریهٔ برآمده</b>${c.th}</div><div class="box b-m"><b>🛠️ راهکار عملی</b>${c.rm}</div></details></div>
- <div class="vote"><h3>رأی شما: این نقد…</h3><div class="vrow">
-  <button class="vb v2" data-i="${i}" data-v="2" aria-pressed="${v===2}"><b>⚖️</b>قانع‌کننده است</button>
-  <button class="vb v1" data-i="${i}" data-v="1" aria-pressed="${v===1}"><b>🤔</b>تا حدی</button>
-  <button class="vb v0" data-i="${i}" data-v="0" aria-pressed="${v===0}"><b>🛡️</b>دفاع کافی است</button></div></div></article>`}).join('');
+ <div class="box b-no"><b>🔎 نقد چه می‌گوید</b>${c.p}</div>
+ <details><summary>🛡️ پاسخ رفتارگرایان و ارزیابی</summary><div class="box b-ok"><b>پاسخ رفتارگرایان</b>${c.d}</div><div class="box b-a"><b>📌 ارزیابی</b>${c.i}</div></details>
+ <details><summary>💡 نظریه و راهکار برآمده از این نقد</summary><div class="box b-a"><b>نظریهٔ برآمده</b>${c.th}</div><div class="box b-m"><b>🛠️ راهکار عملی</b>${c.rm}</div></details></div>
+ <div class="vote"><h3>نظر شما: این نقد…</h3><div class="vrow">
+  <button class="vb v2" data-i="${i}" data-v="2" aria-pressed="${v===2}"><b>🎯</b>وارد است</button>
+  <button class="vb v1" data-i="${i}" data-v="1" aria-pressed="${v===1}"><b>🤔</b>تا حدی وارد است</button>
+  <button class="vb v0" data-i="${i}" data-v="0" aria-pressed="${v===0}"><b>🛡️</b>پاسخ کافی است</button></div></div></article>`}).join('');
  stats()}
 function stats(){const vals=Object.values(V);const n=vals.length;const p=vals.filter(x=>x===2).length,m=vals.filter(x=>x===1).length,d=vals.filter(x=>x===0).length;
  $('#sp').textContent=fa(p);$('#sm').textContent=fa(m);$('#sd').textContent=fa(d);
  setScale(n?((p-d)/n)*16:0);
- $('#prog').innerHTML=`${fa(n)} از ${fa(C.length)} پرونده بررسی شد<i><u style="width:${n/C.length*100}%"></u></i>`;
- $('#verd').disabled=n<3;$('#verd').textContent=n<3?'حکم (دست‌کم ۳ رأی)':'صدور حکم'}
+ $('#prog').innerHTML=`${fa(n)} از ${fa(C.length)} نقد بررسی شد<i><u style="width:${n/C.length*100}%"></u></i>`;
+ $('#verd').disabled=n<3;$('#verd').textContent=n<3?'جمع‌بندی (دست‌کم ۳ نظر)':'جمع‌بندی من'}
 $('#angles').onclick=e=>{const b=e.target.closest('[data-a]');if(b){f=b.dataset.a;draw()}};
 $('#cases').onclick=e=>{const b=e.target.closest('.vb');if(!b)return;V[b.dataset.i]=+b.dataset.v;save();const y=scrollY;draw();scrollTo(0,y)};
 /* ---- verdict ---- */
@@ -50,14 +49,14 @@ function verdict(){const g={};C.forEach((c,i)=>{if(V[i]!==undefined)(g[c.a]=g[c.
  const vals={};Object.keys(g).forEach(a=>vals[a]=g[a].reduce((x,y)=>x+y,0)/(g[a].length*2));
  const n=Object.keys(V).length;const avg=Object.values(V).reduce((a,b)=>a+b,0)/(n*2);
  const rank=C.map((c,i)=>[c,V[i]]).filter(x=>x[1]!==undefined).sort((a,b)=>b[1]-a[1]);
- const txt=avg>.66?'از نگاه شما نظریه با ضربه‌های جدی روبه‌رو شده است.':avg>.33?'از نگاه شما نظریه آسیب دیده اما فروریخته نیست؛ بیشتر محدود شده تا رد.':'از نگاه شما رفتارگراها از بیشتر نقدها دفاع موفق کرده‌اند.';
- const lab=['دفاع کافی است','تا حدی','قانع‌کننده است'];
- $('#sheet').innerHTML=`<h2 style="margin:0">⚖️ حکم نهایی شما</h2><p><b>${txt}</b></p>${radar(vals)}<div class="rank">${rank.map(([c,v])=>`<div><span>${c.n}</span><b style="color:${v===2?'var(--no)':v===1?'var(--mid)':'var(--ok)'}">${lab[v]}</b></div>`).join('')}</div><div class="box b-a"><b>نتیجهٔ علمی</b>اسکینر کاملاً رد نشد؛ دامنهٔ ادعایش محدود شد. زیست‌شناسی، شناخت و اجتماع به تقویت اضافه شدند و تقویت در بالین و آموزش همچنان کاربرد دارد.</div>
- <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="cp">کپی حکم</button><button class="btn g" id="rs">پاک‌کردن رأی‌ها</button><button class="btn g" id="cl">بستن</button></div><p id="cm" style="color:var(--muted)"></p>`;
+ const txt=avg>.66?'از نگاه شما نقدهای جدی بر این نظریه وارد شده است.':avg>.33?'از نگاه شما نظریه آسیب دیده اما فروریخته نیست؛ بیشتر محدود شده تا رد.':'از نگاه شما پاسخ رفتارگرایان برای بیشتر نقدها کافی بوده است.';
+ const lab=['پاسخ کافی است','تا حدی وارد است','نقد وارد است'];
+ $('#sheet').innerHTML=`<h2 style="margin:0">🧭 جمع‌بندی شما</h2><p><b>${txt}</b></p>${radar(vals)}<div class="rank">${rank.map(([c,v])=>`<div><span>${c.n}</span><b style="color:${v===2?'var(--no)':v===1?'var(--mid)':'var(--ok)'}">${lab[v]}</b></div>`).join('')}</div><div class="box b-a"><b>نتیجهٔ علمی</b>اسکینر کاملاً رد نشد؛ دامنهٔ ادعایش محدود شد. زیست‌شناسی، شناخت و اجتماع به تقویت اضافه شدند و تقویت در بالین و آموزش همچنان کاربرد دارد.</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="cp">کپی جمع‌بندی</button><button class="btn g" id="rs">پاک‌کردن نظرها</button><button class="btn g" id="cl">بستن</button></div><p id="cm" style="color:var(--muted)"></p>`;
  $('#md').classList.add('on');
  $('#cl').onclick=()=>$('#md').classList.remove('on');
- $('#rs').onclick=()=>{if(confirm('همهٔ رأی‌ها پاک شود؟')){V={};save();$('#md').classList.remove('on');draw()}};
- $('#cp').onclick=()=>{const t='حکم من دربارهٔ نظریهٔ اسکینر: '+txt+'\n'+rank.map(([c,v])=>'- '+c.n+': '+lab[v]).join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('#cm').textContent='کپی شد',()=>$('#cm').textContent='کپی نشد؛ متن را دستی انتخاب کنید')}}
+ $('#rs').onclick=()=>{if(confirm('همهٔ نظرها پاک شود؟')){V={};save();$('#md').classList.remove('on');draw()}};
+ $('#cp').onclick=()=>{const t='جمع‌بندی من دربارهٔ نظریهٔ اسکینر: '+txt+'\n'+rank.map(([c,v])=>'- '+c.n+': '+lab[v]).join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('#cm').textContent='کپی شد',()=>$('#cm').textContent='کپی نشد؛ متن را دستی انتخاب کنید')}}
 $('#verd').onclick=verdict;
 $('#md').onclick=e=>{if(e.target.id==='md')$('#md').classList.remove('on')};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#md').classList.remove('on')});
