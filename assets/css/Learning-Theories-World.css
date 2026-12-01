@@ -659,3 +659,9 @@ body.wtab .flt,body[style*="hidden"] .flt{display:none}
 
 #sheet{overflow-x:hidden!important}
 .flt button{width:34px;height:34px;font-size:14px}
+
+.jm{position:fixed;bottom:calc(64px + env(safe-area-inset-bottom));inset-inline-end:14px;z-index:22;width:min(300px,calc(100vw - 28px));max-height:52vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 18px 44px -12px rgba(20,30,60,.5);animation:vin .2s both}
+.jm[hidden]{display:none}
+.jm button{display:block;width:100%;text-align:start;border:0;background:transparent;border-radius:12px;min-height:42px;padding:2px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.jm button:hover{background:var(--bg2)}
+.hlr{display:flex;justify-content:space-between;align-items:center;font-size:44px;padding:6px 14px}.hlr i{flex:1;border-top:3px dashed var(--line);margin:0 10px}.hlr span:first-child{transition:transform .5s}
