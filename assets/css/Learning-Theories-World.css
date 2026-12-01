@@ -605,3 +605,9 @@ body{background-attachment:scroll!important}
 .ch .chv{animation:vin .8s both}
 @media(max-width:760px){.th::after,.ch::after{filter:blur(32px);animation-duration:70s}.spk:nth-child(n+9){display:none}}
 @media(prefers-reduced-motion:reduce){.th::after,.ch::after,.spk,.por,.oc,#cs .em{animation:none!important}}
+
+.wm .itb.sel,.itb.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card))}
+.dcs{display:flex;justify-content:center;align-items:center;gap:20px;font-size:48px;padding:10px 0}.dw{font-size:30px;font-weight:800}.dcs span{transition:opacity .4s}
+.aul{display:grid;justify-items:center;gap:2px;margin:6px 0}.aul i{font-style:normal;color:var(--muted)}.an{border:1.5px solid var(--c);border-radius:12px;padding:2px 16px;background:color-mix(in srgb,var(--c) 10%,var(--card));font-size:13.5px;animation:vin .4s both}.an.nw{border-style:dashed;background:var(--card)}.an.ghost{border-style:dotted;opacity:.5}
+.cl3{display:flex;justify-content:space-around;align-items:center;margin:8px 0}.brn{display:grid;justify-items:center;border:1px solid var(--line);border-radius:16px;padding:8px 22px;background:var(--card)}.brn span{font-size:38px}.brn small{color:var(--muted)}
+.gl{text-align:center}.gq{font-size:17px;font-weight:700;color:var(--c);margin:8px 0}
