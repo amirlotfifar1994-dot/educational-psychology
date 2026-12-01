@@ -27,7 +27,7 @@ function draw(){
  <div class="box b-no"><b>🔎 نقد چه می‌گوید</b>${c.p}</div>
  <details><summary>🛡️ پاسخ رفتارگرایان و ارزیابی</summary><div class="box b-ok"><b>پاسخ رفتارگرایان</b>${c.d}</div><div class="box b-a"><b>📌 ارزیابی</b>${c.i}</div></details>
  <details><summary>💡 نظریه و راهکار برآمده از این نقد</summary><div class="box b-a"><b>نظریهٔ برآمده</b>${c.th}</div><div class="box b-m"><b>🛠️ راهکار عملی</b>${c.rm}</div></details></div>
- <div class="vote"><h3>نظر شما: این نقد…</h3><div class="vrow">
+ <div class="vote"><h3>نظر شما: این نقد… <small class="vlive">${v===undefined?'':['پاسخ رفتارگرایان را کافی دانستید','نقد را تا حدی وارد دانستید','نقد را وارد دانستید'][v]}</small></h3><div class="vrow">
   <button class="vb v2" data-i="${i}" data-v="2" aria-pressed="${v===2}"><b>🎯</b>وارد است</button>
   <button class="vb v1" data-i="${i}" data-v="1" aria-pressed="${v===1}"><b>🤔</b>تا حدی وارد است</button>
   <button class="vb v0" data-i="${i}" data-v="0" aria-pressed="${v===0}"><b>🛡️</b>پاسخ کافی است</button></div></div></article>`}).join('');
@@ -35,10 +35,14 @@ function draw(){
 function stats(){const vals=Object.values(V);const n=vals.length;const p=vals.filter(x=>x===2).length,m=vals.filter(x=>x===1).length,d=vals.filter(x=>x===0).length;
  $('#sp').textContent=fa(p);$('#sm').textContent=fa(m);$('#sd').textContent=fa(d);
  setScale(n?((p-d)/n)*16:0);
- $('#prog').innerHTML=`${fa(n)} از ${fa(C.length)} نقد بررسی شد<i><u style="width:${n/C.length*100}%"></u></i>`;
+ $('#prog').innerHTML=`${fa(n)} از ${fa(C.length)} نقد بررسی شد<span class="dots" role="group" aria-label="پیمایش نقدها">${C.map((c,i)=>`<button class="dt${V[i]!==undefined?' v'+V[i]:''}" data-go="${i}" aria-label="نقد ${fa(i+1)}: ${c.n}" title="${c.n}"></button>`).join('')}</span>`;$('#nxt').disabled=n>=C.length;
  $('#verd').disabled=n<3;$('#verd').textContent=n<3?'جمع‌بندی (دست‌کم ۳ نظر)':'جمع‌بندی من'}
 $('#angles').onclick=e=>{const b=e.target.closest('[data-a]');if(b){f=b.dataset.a;draw()}};
-$('#cases').onclick=e=>{const b=e.target.closest('.vb');if(!b)return;V[b.dataset.i]=+b.dataset.v;save();const y=scrollY;draw();scrollTo(0,y)};
+$('#cases').onclick=e=>{const b=e.target.closest('.vb');if(!b)return;const i=b.dataset.i,v=+b.dataset.v;V[i]=v;save();const art=b.closest('.case');art.classList.add('voted');$$('.vb',art).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));art.classList.remove('pop');void art.offsetWidth;art.classList.add('pop');stats();const lb=$('.vlive',art);if(lb)lb.textContent=['پاسخ رفتارگرایان را کافی دانستید','نقد را تا حدی وارد دانستید','نقد را وارد دانستید'][v]};
+function goto(i){const el=$('#c'+i);if(!el){f='همه';draw();}const t=$('#c'+i);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+$('#prog').onclick=e=>{const b=e.target.closest('[data-go]');if(b)goto(+b.dataset.go)};
+$('#nxt').onclick=()=>{let i=C.findIndex((c,k)=>V[k]===undefined);if(i<0)return;goto(i)};
+$('#expand')&&0;
 /* ---- verdict ---- */
 function radar(vals){const names=Object.keys(HUE);const N=names.length,cx=150,cy=150,R=95;
  const pt=(k,r)=>{const t=-Math.PI/2-2*Math.PI*k/N;return[cx+Math.cos(t)*r,cy+Math.sin(t)*r]};
@@ -53,13 +57,16 @@ function verdict(){const g={};C.forEach((c,i)=>{if(V[i]!==undefined)(g[c.a]=g[c.
  const lab=['پاسخ کافی است','تا حدی وارد است','نقد وارد است'];
  $('#sheet').innerHTML=`<h2 style="margin:0">🧭 جمع‌بندی شما</h2><p><b>${txt}</b></p>${radar(vals)}<div class="rank">${rank.map(([c,v])=>`<div><span>${c.n}</span><b style="color:${v===2?'var(--no)':v===1?'var(--mid)':'var(--ok)'}">${lab[v]}</b></div>`).join('')}</div><div class="box b-a"><b>نتیجهٔ علمی</b>اسکینر کاملاً رد نشد؛ دامنهٔ ادعایش محدود شد. زیست‌شناسی، شناخت و اجتماع به تقویت اضافه شدند و تقویت در بالین و آموزش همچنان کاربرد دارد.</div>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="cp">کپی جمع‌بندی</button><button class="btn g" id="rs">پاک‌کردن نظرها</button><button class="btn g" id="cl">بستن</button></div><p id="cm" style="color:var(--muted)"></p>`;
- $('#md').classList.add('on');
- $('#cl').onclick=()=>$('#md').classList.remove('on');
- $('#rs').onclick=()=>{if(confirm('همهٔ نظرها پاک شود؟')){V={};save();$('#md').classList.remove('on');draw()}};
+ $('#md').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>{const c=$('#cl');c&&c.focus()},50);
+ $('#cl').onclick=closeMd;
+ $('#rs').onclick=()=>{if(confirm('همهٔ نظرها پاک شود؟')){V={};save();closeMd();draw()}};
  $('#cp').onclick=()=>{const t='جمع‌بندی من دربارهٔ نظریهٔ اسکینر: '+txt+'\n'+rank.map(([c,v])=>'- '+c.n+': '+lab[v]).join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('#cm').textContent='کپی شد',()=>$('#cm').textContent='کپی نشد؛ متن را دستی انتخاب کنید')}}
 $('#verd').onclick=verdict;
-$('#md').onclick=e=>{if(e.target.id==='md')$('#md').classList.remove('on')};
-addEventListener('keydown',e=>{if(e.key==='Escape')$('#md').classList.remove('on')});
+function closeMd(){$('#md').classList.remove('on');document.body.style.overflow='';$('#verd').focus()}
+$('#md').onclick=e=>{if(e.target.id==='md')closeMd()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#md').classList.contains('on'))closeMd()});
 $('#th').onclick=()=>{const d=document.documentElement;const cur=d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');d.dataset.theme=cur==='dark'?'light':'dark';try{localStorage.setItem('sk-t',d.dataset.theme)}catch(e){}};
 try{const t=localStorage.getItem('sk-t');if(t)document.documentElement.dataset.theme=t}catch(e){}
 drawScale(0);draw();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('seen');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+const oldDraw=draw;draw=function(){oldDraw();$$('.case').forEach(c=>io?io.observe(c):c.classList.add('seen'))};draw();
