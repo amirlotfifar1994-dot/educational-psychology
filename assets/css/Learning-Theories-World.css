@@ -730,3 +730,21 @@ footer.w{font-size:12px;color:var(--muted);text-align:center;margin:34px auto 8p
 .search{display:flex;gap:8px}.search input{flex:1 1 140px;min-width:0}.search select{flex:0 0 auto;max-width:46%!important}
 .chips{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}.chips::-webkit-scrollbar{display:none}.chips .chip{flex:none}
 .view .chips.wrap,.card .chips{flex-wrap:wrap;overflow:visible}
+
+/* patch51: contrast fixes */
+.cc .go b{background:hsl(var(--h) 68% 34%)!important;color:#fff!important}
+:root[data-theme=dark] .cc .go b{background:hsl(var(--h) 80% 70%)!important;color:#10131c!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cc .go b{background:hsl(var(--h) 80% 70%)!important;color:#10131c!important}}
+#sheet a:not(.btn),.cred a{color:var(--a)}
+.stone .n{color:color-mix(in srgb,var(--c) 50%,#000)}
+:root[data-theme=dark] .stone .n{color:color-mix(in srgb,var(--c) 45%,#fff)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stone .n{color:color-mix(in srgb,var(--c) 45%,#fff)}}
+
+/* patch52: readable active states on every family hue */
+.dt button[aria-selected=true]{background:hsl(var(--h,215) 62% 29%)!important;color:#fff!important;border-color:transparent!important}
+.stone.on .n,.stone.past .n{background:hsl(var(--h,215) 62% 29%)!important;color:#fff!important}
+.cc .go b{background:hsl(var(--h) 70% 30%)!important}
+.tag-rep{color:#0b6b49}.tag-atk{color:#b3281d}
+:root[data-theme=dark] .tag-rep{color:#4cc38a}:root[data-theme=dark] .tag-atk{color:#ff8a7c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tag-rep{color:#4cc38a}:root:not([data-theme=light]) .tag-atk{color:#ff8a7c}}
+.msg small{color:var(--muted)!important}
