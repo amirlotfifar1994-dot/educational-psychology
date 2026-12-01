@@ -99,7 +99,7 @@ const BASE=[
 ['شرطی‌سازی کنشگر','اسکینر','رفتار با پیامدهایش شکل می‌گیرد: تقویت رفتار را افزایش و تنبیه آن را کاهش می‌دهد.','اسکینر با «جعبهٔ اسکینر» و بیشتر با آزمایش روی کبوتر (نوک‌زدن به کلید برای غذا)، و با شکل‌دهی (تقریب‌های متوالی) این را نشان داد.'],
 ['برنامه‌های تقویت','اسکینر','پیوسته؛ نسبتی (ثابت FR، متغیر VR) و فاصله‌ای (ثابت FI، متغیر VI). VR بیشترین نرخ و مقاومت در برابر خاموشی را دارد.','نقدها بیشتر به ادعای «همهٔ یادگیری با همین قوانین توضیح‌پذیر است» می‌خورد.']
 ];
-const ST=[{k:'intro',t:'خوش‌آمدید',g:'شروع'},{k:'base',t:'یادآوری نظریه',g:'شروع'},{k:'time',t:'خط زمان نقدها',g:'شروع'},...C.map((c,i)=>({k:'crit',i,t:c.n,g:'نقدها'})),{k:'match',t:'نقد و نظریه را وصل کنید',g:'جمع‌بندی'},{k:'verdict',t:'حکم نهایی',g:'جمع‌بندی'},{k:'hw',t:'ساخت تکلیف',g:'جمع‌بندی'},{k:'refs',t:'منابع',g:'جمع‌بندی'},{k:'end',t:'کارنامه',g:'جمع‌بندی'}];
+const ST=[{k:'intro',t:'خوش‌آمدید',g:'شروع'},{k:'base',t:'یادآوری نظریه',g:'شروع'},{k:'time',t:'خط زمان نقدها',g:'شروع'},...C.map((c,i)=>({k:'crit',i,t:c.n,g:'نقدها'})),{k:'match',t:'نقد و نظریه را وصل کنید',g:'جمع‌بندی'},{k:'verdict',t:'جمع‌بندی شما',g:'جمع‌بندی'},{k:'hw',t:'ساخت تکلیف',g:'جمع‌بندی'},{k:'refs',t:'منابع',g:'جمع‌بندی'},{k:'end',t:'کارنامه',g:'جمع‌بندی'}];
 /* ============ state ============ */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
@@ -107,7 +107,7 @@ const fresh=()=>({i:0,ph:0,vote:{},qz:{},mt:{},hw:{c:0,t:['','','','']},done:{}}
 let S=fresh();
 try{const x=JSON.parse(localStorage.getItem('skc2')||'null');if(x)S=Object.assign(fresh(),x)}catch(e){}
 const save=()=>{try{localStorage.setItem('skc2',JSON.stringify(S))}catch(e){}};
-const PH=['شاکی','دفاع','نظریه و راهکار','تمرین و رأی'];
+const PH=['نقد','پاسخ','نظریه و راهکار','تمرین و نظر'];
 const doneCount=()=>ST.filter((s,i)=>S.done[i]&&s.k!=='end').length;
 const TOT=ST.length-1;
 function canNext(){const s=ST[S.i];
@@ -116,7 +116,7 @@ function canNext(){const s=ST[S.i];
  if(s.k==='hw')return S.hw.t.every(x=>x.trim().length>=8);
  return true}
 function hintText(){const s=ST[S.i];
- if(s.k==='crit'&&S.ph===3&&!canNext())return S.qz[s.i]===undefined?'ابتدا به پرسش پاسخ دهید':'رأی خود را ثبت کنید';
+ if(s.k==='crit'&&S.ph===3&&!canNext())return S.qz[s.i]===undefined?'ابتدا به پرسش پاسخ دهید':'نظر خود را ثبت کنید';
  if(s.k==='match'&&!canNext())return 'همهٔ '+fa(C.length)+' مورد را وصل کنید';
  if(s.k==='hw'&&!canNext())return 'هر چهار جمله را بنویسید';
  if(s.k==='crit')return 'نقد '+fa(s.i+1)+' از '+fa(C.length)+' — '+PH[S.ph];
@@ -130,20 +130,20 @@ function radar(vals){const names=Object.keys(HUE);const N=names.length,cx=150,cy
 const SCALES=`<svg viewBox="0 0 340 190" role="img" aria-label="ترازو: نقد در برابر دفاع" aria-hidden="false"><g stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"><path d="M170 40v118M130 164h80"/></g><g class="tilt"><path d="M60 70h220" stroke="#fff" stroke-width="5" stroke-linecap="round"/><g stroke="#fff" stroke-width="2" opacity=".8"><path d="M60 70l-30 54M60 70l30 54M280 70l-30 54M280 70l30 54"/></g><path d="M22 124h76a38 24 0 0 1-76 0z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2"/><path d="M242 124h76a38 24 0 0 1-76 0z" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="2"/><text x="60" y="144" fill="#fff" font-size="14" text-anchor="middle" font-family="inherit">نقد</text><text x="280" y="144" fill="#fff" font-size="14" text-anchor="middle" font-family="inherit">دفاع</text></g><circle cx="170" cy="40" r="9" fill="#fff"/></svg>`;
 /* ============ views ============ */
 const V={
-intro(){const cont=doneCount()>0;return `<section class="hero"><span class="kick">روان‌شناسی یادگیری · جلسهٔ هفتم</span><h1 style="margin-top:8px">نقد نظریهٔ اسکینر</h1><p class="lead">نه مرور سطحی؛ هر نقد را مثل یک پرونده بررسی می‌کنید: ادعا، شاهد، دفاعیه، نظریهٔ تازه و راهکار عملی. در پایان هم تکلیف جلسهٔ هفتم را آماده می‌کنید.</p>${SCALES}<div class="go"><button class="btn w" id="start">${cont?'ادامه از جایی که بودید':'شروع مسیر'}</button><button class="btn h" id="tour">دیدن خط زمان</button></div></section>
+intro(){const cont=doneCount()>0;return `<section class="hero"><span class="kick">روان‌شناسی یادگیری · جلسهٔ هفتم</span><h1 style="margin-top:8px">نقد نظریهٔ اسکینر</h1><p class="lead">نه مرور سطحی؛ هر نقد را مثل یک پژوهشگر بررسی می‌کنید: ادعا، شاهد، پاسخ رفتارگرایان، نظریهٔ تازه و راهکار عملی. در پایان هم تکلیف جلسهٔ هفتم را آماده می‌کنید.</p>${SCALES}<div class="go"><button class="btn w" id="start">${cont?'ادامه از جایی که بودید':'شروع مسیر'}</button><button class="btn h" id="tour">دیدن خط زمان</button></div></section>
 <div class="card"><h2>در این مسیر چه می‌کنید</h2><div class="stats"><div class="stat"><b>${fa(C.length)}</b>نقد از ${fa(Object.keys(HUE).length)} زاویه</div><div class="stat"><b>${fa(C.length)}</b>پرسش تمرینی</div><div class="stat"><b>${fa(ST.length)}</b>مرحله</div></div>
-<div class="flow"><div><b>۱</b>شاکی</div><div><b>۲</b>دفاع</div><div><b>۳</b>نظریه و راهکار</div><div><b>۴</b>تمرین و رأی</div></div></div>
+<div class="flow"><div><b>۱</b>نقد</div><div><b>۲</b>پاسخ</div><div><b>۳</b>نظریه و راهکار</div><div><b>۴</b>تمرین و نظر</div></div></div>
 <div class="box b-m"><b>یادداشت دقت</b>جزوهٔ جلسهٔ هفتم خودش نقدی از اسکینر ندارد؛ فقط از هر دانشجو خواسته یک نقد مستند از منبع معتبر بیاورد (و یکی هم دربارهٔ ثورندایک). این نقدها از دانش عمومی گردآوری شده‌اند و در صفحهٔ «منابع» وضعیت تطبیق هر ارجاع مشخص است؛ <b>پیش از تحویل، هر ارجاع را در منبع اصلی چک کنید</b>.</div>`},
 base(){return `<span class="chip n">یادآوری</span><h2 style="margin-top:6px">نظریه‌ای که نقد می‌شود</h2><p class="lead">هر کارت را بزنید تا برگردد.</p><div class="flipg">${BASE.map((b,i)=>`<div class="fl" tabindex="0" role="button" aria-label="${b[0]}"><div><div class="f"><span class="n">${fa(i+1)}</span><b>${b[0]}</b><small style="color:var(--muted)">${b[1]} · برای دیدن توضیح بزنید</small></div><div class="b">${b[2]}<small style="color:var(--muted);margin-top:6px">${b[3]}</small></div></div></div>`).join('')}</div>`},
 time(){const o=C.map((c,i)=>[c,i]).sort((a,b)=>a[0].y-b[0].y||a[1]-b[1]);
  return `<span class="chip n">نقشهٔ راه</span><h2 style="margin-top:6px">نقدها در گذر زمان</h2><p class="lead">از ۱۹۳۰ تا ۱۹۹۷؛ روی هر نقد بزنید تا مستقیم به همان مرحله بروید.</p><div class="tl">${o.map(([c,i])=>`<div class="ti" style="--h:${HUE[c.a]}"><button data-j="${3+i}"><span class="y">${fa(c.y)}</span><span><b>${c.n}</b><small>${ICO[c.a]} ${c.a} · ${c.evt}</small></span></button></div>`).join('')}</div>`},
 crit(i){const c=C[i],p=S.ph;
  const body=[
- `<div class="box b-no"><b>🔎 شاکی: ادعا و شاهد</b>${c.p}</div>`,
- `<div class="box b-no" style="opacity:.78"><b>🔎 شاکی</b>${c.p}</div><div class="box b-ok"><b>🛡️ دفاعیهٔ اسکینر و رفتارگراها</b>${c.d}</div><div class="box b-a"><b>📌 ارزیابی</b>${c.i}</div>`,
+ `<div class="box b-no"><b>🔎 نقد: ادعا و شاهد</b>${c.p}</div>`,
+ `<div class="box b-no" style="opacity:.78"><b>🔎 نقد</b>${c.p}</div><div class="box b-ok"><b>🛡️ پاسخ رفتارگرایان</b>${c.d}</div><div class="box b-a"><b>📌 ارزیابی</b>${c.i}</div>`,
  `<div class="box b-a"><b>💡 نظریهٔ برآمده</b>${c.th}</div><div class="box b-m"><b>🛠️ راهکار عملی</b>${c.rm}</div>`,
  `<h3>${c.q}</h3><div class="opts">${c.o.map((o,k)=>{const a=S.qz[i];const cl=a===undefined?'':(k===c.qa?'ok':(k===a?'no':''));return `<button class="op ${cl}" data-q="${k}" ${a!==undefined?'disabled':''}>${o}</button>`}).join('')}</div>${S.qz[i]!==undefined?`<div class="box ${S.qz[i]===c.qa?'b-ok':'b-no'}"><b>${S.qz[i]===c.qa?'✅ درست':'❌ نادرست'}</b>${c.qw}</div>`:''}
- <h3 style="margin-top:16px">رأی شما: این نقد…</h3><div class="vote"><button class="vb v2" data-v="2" aria-pressed="${S.vote[i]===2}">قانع‌کننده است</button><button class="vb v1" data-v="1" aria-pressed="${S.vote[i]===1}">تا حدی</button><button class="vb v0" data-v="0" aria-pressed="${S.vote[i]===0}">دفاع کافی است</button></div>`][p];
+ <h3 style="margin-top:16px">نظر شما: این نقد…</h3><div class="vote"><button class="vb v2" data-v="2" aria-pressed="${S.vote[i]===2}">قانع‌کننده است</button><button class="vb v1" data-v="1" aria-pressed="${S.vote[i]===1}">تا حدی</button><button class="vb v0" data-v="0" aria-pressed="${S.vote[i]===0}">دفاع کافی است</button></div>`][p];
  const m=c.s.match(/^(.*?\(\d{4}[^)]*\))(.*)$/);
  return `<div class="crit" style="--h:${HUE[c.a]}"><div class="chead"><div class="badge" aria-hidden="true">${ICO[c.a]}</div><div><div class="no">نقد ${fa(i+1)} از ${fa(C.length)} — ${c.a} — سال ${fa(c.y)}</div><h2>${c.n}</h2></div></div>
  <div class="chips"><span class="chip n">قوت شواهد ${meter(c.ev)} ${c.evt}</span><span class="chip n">اثر بر نظریه: ${c.ef}</span></div>
@@ -155,7 +155,7 @@ verdict(){const g={};C.forEach((c,i)=>{if(S.vote[i]!==undefined)(g[c.a]=g[c.a]||
  const vals={};Object.keys(g).forEach(a=>vals[a]=g[a].reduce((x,y)=>x+y,0)/(g[a].length*2));
  const n=Object.keys(S.vote).length;const avg=n?Object.values(S.vote).reduce((a,b)=>a+b,0)/(n*2):0;
  const rank=C.map((c,i)=>[c,S.vote[i]]).filter(x=>x[1]!==undefined).sort((a,b)=>b[1]-a[1]);
- return `<span class="chip n">جمع‌بندی</span><h2 style="margin-top:6px">حکم نهایی شما</h2><div class="card">${radar(vals)}
+ return `<span class="chip n">جمع‌بندی</span><h2 style="margin-top:6px">جمع‌بندی شما</h2><div class="card">${radar(vals)}
  <p style="text-align:center"><b>${avg>.66?'از نگاه شما نظریه با ضربه‌های جدی روبه‌رو شده است.':avg>.33?'از نگاه شما نظریه آسیب دیده اما فروریخته نیست؛ بیشتر محدود شده تا رد.':'از نگاه شما رفتارگراها از بیشتر نقدها دفاع موفق کرده‌اند.'}</b></p>
  ${rank.length?`<p style="text-align:center">قوی‌ترین نقد در نگاه شما: <b>${rank[0][0].n}</b></p>`:''}</div>
  <div class="box b-a"><b>نتیجهٔ علمی</b>اسکینر کاملاً رد نشد؛ دامنهٔ ادعایش محدود شد. زیست‌شناسی، شناخت و اجتماع به تقویت اضافه شدند و تقویت در بالین و آموزش همچنان کاربرد دارد.</div>`},
