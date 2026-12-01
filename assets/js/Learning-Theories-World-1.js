@@ -882,6 +882,33 @@ ANI.attribution=(st,ct)=>{const C=[['توانایی','درونی','پایدار'
 
 (function(){const sh=$('#sheet');if(!sh)return;sh.addEventListener('pointermove',e=>{const h=e.target.closest&&e.target.closest('.ch,.th');if(!h)return;const r=h.getBoundingClientRect();h.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(2));h.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(2))},{passive:true})})();
 
+
+/* ---- more simulations ---- */
+Object.assign(SIMCAP,{workmem:'دو تکلیف هم‌زمان: کدام‌ها با هم تداخل دارند؟',dualcoding:'کلمه، تصویر یا هر دو؟ ردّ حافظه را مقایسه کنید',ausubel:'پیش‌سازمان‌دهنده، دانش تازه را به لنگر ذهنی وصل می‌کند',cls:'هیپوکمپ سریع یاد می‌گیرد، نئوکورتکس با بازپخش شبانه',goal:'هدف تسلط یا عملکرد؟ واکنش به شکست را ببینید'});
+ANI.workmem=(st,ct)=>{const TK=[['🔢','حفظ شمارهٔ تلفن','v'],['🗣️','تکرار جمله','v'],['🗺️','تصور مسیر خانه','s'],['🧩','چرخاندن شکل در ذهن','s']];const on=new Set();
+ st.innerHTML='<div class="wm"><div class="its">'+TK.map((x,i)=>'<button class="itb" data-i="'+i+'" aria-pressed="false"><span>'+x[0]+'</span>'+x[1]+'</button>').join('')+'</div>'+bz('حلقهٔ آوایی (کلامی)','u1')+bz('صفحهٔ دیداری‌فضایی','u2')+bz('کیفیت اجرای هم‌زمان','u3')+'<p class="sx" id="wx">دو تکلیف انتخاب کنید.</p></div>';
+ const b=$$('.bz',st);const draw=()=>{const a=[...on].map(i=>TK[i][2]);const v=a.filter(x=>x==='v').length,s=a.filter(x=>x==='s').length;setbz(b[0],Math.min(1,v/2));setbz(b[1],Math.min(1,s/2));let q=1;if(a.length>=2){q=(v>=2||s>=2)?.4:.88}else q=a.length?.95:1;setbz(b[2],q);b[2].classList.toggle('u3',q<.6);$('#wx',st).textContent=a.length<2?'یک تکلیف هنوز ظرفیت دارد؛ تکلیف دوم را اضافه کنید.':(v>=2||s>=2)?'هر دو تکلیف از یک مجرا استفاده می‌کنند؛ تداخل شدید و افت اجرا.':'مجراهای متفاوت (کلامی + دیداری): تداخل کم است. (مدل بدلی و هیچ)'};
+ st.onclick=e=>{const x=e.target.closest('.itb');if(!x)return;const i=+x.dataset.i;if(on.has(i)){on.delete(i)}else{if(on.size>=2)on.delete([...on][0]);on.add(i)}$$('.itb',st).forEach((y,j)=>y.setAttribute('aria-pressed',on.has(j)));$$('.itb',st).forEach((y,j)=>y.classList.toggle('sel',on.has(j)));draw()};mkb(ct,'↺',()=>{on.clear();$$('.itb',st).forEach(y=>y.classList.remove('sel'));draw()});draw()};
+ANI.dualcoding=(st,ct)=>{const M={text:['فقط کلمه',.35,'ردّ کلامی تنها: ماندگاری کمتر.'],img:['فقط تصویر',.42,'ردّ تصویری تنها: ماندگاری متوسط.'],both:['کلمه + تصویر مرتبط',.68,'دو ردّ مستقل و پیوسته: یادآوری قوی‌تر (پایویو). تصویر باید مرتبط باشد.'],junk:['کلمه + تصویر نامرتبط',.3,'تصویر تزئینی بار زائد می‌سازد و کمکی نمی‌کند.']};
+ st.innerHTML='<div class="dc"><div class="dcs"><span id="d1" class="dw">«گربه»</span><span id="d2" class="di">🐈</span></div>'+bz('ماندگاری در حافظه','u1')+'<p class="sx" id="dx">یک حالت را انتخاب کنید (الگوی شماتیک).</p></div>';
+ const b=$('.bz',st);const set=k=>{$('#d1',st).style.opacity=(k==='img')?.15:1;$('#d2',st).style.opacity=(k==='text')?.15:1;$('#d2',st).textContent=k==='junk'?'🏔️':'🐈';setbz(b,M[k][1]);$('#dx',st).textContent=M[k][2]};
+ Object.keys(M).forEach(k=>mkb(ct,M[k][0],()=>set(k),k==='both'?'':'g'));set('text')};
+ANI.ausubel=(st,ct)=>{let org=false;const L=['حیوانات','پستانداران','گربه‌سانان','شیر'];
+ st.innerHTML='<div class="au"><div class="aul" id="al"></div>'+bz('ماندگاری مطلب تازه','u1')+'<p class="sx" id="ax2"></p></div>';const b=$('.bz',st);
+ const draw=()=>{$('#al',st).innerHTML=(org?L.slice(0,3).map((x,i)=>'<span class="an a'+i+'">'+x+'</span>').join('<i>↓</i>'):'<span class="an ghost">؟</span>')+'<i>↓</i><span class="an nw">'+L[3]+' (مطلب تازه)</span>';setbz(b,org?.76:.38);$('#ax2',st).textContent=org?'پیش‌سازمان‌دهنده یک لنگر کلی ساخت و مطلب تازه معنادار به آن وصل شد.':'بدون لنگر، مطلب تازه معلق می‌ماند و بیشتر حفظی می‌شود.'};
+ mkb(ct,'بدون پیش‌سازمان‌دهنده',()=>{org=false;draw()});mkb(ct,'با پیش‌سازمان‌دهنده',()=>{org=true;draw()},'');draw()};
+ANI.cls=(st,ct)=>{let H=0,C=0,ep=0,auto=false,tm=0;
+ st.innerHTML='<div class="cl3"><div class="brn"><span>🦛</span><b>هیپوکمپ</b><small>سریع</small></div><span class="ia">بازپخش ⮜</span><div class="brn"><span>🧠</span><b>نئوکورتکس</b><small>آهسته</small></div></div>'+bz('ردّ در هیپوکمپ','u1')+bz('ردّ در نئوکورتکس','u2')+'<p class="sx" id="cx3">یک رویداد تازه تجربه کنید، سپس بازپخش شبانه را اجرا کنید.</p>';
+ const b=$$('.bz',st),cx=$('#cx3',st);const draw=()=>{setbz(b[0],H);setbz(b[1],C)};
+ const ev=()=>{ep++;H=Math.min(1,H+.5);cx.textContent='تجربه‌ای تازه: هیپوکمپ آن را یک‌جا ثبت کرد؛ نئوکورتکس هنوز چیزی نمی‌داند.';draw()};
+ const sleep=()=>{if(H<=.05){cx.textContent='چیزی برای بازپخش نیست.';return}C=Math.min(1,C+.18);H=Math.max(0,H-.12);cx.textContent='بازپخش شبانه: دانش آرام‌آرام در نئوکورتکس تثبیت می‌شود؛ آهسته تا تداخل فاجعه‌بار نشود.';draw()};
+ sloop(st,dt=>{if(auto){tm+=dt;if(tm>.9){tm=0;sleep()}}});
+ mkb(ct,'✨ رویداد تازه',ev,'');mkb(ct,'🌙 یک شب بازپخش',sleep);const ab=mkb(ct,'▶ چند شب',()=>{auto=!auto;ab.textContent=auto?'⏸ توقف':'▶ چند شب'});mkb(ct,'↺',()=>{H=C=0;cx.textContent='از نو.';draw()});draw()};
+ANI.goal=(st,ct)=>{let g='mast';const D={mast:['هدف تسلط','«می‌خواهم یاد بگیرم.»',.78,.8,'شکست را اطلاع‌رسان می‌بیند، راهبرد را عوض می‌کند و ادامه می‌دهد.'],perf:['هدف عملکرد','«می‌خواهم بهتر از دیگران دیده شوم.»',.42,.35,'شکست را تهدید می‌بیند؛ کار دشوار را کنار می‌گذارد یا فقط نمره را می‌پوشاند (به‌ویژه در نوع اجتناب).']};
+ st.innerHTML='<div class="gl"><p class="gq" id="gq"></p></div>'+bz('پایداری پس از شکست','u1')+bz('انتخاب تکلیف چالش‌برانگیز','u2')+'<p class="sx" id="gx2"></p>';const b=$$('.bz',st);
+ const set=k=>{g=k;$('#gq',st).textContent=D[k][1];setbz(b[0],D[k][2]);setbz(b[1],D[k][3]);$('#gx2',st).textContent=D[k][4]+' (الگوی شماتیک؛ هدف عملکردیِ «گرایش» لزوماً مضر نیست.)'};
+ mkb(ct,'🎯 هدف تسلط',()=>set('mast'),'');mkb(ct,'🏅 هدف عملکرد',()=>set('perf'));set('mast')};
+
 /* ---------- sheet ---------- */
 function openF(fam,focus,tab){S.cat=fam;S.sel=focus||('_'+fam);if(focus&&tab)(TS[focus]=TS[focus]||{tab:'sum',step:0}).tab=tab;drawCat();$('#md').classList.add('on');document.body.style.overflow='hidden';
  const want=focus?'#t/'+focus:'#c/'+fam;if(location.hash!==want)history.pushState(null,'',want);
