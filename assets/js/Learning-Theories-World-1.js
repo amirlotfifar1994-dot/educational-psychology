@@ -728,7 +728,7 @@ function openT(id,tab){const t=BY[id];if(!t)return;const st=TS[id]=TS[id]||{tab:
  const want='#t/'+id;if(location.hash!==want)history.pushState(null,'',want);if(tab&&tab!=='sum')setTimeout(()=>jumpTo('tabs'),120)}
 function thHero(t){const F=FAM[t.fam],l=famList(t.fam),i=l.findIndex(x=>x.id===t.id),n=l.length,sc=score(t),rank=[...T].sort((a,b)=>score(b)-score(a)).findIndex(x=>x.id===t.id)+1,h=F.c;
  const ang=[-90,-22,38,142,202];
- const chips=t.key.slice(0,5).map((k,j)=>{const a=ang[j]*Math.PI/180;return `<span class="oc" title="${esc(k)}" style="left:${(50+34*Math.cos(a)).toFixed(1)}%;top:${(50+44*Math.sin(a)).toFixed(1)}%;--d:${(j*.7).toFixed(1)}s">${k.length>24?esc(k.slice(0,23))+"…":k}</span>`}).join('');
+ const chips=t.key.slice(0,5).map((k,j)=>{const a=ang[j]*Math.PI/180;return `<span class="oc" title="${esc(k)}" style="--cx:${Math.cos(a).toFixed(3)};--cy:${Math.sin(a).toFixed(3)};--d:${(j*.7).toFixed(1)}s">${k.length>24?esc(k.slice(0,23))+"…":k}</span>`}).join('');
  const tl=l.map(x=>`<button class="tl ${x.id===t.id?'on':''}" ${x.id===t.id?'':'data-ql="'+x.id+'" data-from="'+t.id+'"'} aria-label="${x.fa}، ${fa(x.y)}"><i></i><small>${fa(x.y)}</small><b>${x.fa}</b></button>`).join('');
  const crs=CRI.map((c,j)=>`<button class="cr4" data-cr="${j}"><span>${c}</span><i><u style="width:${t.sc[j]/5*100}%"></u></i><em>${fa(t.sc[j])}</em></button>`).join('');
  return `<header class="th" style="--h:${h};--c:hsl(${h} 75% 62%)"><div class="thv"><span class="kick">${F.i} ${F.n} · نظریهٔ ${fa(i+1)} از ${fa(n)}</span><h2>${t.fa}</h2><div class="en" dir="ltr">${t.en}</div><p class="lead">${t.ess}</p>
