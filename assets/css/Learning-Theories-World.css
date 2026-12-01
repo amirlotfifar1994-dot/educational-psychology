@@ -495,3 +495,21 @@ body{background:var(--bg)!important;background-image:var(--bgfx)!important;backg
 :root:not([data-theme=dark]) .card,:root:not([data-theme=dark]) .tc,:root:not([data-theme=dark]) .rk{border-color:rgba(255,255,255,.9);box-shadow:var(--sh)}
 :root:not([data-theme=dark]) .chip[aria-pressed=true],:root:not([data-theme=dark]) .btn:not(.g){background:linear-gradient(135deg,#3a58ee,#6b3ef0)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 8px 20px -8px rgba(80,70,240,.6)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true],:root:not([data-theme=light]) .btn:not(.g){background:#3a5ccc!important;box-shadow:none}}
+
+/* patch34: performance + progressive loading */
+body{background-attachment:scroll!important}
+.isb>.tc,.grid>.tc,.rk,.cats>.cc,.dl>.bb,.card{content-visibility:auto;contain-intrinsic-size:auto 220px}
+.isb>.tc{contain-intrinsic-size:auto 900px}
+.skl{display:grid;gap:14px;padding:22px 0}
+.skl i{display:block;border-radius:20px;background:linear-gradient(100deg,var(--bg2) 30%,color-mix(in srgb,var(--card) 80%,var(--bg2)) 50%,var(--bg2) 70%);background-size:300% 100%;animation:skl 1.2s linear infinite}
+.skl .s1{height:34px;width:62%}.skl .s2{height:18px;width:88%}.skl>div{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.skl .s3{height:150px}
+.skm{text-align:center;color:var(--muted);font-size:13px;margin:0}
+@keyframes skl{to{background-position:-300% 0}}
+#main>*:not(.skl):not(.skm){animation:vin .35s both}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:900px),(pointer:coarse){
+ .cc .faces .pic,.gc,.gs input,.yr,.gbtn,.gcard,.meta span,.hb,.cue,.oc,.cr4,.thv .meta span,.chv .meta span{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .tb,.nav,.topbar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:color-mix(in srgb,var(--bg) 97%,transparent)!important}
+ .cc::after,.cc:hover{animation:none!important}
+}
+@media(prefers-reduced-motion:reduce){.skl i{animation:none}#main>*{animation:none!important}}
