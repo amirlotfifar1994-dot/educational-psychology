@@ -489,12 +489,13 @@ const V={};
 const SHORT={beh:'رفتارگرایی',cog:'شناخت‌گرایی',con:'سازنده‌گرایی',soc:'اجتماعی و انگیزش',hum:'انسان‌گرایی',neo:'نوین'};
 V.world=()=>{const fams=Object.keys(FAM);
  return `<section class="space" id="gl"><canvas id="gc" tabindex="0" role="img" aria-label="کرهٔ تعاملی نظریه‌های یادگیری؛ بکشید تا بچرخد، روی هر نقطه بزنید تا نظریه باز شود. فهرست متنی در بخش فهرست است."></canvas>
+ <div class="gtop"><button class="gico" id="gsch" aria-label="جست‌وجو">🔍</button><button class="gico" id="gthm" aria-label="تغییر تم">◐</button></div>
  <div class="gt"><span class="kick">🌐 ${fa(T.length)} نظریه، ${fa(fams.length)} منطقهٔ فکری، یک جهان</span><h1>جهان نظریه‌های یادگیری</h1><p class="lead">کره را بچرخانید. هر ابر رنگی یک خانوادهٔ فکری است، هر گره یک نظریه، هر کمان یک نقد و تأثیر؛ ماهواره‌ها نظریه‌های تازه‌اند.</p></div>
  <div class="gf" role="group" aria-label="مناطق فکری"><button class="gc" data-gf="all" aria-pressed="true">🌐 همه</button>${fams.map(k=>`<button class="gc" data-gf="${k}" aria-pressed="false" style="--h:${FAM[k].c}"><i></i>${FAM[k].i} ${SHORT[k]}</button>`).join('')}</div>
  <div class="gs"><input id="gq" type="search" placeholder="پیدا کردن نظریه…" aria-label="جست‌وجوی نظریه"><div class="gres" id="gres"></div></div>
  <div class="gcard" id="gcard" hidden></div>
  <div class="gb"><div class="yr"><button class="gbtn" id="gplay" aria-label="پخش تاریخ">▶</button><input id="gy" type="range" min="1880" max="2030" step="1" value="2030" aria-label="سال"><b id="gyl"></b></div>
- <div class="gbs"><button class="gbtn" id="gauto" aria-pressed="true" aria-label="چرخش خودکار">⟳</button><button class="gbtn" id="gnw" aria-pressed="false" aria-label="فقط نظریه‌های نو">✨</button><button class="gbtn" id="gzo" aria-label="کوچک‌نمایی">−</button><button class="gbtn" id="gzi" aria-label="بزرگ‌نمایی">＋</button></div></div></section>
+ <div class="gbs"><button class="gbtn gdn" id="gdn" aria-label="ادامهٔ صفحه">⌄</button><button class="gbtn" id="gauto" aria-pressed="true" aria-label="چرخش خودکار">⟳</button><button class="gbtn" id="gnw" aria-pressed="false" aria-label="فقط نظریه‌های نو">✨</button><button class="gbtn" id="gzo" aria-label="کوچک‌نمایی">−</button><button class="gbtn" id="gzi" aria-label="بزرگ‌نمایی">＋</button></div></div></section>
  <div class="stats3"><div class="st"><b>${fa(T.length)}</b>نظریه</div><div class="st"><b>${fa(DEB.length)}</b>گفت‌وگوی آماده</div><div class="st"><b>${fa(T.filter(t=>t.nw).length)}</b>نظریهٔ معاصر و تازه</div></div>
  <p class="hint">«▶» تاریخ را از ۱۸۸۰ تا امروز پخش می‌کند. نمای متنی همهٔ نظریه‌ها در بخش «فهرست» است.</p>`};function map(list){const W=1500,lanes=Object.keys(FAM),top=100;
  const X=y=>W-70-((y-1880)/(2030-1880))*(W-170);
@@ -661,7 +662,7 @@ function mount(){buildGeo();const cv=$('#gc');if(!cv)return;GL.cv=cv;GL.ctx=cv.g
   else if(e.pointerType==='mouse'){const p=pickAt(x,y);const id=p?p.t.id:null;if(id!==GL.hov){GL.hov=id;cv.style.cursor=id?'pointer':'grab'}}};
  const up=e=>{const[x,y]=pos(e);GL.ptrs.delete(e.pointerId);if(GL.drag&&GL.drag.moved<8&&performance.now()-GL.drag.t<500){const p=pickAt(x,y);if(p){GL.sel=p.t.id;GL.auto=false;card();updUI();focusOn(p.t.id)}else{GL.sel=null;card()}}GL.drag=null;if(GL.ptrs.size<2)GL.pinch0=0};
  cv.onpointerup=up;cv.onpointercancel=up;cv.onpointerleave=()=>{GL.hov=null};
- cv.onwheel=e=>{e.preventDefault();GL.zoom=Math.max(.7,Math.min(2.2,GL.zoom*Math.exp(-e.deltaY*.0012)))};
+ cv.onwheel=e=>{if(!e.ctrlKey)return;e.preventDefault();GL.zoom=Math.max(.7,Math.min(2.2,GL.zoom*Math.exp(-e.deltaY*.0012)))};
  cv.onkeydown=e=>{const k=e.key;if(k==='ArrowLeft')GL.rot.y-=.12;else if(k==='ArrowRight')GL.rot.y+=.12;else if(k==='ArrowUp')GL.rot.x=Math.min(.95,GL.rot.x+.1);else if(k==='ArrowDown')GL.rot.x=Math.max(-.95,GL.rot.x-.1);else if(k==='+'||k==='=')GL.zoom=Math.min(2.2,GL.zoom*1.12);else if(k==='-')GL.zoom=Math.max(.7,GL.zoom/1.12);else return;e.preventDefault()};
  // ui
  $$('[data-gf]').forEach(b=>b.onclick=()=>{GL.fam=b.dataset.gf;focusFam(GL.fam);updUI()});
@@ -905,8 +906,8 @@ ANI.cls=(st,ct)=>{let H=0,C=0,ep=0,auto=false,tm=0;
  sloop(st,dt=>{if(auto){tm+=dt;if(tm>.9){tm=0;sleep()}}});
  mkb(ct,'✨ رویداد تازه',ev,'');mkb(ct,'🌙 یک شب بازپخش',sleep);const ab=mkb(ct,'▶ چند شب',()=>{auto=!auto;ab.textContent=auto?'⏸ توقف':'▶ چند شب'});mkb(ct,'↺',()=>{H=C=0;cx.textContent='از نو.';draw()});draw()};
 ANI.goal=(st,ct)=>{let g='mast';const D={mast:['هدف تسلط','«می‌خواهم یاد بگیرم.»',.78,.8,'شکست را اطلاع‌رسان می‌بیند، راهبرد را عوض می‌کند و ادامه می‌دهد.'],perf:['هدف عملکرد','«می‌خواهم بهتر از دیگران دیده شوم.»',.42,.35,'شکست را تهدید می‌بیند؛ کار دشوار را کنار می‌گذارد یا فقط نمره را می‌پوشاند (به‌ویژه در نوع اجتناب).']};
- st.innerHTML='<div class="gl"><p class="gq" id="gq"></p></div>'+bz('پایداری پس از شکست','u1')+bz('انتخاب تکلیف چالش‌برانگیز','u2')+'<p class="sx" id="gx2"></p>';const b=$$('.bz',st);
- const set=k=>{g=k;$('#gq',st).textContent=D[k][1];setbz(b[0],D[k][2]);setbz(b[1],D[k][3]);$('#gx2',st).textContent=D[k][4]+' (الگوی شماتیک؛ هدف عملکردیِ «گرایش» لزوماً مضر نیست.)'};
+ st.innerHTML='<div class="gl"><p class="gq" id="gql"></p></div>'+bz('پایداری پس از شکست','u1')+bz('انتخاب تکلیف چالش‌برانگیز','u2')+'<p class="sx" id="gx2"></p>';const b=$$('.bz',st);
+ const set=k=>{g=k;$('#gql',st).textContent=D[k][1];setbz(b[0],D[k][2]);setbz(b[1],D[k][3]);$('#gx2',st).textContent=D[k][4]+' (الگوی شماتیک؛ هدف عملکردیِ «گرایش» لزوماً مضر نیست.)'};
  mkb(ct,'🎯 هدف تسلط',()=>set('mast'),'');mkb(ct,'🏅 هدف عملکرد',()=>set('perf'));set('mast')};
 
 /* ---------- sheet ---------- */
@@ -1077,13 +1078,13 @@ function palRender(){const q=nrm($('#pq').value.trim());palSel=0;
 addEventListener('keydown',e=>{if(e.key==='/'&&!/input|textarea|select/i.test((e.target.tagName||''))){e.preventDefault();palOpen()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();palOpen()}else if(e.key==='Escape')palClose()});
 {const b=$('#sb');if(b)b.onclick=palOpen}
 const _w0=V.world;V.world=()=>_w0()+`<section class="quick" aria-label="شروع سریع"><h2>از کجا شروع کنیم؟</h2><div class="qg"><button class="qk" data-cat="beh" style="--h:215"><i>🧪</i><b>مسیر کلاسیک</b><small>از رفتارگرایی شروع کنید</small></button><button class="qk" data-qtab="cats" style="--h:265"><i>🗂️</i><b>همهٔ دسته‌ها</b><small>شش خانوادهٔ فکری</small></button><button class="qk" id="qs" style="--h:22"><i>🔍</i><b>جستجو</b><small>نظریه، پژوهشگر، مفهوم</small></button><button class="qk" data-qtab="debate" style="--h:340"><i>💬</i><b>گفت‌وگو</b><small>نظریه‌ها رودررو</small></button></div></section>`;
-const _b0=bind;bind=function(){_b0();const m=$('#main');$$('[data-qtab]',m).forEach(b=>b.onclick=()=>{S.tab=b.dataset.qtab;location.hash=S.tab;render();scrollTo(0,0)});const q=$('#qs',m);if(q)q.onclick=palOpen};
+const _b0=bind;bind=function(){_b0();const m=$('#main');const dn=$('#gdn',m);if(dn)dn.onclick=()=>{const q=$('.quick',m)||$('.stats3',m);if(q)q.scrollIntoView({behavior:'smooth',block:'start'})};const gs=$('#gsch',m);if(gs)gs.onclick=palOpen;const gt=$('#gthm',m);if(gt)gt.onclick=()=>$('#th').click();$$('[data-qtab]',m).forEach(b=>b.onclick=()=>{S.tab=b.dataset.qtab;location.hash=S.tab;render();scrollTo(0,0)});const q=$('#qs',m);if(q)q.onclick=palOpen};
 function toast(msg,ms){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),ms||3500)}
 setTimeout(()=>{try{if(!localStorage.getItem('tw-hint')){localStorage.setItem('tw-hint','1');toast('💡 کره را بکشید، گره‌ها را بزنید، یا برای جستجو دکمهٔ 🔍 (یا «/») را بزنید',6000)}}catch(e){}},1800);
 
 function goDebate(a,b){const i=DEB.findIndex(d=>(d.a===a&&d.b===b)||(d.a===b&&d.b===a));S.cust={a,b};S.deb=i;S.rev=0;closeT();S.tab='debate';location.hash='debate';render();scrollTo(0,0)}
 /* ---------- render ---------- */
-function render(){drawNav();$('#sub').textContent=TABS.find(t=>t[0]===S.tab)[1];$('#main').innerHTML=`<div class="view">${V[S.tab]()}</div>`;bind()}
+function render(){document.body.classList.toggle('wtab',S.tab==='world');drawNav();$('#sub').textContent=TABS.find(t=>t[0]===S.tab)[1];$('#main').innerHTML=`<div class="view">${V[S.tab]()}</div>`;bind()}
 function bind(){const m=$('#main');if(S.tab==='world')mount();else stopGlobe();
  $$('[data-fam]',m).forEach(b=>b.onclick=()=>{S.fam=b.dataset.fam;render()});
  const nb=$('#nwb',m);if(nb)nb.onclick=()=>{S.nw=!S.nw;render()};
