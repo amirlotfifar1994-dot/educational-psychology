@@ -488,6 +488,7 @@ V.debate=()=>{const d=S.deb>=0&&S.deb<DEB.length?DEB[S.deb]:buildDebate(S.cust.a
  <div class="ctl"><button class="btn" id="cgo">شروع مناظرهٔ دلخواه</button><button class="btn g" id="rnd">🎲 مناظرهٔ تصادفی</button></div></div>
  <h3 style="margin-top:14px">${d.t||`${A.fa} در برابر ${B.fa}`}${d.auto?' <span class="pill">ساخته‌شده از نقدها و نقاط قوت</span>':''}</h3>
  <div class="dl" aria-live="polite">${msgs.slice(0,shown).join('')}</div>
+ <p class="hint" style="margin:6px 2px 0">ℹ️ پاسخ‌ها بازسازی منطقیِ دیدگاه هر نظریه‌اند، نه نقل‌قول مستقیم از پژوهشگران.</p>
  <div class="ctl">${shown<msgs.length?`<button class="btn" id="nx">پاسخ بعدی ←</button><button class="btn g" id="all">نمایش همه</button>`:`<button class="btn g" id="again">↻ از اول</button>`}</div>
  ${shown>=msgs.length?`<div class="box b-a"><b>⚖️ نکتهٔ داور</b>${d.j||autoJudge(A,B)}<br><span class="pill" style="margin-top:6px">${wl}</span></div>
  <div class="card"><b>رأی شما: امروز کدام استوارتر است؟</b><div class="vt" style="margin-top:6px"><button data-v="a" aria-pressed="${v==='a'}">${A.fa}</button><button data-v="draw" aria-pressed="${v==='draw'}">مکمل / مساوی</button><button data-v="b" aria-pressed="${v==='b'}">${B.fa}</button></div></div>`:''}`};
