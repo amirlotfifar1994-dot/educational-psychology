@@ -432,3 +432,21 @@ body{background:var(--bg)!important}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn:not(.g),:root:not([data-theme=light]) .chip.on,:root:not([data-theme=light]) .chip[aria-pressed=true],:root:not([data-theme=light]) .chip[aria-selected=true],:root:not([data-theme=light]) .chip.act,:root:not([data-theme=light]) .chip.sel{background:#3a5ccc!important;border-color:#3a5ccc!important;color:#fff!important}}
 .pic .ini{font:800 26px/1 'Segoe UI',system-ui,sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.92)}.pic.big .ini{font-size:56px}.pic .fi{position:absolute;inset-inline-start:6px;bottom:4px;font-size:13px;opacity:.75}.pic.big .fi{font-size:22px;inset-inline-start:10px;bottom:8px}.faces .pic .ini,.hbr .pic .ini{font-size:17px}.rl .pic .ini{font-size:19px}
 @media(max-width:640px){.qg{grid-template-columns:repeat(2,1fr);gap:10px}.qk{min-height:0;padding:14px;border-radius:18px}.qk i{font-size:22px}.qk b{font-size:15px}.qk small{font-size:12px;line-height:1.6}}
+
+/* patch28: conversation view */
+.stg{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:16px 0 6px;padding:16px 10px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,var(--card),var(--bg2))}
+.stg .sd{display:grid;justify-items:center;gap:4px;text-align:center;min-width:0}
+.stg .sd b{font-size:15px;line-height:1.5}
+.stg .sd small{font-size:12px;color:var(--mut,var(--ink));opacity:.75;line-height:1.5}
+.stg .pic{width:72px!important;height:72px!important;border-radius:50%!important;margin:0!important;border:3px solid hsl(var(--h) 55% 55%/.55)!important}
+.stg .pic .ini{font-size:22px}
+.stg .vs{display:grid;justify-items:center;gap:2px;color:var(--mut,var(--ink));opacity:.8}
+.stg .vs i{font-style:normal;font-size:12px}
+.stg .vs span{font-size:22px}
+.dt{margin:14px 2px 4px!important;font-size:18px;line-height:1.7}
+.av2{flex:none;width:44px;height:44px}
+.av2 .pic{width:44px!important;height:44px!important;border-radius:50%!important;margin:0!important;border:2px solid hsl(var(--h) 55% 55%/.5)!important;box-shadow:none!important}
+.av2 .pic .ini{font-size:14px}.av2 .pic .fi{display:none}
+.msg{border-radius:18px 18px 18px 6px;padding:10px 14px}
+.msg small{margin-bottom:2px}
+@media(max-width:560px){.stg{grid-template-columns:1fr auto 1fr;padding:12px 6px}.stg .pic{width:56px!important;height:56px!important}.stg .sd b{font-size:13.5px}.stg .sd small{display:none}.msg{max-width:calc(100% - 54px)}}
