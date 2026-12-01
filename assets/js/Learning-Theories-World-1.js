@@ -638,8 +638,9 @@ const jumpTo=id=>{const sh=$('#sheet'),e=document.getElementById(id);if(!e)retur
 const ttab=[['sum','خلاصه'],['about','درباره'],['steps','مراحل'],['ex','مثال و کاربرد'],['crit','نقدها'],['quiz','آزمون'],['ref','منابع']];
 const CRI=['شواهد پژوهشی','کاربرد آموزشی','دامنهٔ پوشش','ارتباط امروز'];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const inits=t=>{const w=String(t.en).replace(/\(.*?\)/g,'').split(/[\s–\-\/]+/).filter(x=>x&&!/^(theory|of|and|the|a|to|in|for|with)$/i.test(x));const s=w.length>1?w.slice(0,2).map(x=>x[0]).join(''):String(w[0]||t.en).slice(0,2);return s.toUpperCase()};
 function pic(t,big){const w=WK[t.id];const mono=`<span class="mono">${FAM[t.fam].i}</span>`;
- if(!w||!w.i)return `<figure class="pic noimg ${big?'big':''}" style="--h:${hue(t)}">${mono}</figure>`;
+ if(!w||!w.i)return `<figure class="pic noimg ${big?'big':''}" style="--h:${hue(t)}"><b class="ini" dir="ltr" aria-hidden="true">${inits(t)}</b><span class="fi">${FAM[t.fam].i}</span></figure>`;
  return `<figure class="pic ${big?'big':''}" style="--h:${hue(t)}">${mono}<img src="${w.i}" width="${w.w}" height="${w.h}" alt="${esc(w.io||t.who)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg');this.remove()"></figure>`}
 function ring(v,max,sz){const r=sz/2-5,c=2*Math.PI*r,p=v/max;return `<svg class="rg2" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/><circle class="arc" cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--c)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-size="${sz*.3}" font-weight="800" fill="currentColor">${fa(v.toFixed(1))}</text></svg>`}
 function radar(t,fam){const cx=100,cy=100,R=70,n=4;const pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI*2/n;return[cx+R*v/5*Math.cos(a),cy+R*v/5*Math.sin(a)]};
