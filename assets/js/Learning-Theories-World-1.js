@@ -588,7 +588,10 @@ function draw(){const c=GL.ctx,W=GL.W,H=GL.H;c.setTransform(GL.dpr,0,0,GL.dpr,0,
  sats.filter(o=>o.z>=0).forEach(drawSat);
  sats.forEach(o=>{if(o.occ)return;if(GL.sel===o.s.t.id||GL.hov===o.s.t.id||o.z>0){c.font='600 12px Vazirmatn, Tahoma, sans-serif';c.textAlign='center';c.fillStyle='rgba(255,255,255,.9)';c.fillText(o.s.t.fa,o.x,o.y-20)}})}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+const COARSE=matchMedia('(pointer:coarse)').matches;
 function frame(ts){if(!GL.cv||!GL.cv.isConnected){GL.raf=0;GL.mounted=false;return}
+ if(document.hidden||GL.off||document.body.style.overflow==='hidden'){GL.last=ts;GL.raf=requestAnimationFrame(frame);return}
+ if(COARSE&&GL.last&&ts-GL.last<33){GL.raf=requestAnimationFrame(frame);return}
  const dt=Math.min(.05,(ts-GL.last)/1000||.016);GL.last=ts;GL.t+=dt;
  if(GL.focus){const f=GL.focus;const dy=wrapA(f.y-GL.rot.y);GL.rot.y+=dy*.09;GL.rot.x+=(f.x-GL.rot.x)*.09;GL.vel=0;if(Math.abs(dy)<.004&&Math.abs(f.x-GL.rot.x)<.004)GL.focus=null}
  else if(!GL.drag&&GL.ptrs.size===0){if(Math.abs(GL.vel)>1e-5){GL.rot.y+=GL.vel;GL.vel*=.94}else if(GL.auto&&!REDUCED&&!GL.sel)GL.rot.y+=.0024}
@@ -601,8 +604,8 @@ function card(){const el=$('#gcard');if(!el)return;const t=GL.sel&&BY[GL.sel];if
  el.innerHTML=`<button class="gx" id="gcx" aria-label="بستن">✕</button><div class="row">${famPill(t)}${nwPill(t)}${stPill(t)}</div><b>${t.fa}</b><small>${t.en} — ${t.who} — ${fa(t.y)}</small><span class="gd">${t.ess}</span><div class="ctl"><button class="btn" id="gopen">مراحل و جزئیات ←</button><button class="btn g" id="gdeb">⚔️ مناظره</button></div>`;
  $('#gcx').onclick=()=>{GL.sel=null;card()};$('#gopen').onclick=()=>openT(t.id,'steps');$('#gdeb').onclick=()=>{const o=T.find(x=>x.id!==t.id&&t.crit.some(c=>c[0]===x.id))||BY.skinner;goDebate(t.id,o.id)}}
 function pickAt(x,y){let best=null,bd=1e9;GL.pick.forEach(p=>{const d=Math.hypot(p.x-x,p.y-y);if(d<p.r&&(d<bd||(Math.abs(d-bd)<4&&p.z>(best?best.z:-9)))){best=p;bd=d}});return best}
-function mount(){buildGeo();const cv=$('#gc');if(!cv)return;GL.cv=cv;GL.ctx=cv.getContext('2d');const host=$('#gl');
- const size=()=>{const r=host.getBoundingClientRect();GL.dpr=Math.min(2,devicePixelRatio||1);GL.W=r.width;GL.H=r.height;cv.width=Math.round(r.width*GL.dpr);cv.height=Math.round(r.height*GL.dpr)};size();
+function mount(){buildGeo();const cv=$('#gc');if(!cv)return;GL.cv=cv;GL.ctx=cv.getContext('2d');if('IntersectionObserver' in window){if(GL._io)GL._io.disconnect();GL._io=new IntersectionObserver(es=>{GL.off=!es[es.length-1].isIntersecting});GL._io.observe(cv)}const host=$('#gl');
+ const size=()=>{const r=host.getBoundingClientRect();GL.dpr=Math.min(COARSE?1.5:2,devicePixelRatio||1);GL.W=r.width;GL.H=r.height;cv.width=Math.round(r.width*GL.dpr);cv.height=Math.round(r.height*GL.dpr)};size();
  if(GL._ro)GL._ro.disconnect();GL._ro=new ResizeObserver(size);GL._ro.observe(host);
  const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
  cv.onpointerdown=e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}const[x,y]=pos(e);GL.ptrs.set(e.pointerId,[x,y]);GL.focus=null;if(GL.ptrs.size===1){GL.drag={x,y,sx:x,sy:y,t:performance.now(),moved:0};GL.vel=0}else if(GL.ptrs.size===2){const a=[...GL.ptrs.values()];GL.pinch0=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);GL.z0=GL.zoom;GL.drag=null}};
