@@ -20,8 +20,9 @@ const meter=n=>`<span class="meter" aria-label="${fa(n)} از ۳">${[1,2,3].map(
 function draw(){
  $('#angles').innerHTML=ANG.map(a=>`<button class="chip" aria-pressed="${a===f}" data-a="${a}">${ICO[a]||'📁'} ${a}</button>`).join('');
  $('#cases').innerHTML=C.map((c,i)=>{if(f!=='همه'&&c.a!==f)return'';const m=c.s.match(/^(.*?\(\d{4}[^)]*\))(.*)$/);const v=V[i];
- return `<article class="case ${v!==undefined?'voted':''}" style="--h:${HUE[c.a]}" id="c${i}"><span class="stamp">نظر شما ثبت شد</span>
+ return `<article class="case ${v!==undefined?'voted':''}" style="--h:${HUE[c.a]};--i:${i%3}" id="c${i}" data-n="${fa(c.y)}"><span class="stamp">نظر شما ثبت شد</span>
  <div class="ch"><div class="badge" aria-hidden="true">${ICO[c.a]}</div><div><div class="cn">نقد ${fa(i+1)} از ${fa(C.length)} — ${c.a} — سال ${fa(c.y)}</div><h2>${c.n}</h2></div></div>
+ <div class="vsb"><span class="vl">${ICO[c.a]} ${c.a}</span><i>⇄</i><span class="vr">🧠 نظریهٔ تقویت</span></div>
  <div class="body"><div class="chips"><span class="pill">قوت شواهد ${meter(c.ev)} ${c.evt}</span><span class="pill">اثر بر نظریه: ${c.ef}</span></div>
  <div class="src">${m?'<b>'+m[1]+'</b>'+m[2]:c.s}</div>
  <div class="box b-no"><b>🔎 نقد چه می‌گوید</b>${c.p}</div>
@@ -68,5 +69,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#md').classList.contains(
 $('#th').onclick=()=>{const d=document.documentElement;const cur=d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');d.dataset.theme=cur==='dark'?'light':'dark';try{localStorage.setItem('sk-t',d.dataset.theme)}catch(e){}};
 try{const t=localStorage.getItem('sk-t');if(t)document.documentElement.dataset.theme=t}catch(e){}
 drawScale(0);draw();
+(function(){const h=$('#hero');h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();h.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(2));h.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(2))},{passive:true});const ys=C.map(c=>c.y);$('#yr0').textContent=fa(Math.min(...ys));$('#yr1').textContent=fa(Math.max(...ys));$('[data-cnt]',h);$$('[data-cnt]',h).forEach(el=>{const t=+el.dataset.cnt;if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=fa(t);return}let k=0;const iv=setInterval(()=>{k++;el.textContent=fa(Math.min(t,k));if(k>=t)clearInterval(iv)},90)});if('IntersectionObserver' in window)new IntersectionObserver(es=>document.body.classList.toggle('inhero',es[0].intersectionRatio>.4),{threshold:[0,.4,.8]}).observe(h);else document.body.classList.remove('inhero');$('#cue2').onclick=()=>$('#angles').scrollIntoView({behavior:'smooth',block:'start'})})();
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('seen');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
 const oldDraw=draw;draw=function(){oldDraw();$$('.case').forEach(c=>io?io.observe(c):c.classList.add('seen'))};draw();
