@@ -672,8 +672,8 @@ function cfoot(t){const l=famList(t.fam),i=l.findIndex(x=>x.id===t.id),pv=l[i-1]
 function tcard(t,i){const st=TS[t.id]=TS[t.id]||{tab:'sum',step:0};
  return `<article class="tc ${S.done[t.id]?'dn':''}" id="t-${t.id}" data-sec="${t.id}" style="--c:hsl(${hue(t)} 65% 52%)"><header>${pic(t)}<div class="tti"><span class="no">${fa(i+1)}</span><h3>${t.fa}</h3><div class="en">${t.en}</div><div class="row">${nwPill(t)}${stPill(t)}<span class="pill">${t.who} — ${fa(t.y)}</span></div></div><div class="sg" title="امتیاز کلی">${ring(score(t),5,64)}</div></header><div class="dt" role="tablist">${ttab.map(([k,n])=>`<button role="tab" aria-selected="${st.tab===k}" data-tt="${t.id}:${k}">${n}</button>`).join('')}</div><div class="tbd" id="b-${t.id}">${tbody(t)}</div>${cfoot(t)}</article>`}
 function catHero(fam,l){const F=FAM[fam],h=F.c,n=l.length,cx=220,cy=220;
- const R=n>12?150:n>6?135:115;const pos=l.map((t,i)=>{const a=-Math.PI/2+i*2.399963,r=n===1?0:46+(i/Math.max(1,n-1))*(R-46);return{t,a,r,x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),rad:9+score(t)*2.6}});
- let sp='';for(let u=0;u<=Math.max(1,n-1)+.001;u+=.08){const a=-Math.PI/2+u*2.399963,r=46+(u/Math.max(1,n-1))*(R-46);sp+=(sp?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)}
+ const R=n>12?150:n>6?142:140,r0=n>6?46:70;const pos=l.map((t,i)=>{const a=-Math.PI/2+i*2.399963,r=n===1?0:r0+(i/Math.max(1,n-1))*(R-r0);return{t,a,r,x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),rad:(n<=6?12:9)+score(t)*2.6}});
+ let sp='';for(let u=0;u<=Math.max(1,n-1)+.001;u+=.08){const a=-Math.PI/2+u*2.399963,r=r0+(u/Math.max(1,n-1))*(R-r0);sp+=(sp?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)}
  const P={};pos.forEach(p=>P[p.t.id]=p);let links='';
  l.forEach(t=>t.crit.forEach(([by])=>{if(P[by]){const a=P[by],b=P[t.id];links+=`<path class="lk" data-a="${by}" data-b="${t.id}" d="M${a.x.toFixed(1)} ${a.y.toFixed(1)} Q${cx} ${cy} ${b.x.toFixed(1)} ${b.y.toFixed(1)}"/>`}}));
  const rings=[60,100,140,180,220].map((r,i)=>`<circle class="rg" cx="${cx}" cy="${cy}" r="${r}" style="animation-duration:${60+i*25}s"/>`).join('');
