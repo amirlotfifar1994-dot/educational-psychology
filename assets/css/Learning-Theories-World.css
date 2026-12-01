@@ -483,3 +483,15 @@ body{background:var(--bg)!important}
 
 .cc .faces{display:flex!important;align-items:center;padding-inline-end:10px}
 .cc .faces .pic .ini{font-size:12px}
+
+/* patch33: vivid light theme */
+:root{--bg:#f4f6ff;--bg2:#e9eeff;--card:#fff;--ink:#12183a;--muted:#566080;--line:#dde4f7;--a:#3a58ee;--a2:#e7ecff;--ok:#12805a;--mid:#a5620a;--no:#c23a30;--sh:0 1px 2px rgba(40,60,160,.06),0 16px 36px -14px rgba(58,88,238,.24);--h1:#18227a;--h2:#6b3ef0;
+ --bgfx:radial-gradient(760px 520px at 92% -6%,rgba(122,92,255,.20),transparent 70%),radial-gradient(640px 460px at -6% 20%,rgba(0,190,220,.16),transparent 70%),radial-gradient(700px 520px at 60% 108%,rgba(255,120,170,.14),transparent 70%)}
+:root[data-theme=dark]{--bgfx:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bgfx:none}}
+body{background:var(--bg)!important;background-image:var(--bgfx)!important;background-attachment:fixed!important}
+:root:not([data-theme=dark]) h1,:root:not([data-theme=dark]) .view>h1{background:linear-gradient(100deg,#18227a,#6b3ef0 60%,#d6409f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h1,:root:not([data-theme=light]) .view>h1{background:none;-webkit-text-fill-color:currentColor}}
+:root:not([data-theme=dark]) .card,:root:not([data-theme=dark]) .tc,:root:not([data-theme=dark]) .rk{border-color:rgba(255,255,255,.9);box-shadow:var(--sh)}
+:root:not([data-theme=dark]) .chip[aria-pressed=true],:root:not([data-theme=dark]) .btn:not(.g){background:linear-gradient(135deg,#3a58ee,#6b3ef0)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 8px 20px -8px rgba(80,70,240,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true],:root:not([data-theme=light]) .btn:not(.g){background:#3a5ccc!important;box-shadow:none}}
