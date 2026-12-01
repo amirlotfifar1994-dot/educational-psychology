@@ -665,3 +665,29 @@ body.wtab .flt,body[style*="hidden"] .flt{display:none}
 .jm button{display:block;width:100%;text-align:start;border:0;background:transparent;border-radius:12px;min-height:42px;padding:2px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
 .jm button:hover{background:var(--bg2)}
 .hlr{display:flex;justify-content:space-between;align-items:center;font-size:44px;padding:6px 14px}.hlr i{flex:1;border-top:3px dashed var(--line);margin:0 10px}.hlr span:first-child{transition:transform .5s}
+
+/* patch46: world hero - lower, calmer controls */
+body.wtab .gb{flex-wrap:nowrap;gap:10px;bottom:calc(76px + env(safe-area-inset-bottom));inset-inline:18px}
+body.wtab .gb .yr{flex:1 1 auto;min-width:0}
+body.wtab .gb .yr input{flex:1;min-width:0}
+body.wtab .gbs{margin-inline:0}
+body.wtab #gnw,body.wtab #gzo,body.wtab #gzi{display:none}
+body.wtab .gbtn{width:38px;height:38px;border-color:rgba(255,255,255,.14);font-size:15px}
+body.wtab .gf{bottom:calc(132px + env(safe-area-inset-bottom));gap:4px}
+body.wtab .gc{min-height:34px;padding:0 11px;font-size:12px;border-color:transparent;color:rgba(255,255,255,.72)}
+body.wtab .gc[aria-pressed=true]{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}
+body.wtab .gc[data-gf=all]{font-weight:600}
+body.wtab .gcard{bottom:calc(184px + env(safe-area-inset-bottom))}
+body.wtab .gt .kick{display:none}
+body.wtab .gt h1{font-weight:200}
+body.wtab .gico{background:transparent;border-color:rgba(255,255,255,.14);width:40px;height:40px}
+
+/* patch47: single slim slider row, scroll cue below it */
+body.wtab .gb{bottom:calc(118px + env(safe-area-inset-bottom));inset-inline:20px;display:block}
+body.wtab .gb .yr{display:flex;align-items:center;gap:10px;width:100%;border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:4px 6px;background:rgba(255,255,255,.04)}
+body.wtab .gb .yr b{font-size:12px;font-weight:500;min-width:84px;text-align:end;color:rgba(255,255,255,.8);white-space:nowrap}
+body.wtab .gbs{position:absolute;inset-inline:0;bottom:-44px;margin:auto;width:max-content;gap:0}
+body.wtab #gauto{display:none}
+body.wtab .gdn{border-color:transparent;background:transparent;font-size:22px!important}
+body.wtab .gf{bottom:calc(172px + env(safe-area-inset-bottom))}
+body.wtab .gcard{bottom:calc(222px + env(safe-area-inset-bottom))}
