@@ -935,6 +935,34 @@ ANI.hull=(st,ct)=>{let Dv=50,H=30;
   if('caches' in window){for(const k of await caches.keys()){const c=await caches.open(k);for(const rq of await c.keys()){if(/Learning-Theories-World|Skinner-Critique|\/index\.html|\/$/.test(rq.url))await c.delete(rq)}}}
   if(!sessionStorage.getItem('tw-rl')){sessionStorage.setItem('tw-rl','1');location.reload()}}catch(e){}})()})();
 
+
+/* ---- six more simulations ---- */
+Object.assign(SIMCAP,{schema:'بازگویی داستان: حافظه به سمت طرحوارهٔ آشنا بازسازی می‌شود',cogapp:'داربست‌ها به‌تدریج کم می‌شوند و یادگیرنده مستقل می‌شود',styles:'تطبیق روش با «سبک» یادگیری چقدر اثر دارد؟',embodied:'هم‌خوانی حرکت بدن با معنی، پردازش را سریع‌تر می‌کند',offload:'برون‌سپاری به ابزار: چه چیزی آزاد می‌شود و چه چیزی از دست می‌رود',knowles:'هر چه تخصص کمتر، ساختار بیشتر؛ هر چه بیشتر، خودراهبری'});
+ANI.schema=(st,ct)=>{const V=['در شب، دو جوان برای شکار فوک به رودخانه رفتند. مه آمد و صدای جنگ شنیدند. قایقی با پنج مرد پیدا شد.','دو مرد برای ماهی‌گیری به رودخانه رفتند. هوا مه‌آلود بود. قایقی آمد و مردانی در آن بودند.','دو مرد به ماهی‌گیری رفتند. قایقی از راه رسید.','دو مرد به ماهی‌گیری رفتند.'];let k=0;
+ st.innerHTML='<div class="sm"><p class="sq" id="sq"></p></div>'+bz('جزئیات ناآشنا که حفظ شد','u1')+bz('تغییر به‌سوی طرحوارهٔ آشنا','u3')+'<p class="sx" id="smx"></p>';const b=$$('.bz',st);
+ const show=()=>{$('#sq',st).textContent=V[k];setbz(b[0],1-k*.3);setbz(b[1],k*.3);$('#smx',st).textContent=k===0?'متن اصلی (برگرفته از «جنگ ارواح»، بارتلت ۱۹۳۲).':'بازگویی '+fa(k)+': جزئیات غریب حذف یا آشنا شد (شکار فوک ← ماهی‌گیری). حافظه بازسازی است، نه ضبط.'};show();
+ mkb(ct,'🔁 بازگویی بعدی',()=>{k=Math.min(3,k+1);show()},'');mkb(ct,'↺',()=>{k=0;show()})};
+ANI.cogapp=(st,ct)=>{const S3=[['مدل‌سازی','متخصص کار را بلند فکر می‌کند و نشان می‌دهد.',.95],['مربی‌گری','یادگیرنده انجام می‌دهد؛ مربی بازخورد می‌دهد.',.7],['داربست و محو','کمک کم‌کم کاهش می‌یابد.',.35],['آشکارسازی و کاوش','یادگیرنده راهبردش را توضیح می‌دهد و مسئلهٔ تازه را مستقل حل می‌کند.',.05]];let k=0;
+ st.innerHTML='<div class="ca"><div class="cas">'+S3.map((x,i)=>'<button class="cs3" data-i="'+i+'">'+fa(i+1)+'. '+x[0]+'</button>').join('')+'</div></div>'+bz('میزان کمک مربی','u3')+bz('استقلال یادگیرنده','u1')+'<p class="sx" id="cax"></p>';const b=$$('.bz',st);
+ const show=()=>{$$('.cs3',st).forEach((x,i)=>x.classList.toggle('on',i===k));setbz(b[0],S3[k][2]);setbz(b[1],1-S3[k][2]);$('#cax',st).textContent=S3[k][1]};show();
+ st.onclick=e=>{const x=e.target.closest('.cs3');if(x){k=+x.dataset.i;show()}};mkb(ct,'مرحلهٔ بعد ←',()=>{k=(k+1)%4;show()},'')};
+ANI.styles=(st,ct)=>{let match=true;const base=.62;
+ st.innerHTML='<div class="sy"><div class="syr"><span>👀 دیداری</span><span>👂 شنیداری</span><span>✋ حرکتی</span></div></div>'+bz('یادگیری وقتی روش با سبک «می‌خورد»','u1')+bz('یادگیری وقتی روش با سبک نمی‌خورد','u1')+'<p class="sx" id="syx"></p>';const b=$$('.bz',st);
+ const draw=()=>{setbz(b[0],base);setbz(b[1],match?base:base-.01);$('#syx').textContent='شواهد مروری (پشلر و همکاران، ۲۰۰۸) اثر قابل‌توجهی برای تطبیق روش با سبک نشان نمی‌دهد؛ برای همه، روش‌های مبتنی بر شواهد (بازیابی، فاصله‌گذاری) مؤثرترند. ترجیح یک چیز است، اثر یادگیری چیز دیگر.'};draw();
+ mkb(ct,'👀 ترجیح دیداری، متن دیداری',()=>{match=true;draw()},'');mkb(ct,'👀 ترجیح دیداری، متن شنیداری',()=>{match=false;draw()})};
+ANI.embodied=(st,ct)=>{let m='match';const T={match:[.32,'حرکت دست به‌سمت بدن با جملهٔ «کتاب را به خودت بده»: پاسخ سریع‌تر.'],none:[.45,'بدون حرکت: زمان پاسخ متوسط.'],mis:[.62,'حرکت دست دور از بدن با همان جمله: ناهم‌خوانی و پاسخ کندتر (اثر ACE، گلنبرگ و کاشاک ۲۰۰۲).']};
+ st.innerHTML='<div class="eb"><div class="ebs"><span class="ebh" id="ebh">🖐️</span><b>«کتاب را به خودت بده»</b></div></div>'+bz('زمان پاسخ (کندتر ←)','u3')+'<p class="sx" id="ebx"></p>';const b=$('.bz',st);
+ const set=k=>{m=k;setbz(b,T[k][0],'');$('#ebx',st).textContent=T[k][1];const h=$('#ebh',st);h.style.transform=k==='match'?'translateX(-70px)':k==='mis'?'translateX(70px)':'none'};
+ mkb(ct,'✅ حرکت هم‌خوان',()=>set('match'),'');mkb(ct,'— بدون حرکت',()=>set('none'));mkb(ct,'⛔ حرکت ناهم‌خوان',()=>set('mis'));set('none')};
+ANI.offload=(st,ct)=>{let o=40;
+ st.innerHTML='<div class="of"></div>'+bz('بار حافظه (چیزی که باید نگه دارید)','u3')+bz('ظرفیت آزاد برای فکر عمیق','u1')+bz('خطر وابستگی (توانایی مستقل)','u3')+'<p class="sx" id="ofx"></p>';const b=$$('.bz',st);
+ const draw=()=>{setbz(b[0],1-o/100);setbz(b[1],.25+o/100*.7);setbz(b[2],Math.max(0,(o-45)/55));$('#ofx').textContent=o<20?'کم‌برون‌سپاری: ذهن شما بار زیادی دارد و برای تفکر عمیق جا کم است.':o<=60?'تعادل: جزئیات را به ابزار می‌سپارید و ذهن برای تحلیل آزاد می‌شود.':'برون‌سپاری شدید: اگر مهارت ارزیابی منبع و دانش پایه نباشد، وابستگی خطرناک است.'};
+ mkr(ct,'میزان برون‌سپاری به ابزار',0,100,o,1,v=>{o=v;draw()})};
+ANI.knowles=(st,ct)=>{let e=30;
+ st.innerHTML='<div class="kn"></div>'+bz('ساختار و راهنمایی مناسب','u3')+bz('خودراهبری مناسب','u1')+'<p class="sx" id="knx"></p>';const b=$$('.bz',st);
+ const draw=()=>{setbz(b[0],1-e/100);setbz(b[1],e/100);$('#knx').textContent=e<25?'مبتدی در این موضوع: هدف روشن، مثال و ساختار لازم است؛ خودراهبری کامل زود است (گرو، ۱۹۹۱).':e<65?'میانی: انتخاب‌ها و پروژه‌های هدایت‌شده، با مشورت.':'متخصص: پروژهٔ خودمحور و نقش مشاور برای مربی.'};
+ mkr(ct,'تخصص یادگیرنده در این موضوع',0,100,e,1,v=>{e=v;draw()})};
+
 /* ---------- sheet ---------- */
 function openF(fam,focus,tab){S.cat=fam;S.sel=focus||('_'+fam);if(focus&&tab)(TS[focus]=TS[focus]||{tab:'sum',step:0}).tab=tab;drawCat();$('#md').classList.add('on');document.body.style.overflow='hidden';
  const want=focus?'#t/'+focus:'#c/'+fam;if(location.hash!==want)history.pushState(null,'',want);
