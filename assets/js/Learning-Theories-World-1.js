@@ -630,10 +630,9 @@ function stopGlobe(){if(GL.raf){cancelAnimationFrame(GL.raf);GL.raf=0}GL.mounted
 function openF(fam,focus,tab){S.cat=fam;S.sel=focus||('_'+fam);if(focus&&tab)(TS[focus]=TS[focus]||{tab:'sum',step:0}).tab=tab;drawCat();$('#md').classList.add('on');document.body.style.overflow='hidden';
  const want=focus?'#t/'+focus:'#c/'+fam;if(location.hash!==want)history.pushState(null,'',want);
  if(focus)setTimeout(()=>jumpTo('t-'+focus),80)}
-function openT(id,tab){if(BY[id])openF(BY[id].fam,id,tab)}
 function closeT(){clearInterval(auto);auto=0;if(RO){RO.disconnect();RO=null}document.body.style.overflow='';$('#md').classList.remove('on');S.sel=null;if(/^#[ct]\//.test(location.hash))history.replaceState(null,'','#'+S.tab)}
 const FD={beh:'یادگیری را تغییر رفتار قابل‌مشاهده می‌دانند؛ محرک، پاسخ، پیامد و تکرار مفاهیم اصلی‌اند.',cog:'ذهن را پردازشگر اطلاعات می‌بینند: توجه، حافظه، فراشناخت و ساختارهای دانش.',con:'دانش را خود یادگیرنده می‌سازد، در تعامل با دیگران و در بستر فرهنگ.',soc:'یادگیری در بستر اجتماعی رخ می‌دهد و باور، خودکارآمدی و انگیزه آن را هدایت می‌کنند.',hum:'یادگیرنده را انسانی کامل می‌بینند؛ خودمختاری، معنا و تجربه محور است.',neo:'نظریه‌های تازه که مغز، محاسبه و فناوری دیجیتال را به یادگیری پیوند می‌دهند.'};
-const TS={},QZ={};let auto=0,RO=null;
+let shClick;const TS={},QZ={};let auto=0,RO=null;
 const famList=f=>T.filter(t=>t.fam===f).sort((a,b)=>a.y-b.y);
 const jumpTo=id=>{const sh=$('#sheet'),e=document.getElementById(id);if(!e)return;sh.scrollTo({top:e.offsetTop-128,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 const ttab=[['sum','خلاصه'],['about','درباره'],['steps','مراحل'],['ex','مثال و کاربرد'],['crit','نقدها'],['quiz','آزمون'],['ref','منابع']];
@@ -668,7 +667,7 @@ function tbody(t){const st=TS[t.id]=TS[t.id]||{tab:'sum',step:0};const w=WK[t.id
  if(st.tab==='quiz'){const z=QZ[t.id]=QZ[t.id]||mkq(t);
   return `<div class="qz"><div class="q">${z.q}</div><div class="qo">${z.opts.map(id=>{const o=BY[id];const cls=z.done?(id===z.ans?'ok':id===z.done?'no':''):'';return `<button class="${cls}" data-qa="${t.id}:${id}" ${z.done?'disabled':''}>${o.fa}</button>`}).join('')}</div>${z.done?`<div class="box ${z.done===z.ans?'b-ok':'b-no'}"><b>${z.done===z.ans?'درست است ✓':'نادرست؛ پاسخ: '+t.fa}</b>${t.ess}</div><div class="ctl"><button class="btn" data-qn="${t.id}">سؤال بعدی ←</button></div>`:'<p class="hint">یک گزینه را انتخاب کنید.</p>'}</div>`}
  return t.ref.map(r=>`<div class="box" style="direction:ltr;text-align:left;unicode-bidi:plaintext;font-size:13.5px;line-height:1.9">${r}</div>`).join('')+(w?`<div class="box"><b>ویکی‌پدیا</b><a href="${w.u}" target="_blank" rel="noopener" dir="ltr">${w.u}</a></div>`:'')+'<p class="hint">ارجاع‌ها از دانش عمومی نوشته شده‌اند؛ پیش از استفادهٔ علمی با منبع اصلی تطبیق دهید.</p>'}
-function cfoot(t){const l=famList(t.fam),i=l.findIndex(x=>x.id===t.id),pv=l[i-1],nx=l[i+1];return `<footer class="cf"><button class="lrn" data-learn="${t.id}" aria-pressed="${!!S.done[t.id]}">${S.done[t.id]?'✓ یاد گرفتم':'☐ علامت‌گذاری: یاد گرفتم'}</button><span>${pv?`<button class="btn g" data-nav="${pv.id}">→ ${pv.fa}</button>`:''}${nx?`<button class="btn g" data-nav="${nx.id}">${nx.fa} ←</button>`:''}</span></footer>`}
+function cfoot(t){const l=famList(t.fam),i=l.findIndex(x=>x.id===t.id),pv=l[i-1],nx=l[i+1];return `<footer class="cf"><button class="lrn" data-learn="${t.id}" aria-pressed="${!!S.done[t.id]}">${S.done[t.id]?'✓ یاد گرفتم':'☐ علامت‌گذاری: یاد گرفتم'}</button><button class="btn g" data-go="${t.id}">صفحهٔ اختصاصی ↗</button><span>${pv?`<button class="btn g" data-nav="${pv.id}">→ ${pv.fa}</button>`:''}${nx?`<button class="btn g" data-nav="${nx.id}">${nx.fa} ←</button>`:''}</span></footer>`}
 function tcard(t,i){const st=TS[t.id]=TS[t.id]||{tab:'sum',step:0};
  return `<article class="tc ${S.done[t.id]?'dn':''}" id="t-${t.id}" data-sec="${t.id}" style="--c:hsl(${hue(t)} 65% 52%)"><header>${pic(t)}<div class="tti"><span class="no">${fa(i+1)}</span><h3>${t.fa}</h3><div class="en">${t.en}</div><div class="row">${nwPill(t)}${stPill(t)}<span class="pill">${t.who} — ${fa(t.y)}</span></div></div><div class="sg" title="امتیاز کلی">${ring(score(t),5,64)}</div></header><div class="dt" role="tablist">${ttab.map(([k,n])=>`<button role="tab" aria-selected="${st.tab===k}" data-tt="${t.id}:${k}">${n}</button>`).join('')}</div><div class="tbd" id="b-${t.id}">${tbody(t)}</div>${cfoot(t)}</article>`}
 function catHero(fam,l){const F=FAM[fam],h=F.c,n=l.length,cx=220,cy=220;
@@ -693,7 +692,7 @@ function drawCat(){const fam=S.cat,l=famList(fam),F=FAM[fam];const sh=$('#sheet'
  const hero=$('.ch',sh),hb=$('#hb',sh);
  const act=id=>{$$('.nd',sh).forEach(g=>g.classList.toggle('act',g.dataset.n===id));$$('.lk',sh).forEach(k=>k.classList.toggle('on',!!id&&(k.dataset.a===id||k.dataset.b===id)));$('#cs').classList.toggle('has',!!id)};
  const show=g=>{const t=BY[g.dataset.n];act(t.id);const hr=$('.cs',sh).getBoundingClientRect(),r=g.getBoundingClientRect();
-  hb.innerHTML=`<div class="hbr">${pic(t)}<div><b>${t.fa}</b><small>${t.en} — ${t.who} — ${fa(t.y)}</small></div></div>${t.ess}<div class="ctl"><button class="btn" data-open="${t.id}">مشاهدهٔ کامل ↓</button></div>`;hb.hidden=false;
+  hb.innerHTML=`<div class="hbr">${pic(t)}<div><b>${t.fa}</b><small>${t.en} — ${t.who} — ${fa(t.y)}</small></div></div>${t.ess}<div class="ctl"><button class="btn" data-open="${t.id}">صفحهٔ نظریه ←</button></div>`;hb.hidden=false;
   const w=Math.min(310,hr.width-16);hb.style.width=w+'px';let x=r.left+r.width/2-hr.left-w/2;x=Math.max(8,Math.min(hr.width-w-8,x));hb.style.left=x+'px';
   const below=r.top-hr.top<hr.height*.5;if(below){hb.style.top=(r.bottom-hr.top+10)+'px';hb.style.bottom='auto'}else{hb.style.bottom=(hr.bottom-r.top+10)+'px';hb.style.top='auto'}};
  $$('.nd',sh).forEach(g=>{g.onclick=e=>{e.stopPropagation();show(g)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(g)}};g.onmouseenter=()=>{if(hb.hidden)act(g.dataset.n)};g.onmouseleave=()=>{if(hb.hidden)act(null)}});
@@ -701,8 +700,8 @@ function drawCat(){const fam=S.cat,l=famList(fam),F=FAM[fam];const sh=$('#sheet'
  hero.onpointermove=e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(2));hero.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(2))};
  $('#cue').onclick=e=>{e.stopPropagation();jumpTo('t-'+l[0].id)};
  const redraw=id=>{const e=document.getElementById('b-'+id);if(e){e.innerHTML=tbody(BY[id]);e.classList.remove('fd');void e.offsetWidth;e.classList.add('fd')}};
- sh.onclick=e=>{const g=s=>e.target.closest(s);let b;
-  if(b=g('[data-open]')){hb.hidden=true;jumpTo('t-'+b.dataset.open);return}
+ shClick=sh.onclick=e=>{const g=s=>e.target.closest(s);let b;
+  if(b=g('[data-open]')){hb.hidden=true;openT(b.dataset.open);return}
   if(b=g('[data-jump]')){const k=b.dataset.jump;if(k==='top')sh.scrollTo({top:0,behavior:'smooth'});else jumpTo(k);return}
   if(b=g('[data-tt]')){const[id,k]=b.dataset.tt.split(':');TS[id].tab=k;TS[id].step=0;clearInterval(auto);redraw(id);const c=b.closest('.tc');$$('[data-tt]',c).forEach(x=>x.setAttribute('aria-selected',x===b));return}
   if(b=g('[data-ts]')){const[id,i]=b.dataset.ts.split(':');clearInterval(auto);TS[id].step=+i;redraw(id);return}
@@ -722,6 +721,41 @@ function drawCat(){const fam=S.cat,l=famList(fam),F=FAM[fam];const sh=$('#sheet'
  sh.onscroll=()=>{let cur='top';ids.forEach(i=>{const e=document.getElementById(i);if(e&&e.offsetTop-160<=sh.scrollTop)cur=i});$$('.isn [data-jump]',sh).forEach(b=>{const on=b.dataset.jump===cur;if(on&&!b.classList.contains('on')&&sh.scrollTop>10)b.scrollIntoView({inline:'center',block:'nearest'});b.classList.toggle('on',on)});const m=sh.scrollHeight-sh.clientHeight;$('#pg').style.transform='scaleX('+(m>0?sh.scrollTop/m:0)+')';$('#fab').classList.toggle('on',sh.scrollTop>700)};sh.onscroll();updProg();
  if('IntersectionObserver'in window){RO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');RO.unobserve(e.target)}}),{root:sh,threshold:.06});$$('.tc:not(.in)',sh).forEach(c=>RO.observe(c))}else $$('.tc',sh).forEach(c=>c.classList.add('in'));
  sh.classList.remove('sail');void sh.offsetWidth;sh.classList.add('sail')}
+/* ---- per-theory page ---- */
+const CRD=['میزان پشتوانهٔ تجربی و پژوهشی که از این نظریه حمایت می‌کند.','توانایی تبدیل شدن به روش‌های مشخص در کلاس و آموزش.','گسترهٔ پدیده‌هایی که نظریه می‌تواند توضیح دهد.','اهمیت و استفادهٔ امروزی نظریه در پژوهش و عمل.'];
+function openT(id,tab){const t=BY[id];if(!t)return;const st=TS[id]=TS[id]||{tab:'sum',step:0};if(tab)st.tab=tab;drawT(id);$('#md').classList.add('on');document.body.style.overflow='hidden';
+ const want='#t/'+id;if(location.hash!==want)history.pushState(null,'',want);if(tab&&tab!=='sum')setTimeout(()=>jumpTo('tabs'),120)}
+function thHero(t){const F=FAM[t.fam],l=famList(t.fam),i=l.findIndex(x=>x.id===t.id),n=l.length,sc=score(t),rank=[...T].sort((a,b)=>score(b)-score(a)).findIndex(x=>x.id===t.id)+1,h=F.c;
+ const ang=[-90,-22,38,142,202];
+ const chips=t.key.slice(0,5).map((k,j)=>{const a=ang[j]*Math.PI/180;return `<span class="oc" style="left:${(50+38*Math.cos(a)).toFixed(1)}%;top:${(50+44*Math.sin(a)).toFixed(1)}%;--d:${(j*.7).toFixed(1)}s">${k}</span>`}).join('');
+ const tl=l.map(x=>`<button class="tl ${x.id===t.id?'on':''}" data-go="${x.id}" aria-label="${x.fa}، ${fa(x.y)}"><i></i><small>${fa(x.y)}</small><b>${x.fa}</b></button>`).join('');
+ const crs=CRI.map((c,j)=>`<button class="cr4" data-cr="${j}"><span>${c}</span><i><u style="width:${t.sc[j]/5*100}%"></u></i><em>${fa(t.sc[j])}</em></button>`).join('');
+ return `<header class="th" style="--h:${h};--c:hsl(${h} 75% 62%)"><div class="thv"><span class="kick">${F.i} ${F.n} · نظریهٔ ${fa(i+1)} از ${fa(n)}</span><h2>${t.fa}</h2><div class="en" dir="ltr">${t.en}</div><p class="lead">${t.ess}</p>
+ <div class="meta"><span>👤 ${t.who}</span><span>📅 <b>${fa(t.y)}</b></span><span>🏷️ ${t.st}</span><span>🏆 رتبهٔ <b>${fa(rank)}</b> از ${fa(T.length)}</span>${S.done[t.id]?'<span class="okp">✓ یاد گرفته‌اید</span>':''}</div>
+ <div class="crs">${crs}</div><p class="crx" id="crx" aria-live="polite">روی هر معیار بزنید تا معنی آن را ببینید.</p>
+ <div class="ctl"><button class="btn" data-tstart>شروع مطالعه ↓</button><button class="btn g" data-tq="${t.id}">🎯 آزمون سریع</button></div></div>
+ <div class="thp"><div class="orb"><i class="o1"></i><i class="o2"></i><div class="por">${pic(t,1)}<div class="sgr">${ring(sc,5,84)}</div></div>${chips}</div></div>
+ <nav class="tlw" aria-label="خط زمان ${F.n}"><div class="tlr">${tl}</div></nav></header>`}
+function relBox(t){const ids=[];t.crit.forEach(([b])=>{if(BY[b]&&!ids.includes(b))ids.push(b)});T.forEach(o=>{if(o.id!==t.id&&o.crit.some(c=>c[0]===t.id)&&!ids.includes(o.id))ids.push(o.id)});if(!ids.length)return '';
+ return `<section class="rel"><h3>🔗 نظریه‌های مرتبط</h3><div class="rg3">${ids.slice(0,6).map(id=>{const o=BY[id];return `<button class="rc" data-go="${id}" style="--h:${hue(o)}">${pic(o)}<span><b>${o.fa}</b><small>${FAM[o.fam].n} — ${fa(o.y)}</small></span></button>`}).join('')}</div></section>`}
+function drawT(id){if(!shClick){S.cat=BY[id].fam;drawCat()}const t=BY[id],F=FAM[t.fam],sh=$('#sheet');S.cat=t.fam;S.sel=id;clearInterval(auto);auto=0;if(RO){RO.disconnect();RO=null}sh.style.setProperty('--h',F.c);
+ const st=TS[id]=TS[id]||{tab:'sum',step:0};
+ sh.innerHTML=`<div class="topbar"><button class="back" id="cl" aria-label="بازگشت به دسته">← ${SHORT[t.fam]}</button><nav class="isn"><button data-jump="top" class="on">${t.fa}</button><button data-jump="tabs">📚 مطالعه</button><button data-jump="rel">🔗 مرتبط</button></nav><button class="back" id="x2" aria-label="بستن" style="margin-inline-start:auto">✕</button><i class="pg" id="pg"></i></div>
+ <div id="top">${thHero(t)}</div><main class="isb thm"><article class="tc in" id="t-${id}" data-sec="${id}" style="--c:hsl(${hue(t)} 65% 52%)"><div class="dt" id="tabs" role="tablist">${ttab.map(([k,n])=>`<button role="tab" aria-selected="${st.tab===k}" data-tt="${id}:${k}">${n}</button>`).join('')}</div><div class="tbd" id="b-${id}">${tbody(t)}</div>${cfoot(t)}</article><div id="rel">${relBox(t)}</div>
+ <p class="hint" style="padding:10px 0 40px">تصاویر و خلاصه‌های «درباره» از ویکی‌پدیا و ویکی‌مدیا کامنز با مجوز آزاد هستند.</p></main><button class="fab" id="fab" aria-label="بازگشت به بالا">↑</button>`;
+ sh.scrollTop=0;$('#cl').onclick=()=>openF(t.fam);$('#x2').onclick=closeT;
+ const hero=$('.th',sh);
+ hero.onpointermove=e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(2));hero.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(2))};
+ sh.onclick=e=>{const g=s=>e.target.closest(s);let b;
+  if(b=g('[data-cr]')){const j=+b.dataset.cr;$$('.cr4',sh).forEach(x=>x.classList.toggle('on',x===b));$('#crx').textContent=CRI[j]+': '+CRD[j]+' ('+fa(t.sc[j])+' از ۵)';return}
+  if(g('[data-tstart]')){jumpTo('tabs');return}
+  if(b=g('[data-tq]')){const x=document.querySelector('[data-tt="'+id+':quiz"]');if(x)x.click();jumpTo('tabs');return}
+  if(b=g('[data-nav]')){openT(b.dataset.nav);return}
+  if(g('[data-jump]')){const k=g('[data-jump]').dataset.jump;if(k==='top')sh.scrollTo({top:0,behavior:'smooth'});else jumpTo(k);return}
+  shClick(e)};
+ sh.onscroll=()=>{const m=sh.scrollHeight-sh.clientHeight;$('#pg').style.transform='scaleX('+(m>0?sh.scrollTop/m:0)+')';$('#fab').classList.toggle('on',sh.scrollTop>700);const cur=sh.scrollTop+160>=($('#rel').offsetTop)?'rel':sh.scrollTop+160>=$('#tabs').offsetTop?'tabs':'top';$$('.isn [data-jump]',sh).forEach(x=>x.classList.toggle('on',x.dataset.jump===cur))};sh.onscroll();
+ sh.classList.remove('sail');void sh.offsetWidth;sh.classList.add('sail')}
+
 V.cats=()=>`<section class="view"><h1>دسته‌های نظریه‌های یادگیری</h1><p class="lead">هر دسته یک صفحهٔ کامل دارد: نقشهٔ تعاملی و همهٔ نظریه‌های همان خانواده با خلاصه، اطلاعات واقعی، مراحل، مثال، نقد، آزمون و منبع.</p><div class="cats">${Object.keys(FAM).map(k=>{const l=famList(k),F=FAM[k];const faces=l.filter(t=>WK[t.id]&&WK[t.id].i).slice(0,4).map(t=>pic(t)).join('');return `<button class="cc" data-cat="${k}" style="--h:${F.c}"><span class="ci">${F.i}</span><b>${F.n}</b><small>${fa(l.length)} نظریه — ${fa(l[0].y)} تا ${fa(l[l.length-1].y)}${doneCount(k)?` — ✓ ${fa(doneCount(k))} یاد گرفته‌اید`:''}</small>${faces?`<span class="faces">${faces}</span>`:''}<span class="chips">${l.slice(0,5).map(t=>`<i>${t.fa}</i>`).join('')}${l.length>5?`<i>+${fa(l.length-5)}</i>`:''}</span></button>`}).join('')}</div></section>`;
 /* ---- UX layer: palette, learned, quick start, toast ---- */
 S.done=S.done||{};
