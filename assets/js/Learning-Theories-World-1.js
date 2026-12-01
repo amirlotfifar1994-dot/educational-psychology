@@ -735,7 +735,7 @@ function thHero(t){const F=FAM[t.fam],l=famList(t.fam),i=l.findIndex(x=>x.id===t
  return `<header class="th" style="--h:${h};--c:hsl(${h} 75% 62%)"><div class="thv"><span class="kick">${F.i} ${F.n} · نظریهٔ ${fa(i+1)} از ${fa(n)}</span><h2>${t.fa}</h2><div class="en" dir="ltr">${t.en}</div><p class="lead">${t.ess}</p>
  <div class="meta"><span>👤 ${t.who}</span><span>📅 <b>${fa(t.y)}</b></span><span>🏷️ ${t.st}</span><span>🏆 رتبهٔ <b>${fa(rank)}</b> از ${fa(T.length)}</span>${S.done[t.id]?'<span class="okp">✓ یاد گرفته‌اید</span>':''}</div>
  <div class="crs">${crs}</div><p class="crx" id="crx" aria-live="polite">روی هر معیار بزنید تا معنی آن را ببینید.</p>
- <div class="ctl"><button class="btn" data-tstart>شروع مطالعه ↓</button><button class="btn g" data-tq="${t.id}">🎯 آزمون سریع</button></div></div>
+ <div class="ctl"><button class="btn" data-tstart>شروع مطالعه ↓</button><button class="btn g" data-tq="${t.id}">🎯 آزمون سریع</button><button class="btn g" data-share="${t.id}" aria-label="اشتراک‌گذاری">🔗 اشتراک</button></div></div>
  <div class="thp"><div class="orb"><i class="o1"></i><i class="o2"></i><div class="por">${pic(t,1)}<div class="sgr">${ring(sc,5,84)}</div></div>${chips}</div></div>
  <nav class="tlw" aria-label="خط زمان ${F.n}"><div class="tlr">${tl}</div></nav></header>`}
 function relBox(t){const ids=[];t.crit.forEach(([b])=>{if(BY[b]&&!ids.includes(b))ids.push(b)});T.forEach(o=>{if(o.id!==t.id&&o.crit.some(c=>c[0]===t.id)&&!ids.includes(o.id))ids.push(o.id)});if(!ids.length)return '';
@@ -751,6 +751,7 @@ function drawT(id){if(!shClick){S.cat=BY[id].fam;drawCat()}const t=BY[id],F=FAM[
  sh.onclick=e=>{const g=s=>e.target.closest(s);let b;
   if(b=g('[data-cr]')){const j=+b.dataset.cr;$$('.cr4',sh).forEach(x=>x.classList.toggle('on',x===b));$('#crx').textContent=CRI[j]+': '+CRD[j]+' ('+fa(t.sc[j])+' از ۵)';critPop(t,j);return}
   if(g('[data-tstart]')){jumpTo('tabs');return}
+  if(b=g('[data-share]')){const u=location.href.split('#')[0]+'#t/'+id,tt=t.fa+' — جهان نظریه‌های یادگیری';if(navigator.share){navigator.share({title:tt,url:u}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(()=>toast('پیوند کپی شد ✓',1800),()=>toast(u,4000))}else toast(u,4000);return}
   if(b=g('[data-tq]')){const x=document.querySelector('[data-tt="'+id+':quiz"]');if(x)x.click();jumpTo('tabs');return}
   if(b=g('[data-nav]')){openT(b.dataset.nav);return}
   if(g('[data-jump]')){const k=g('[data-jump]').dataset.jump;if(k==='top')sh.scrollTo({top:0,behavior:'smooth'});else jumpTo(k);return}
