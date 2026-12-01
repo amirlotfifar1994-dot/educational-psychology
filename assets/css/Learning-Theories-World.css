@@ -389,3 +389,4 @@ svg text{font-family:var(--ff)}
 @media(max-width:640px){.facts{grid-template-columns:repeat(2,1fr)}}
 @media(hover:hover) and (pointer:fine){.tc.tilt{transform-style:preserve-3d}}
 .qlh .pill{border-radius:14px;padding:3px 12px;line-height:1.7;display:inline-block}.qlh .row{display:flex;flex-wrap:wrap;gap:6px}.pc .ctl .btn{flex:1 1 auto}
+.oc{left:calc(50% + var(--cx)*var(--rx,46%));top:calc(50% + var(--cy)*45%);max-width:36%}.orb{--rx:46%;width:min(86vw,460px)}@media(max-width:760px){.orb{--rx:34%;width:min(78vw,310px)}.oc{max-width:40%}}
