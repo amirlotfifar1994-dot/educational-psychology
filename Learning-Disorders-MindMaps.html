@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نقشهٔ ذهنی تعاملی | اختلالات یادگیری</title>
-<meta name="description" content="نقشهٔ ذهنی متحرک و تعاملی اختلالات یادگیری (جلسات ۱ تا ۹): باز و بسته کردن شاخه‌ها، جستجو، روابط، حالت مرور">
+<meta name="description" content="نقشهٔ ذهنی متحرک و تعاملی اختلالات یادگیری (جلسات ۱ تا ۱۰): باز و بسته کردن شاخه‌ها، جستجو، روابط، حالت مرور">
 <meta name="theme-color" content="#080a1a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&display=swap" rel="stylesheet">
@@ -31,9 +31,9 @@ document.getElementById('th').onclick=function(){var n=r.dataset.theme==='dark'?
 </script>
 <script src="ld-modules/ld-mindmap.js"></script>
 <script>
-var m=location.hash.match(/^#s([1-9])$/);
+var m=location.hash.match(/^#s(10|[1-9])$/);
 window._mm=LDMindMap.mount(document.getElementById('host'),{data:'ld-data/mindmap.json',session:m?+m[1]:0});
-addEventListener('hashchange',function(){var k=location.hash.match(/^#s([1-9])$/);if(k)window._mm&&window._mm.setSession(+k[1])});
+addEventListener('hashchange',function(){var k=location.hash.match(/^#s(10|[1-9])$/);if(k)window._mm&&window._mm.setSession(+k[1])});
 </script>
 <script src="assets/js/pwa-install.js" defer></script></body>
 </html>
