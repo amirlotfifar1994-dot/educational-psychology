@@ -37,8 +37,8 @@ function showStudy(){
   dlgBody.append(currentBody);
  }
  dlgTitle.textContent=card.querySelector('.card-face h3').textContent;
- dlgPage.textContent='صفحهٔ '+fa(number)+' از '+fa(116);
- prevStudy.hidden=number===1;nextStudy.hidden=number===116;
+ dlgPage.textContent='صفحهٔ '+fa(number)+' از '+fa(126);
+ prevStudy.hidden=number===1;nextStudy.hidden=number===126;
  prevStudy.href='#p'+(number-1);nextStudy.href='#p'+(number+1);
  if(newDialog)dlg.showModal();
  dlgBody.scrollTop=0;
