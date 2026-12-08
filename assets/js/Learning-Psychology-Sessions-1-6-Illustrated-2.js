@@ -1,7 +1,7 @@
 
 /* merged explorer features: progress, bookmarks, highlighter, active review */
 (()=>{
-const KEY='learning-illustrated-v1',TOTAL=116,DAY=864e5,STEPS=[1,3,7,14,30];
+const KEY='learning-illustrated-v1',TOTAL=126,DAY=864e5,STEPS=[1,3,7,14,30];
 const COL={y:'#ffd54a',g:'#4ade80',p:'#ff6bb5',b:'#38bdf8'};
 let st={read:[],mark:[],hl:[],rev:{},last:0};
 try{st={...st,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
