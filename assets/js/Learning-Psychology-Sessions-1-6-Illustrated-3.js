@@ -43,8 +43,8 @@ addEventListener('scroll',()=>up.classList.toggle('show',scrollY>800),{passive:t
 ﻿/* illustrated extras: dashboard, filters, dialog tools, keyboard navigation */
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const fa=n=>Number(n).toLocaleString('fa-IR');const KEY='learning-illustrated-v1',TOTAL=116;
-const S=[[4,21,'مبانی و تعریف یادگیری'],[22,41,'پیاژه، نظریه و پژوهش'],[42,58,'تاریخچه و انتقال یادگیری'],[59,72,'مکاتب اولیه و ثورندایک'],[73,89,'از ثورندایک تا اسکینر'],[90,105,'شرطی‌سازی کنشگر'],[106,116,'برنامه‌های تقویت اسکینر']];
+const fa=n=>Number(n).toLocaleString('fa-IR');const KEY='learning-illustrated-v1',TOTAL=126;
+const S=[[4,21,'مبانی و تعریف یادگیری'],[22,41,'پیاژه، نظریه و پژوهش'],[42,58,'تاریخچه و انتقال یادگیری'],[59,72,'مکاتب اولیه و ثورندایک'],[73,89,'از ثورندایک تا اسکینر'],[90,105,'شرطی‌سازی کنشگر'],[106,116,'برنامه‌های تقویت اسکینر'],[117,126,'تولمن و رفتارگرایی هدفمند']];
 const st=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
 const norm=t=>String(t).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[‌ً-ْ]/g,' ').replace(/\s+/g,' ').toLowerCase().trim();
 const cards=$('nav.cards');if(!cards)return;
