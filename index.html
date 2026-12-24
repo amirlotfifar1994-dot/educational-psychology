@@ -52,6 +52,18 @@ button,input{font:inherit;color:inherit}
 .co header>svg{flex:none;width:46px;height:46px;padding:10px;border-radius:15px;background:var(--ap-c);color:var(--ap-on)}
 .co h2{margin:0;font-size:18.500px;font-weight:800;line-height:1.5}
 .co header p{margin:0;color:var(--ap-mute);font-size:14px}
+.co header{position:relative}
+.tg{display:none}
+/* phone: one course open at a time */
+@media(max-width:859px){
+ .tg{display:grid;place-items:center end;position:absolute;inset:-14px -8px;border:0;background:none;border-radius:20px;cursor:pointer;padding-inline-end:10px;color:var(--ap-mute)}
+ .tg svg{width:22px;height:22px;transition:transform .2s}
+ .co.open .tg svg{transform:rotate(180deg)}
+ .co header>div{padding-inline-end:34px}
+ .co:not(.open){padding-block:18px}
+ .co:not(.open) .bd{display:none}
+ .also a:last-child:nth-child(odd){grid-column:1/-1}
+}
 .trail{position:relative;margin:16px 0 4px}
 .trail svg.ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ln path{fill:none;stroke:var(--ap-line);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
@@ -70,8 +82,8 @@ button,input{font:inherit;color:inherit}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .two a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:15px;font-weight:800;text-decoration:none;border:2px solid var(--ap-c);color:var(--ap-c)}
 .two a:first-child{background:var(--ap-c);color:var(--ap-on)}
-.also{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.also a{padding:8px 14px;border-radius:12px;background:var(--ap-soft);text-decoration:none;font-size:14px;font-weight:600}
+.also{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin-top:10px}
+.also a{display:grid;place-items:center;text-align:center;min-height:44px;line-height:1.5;padding:6px 8px;border-radius:12px;background:var(--ap-soft);text-decoration:none;font-size:14px;font-weight:600}
 .none{margin:18px 4px 0;color:var(--ap-mute);font-size:14.500px}
 #rev a{display:flex;align-items:center;gap:14px;margin-top:14px;padding:16px 20px;border-radius:24px;background:var(--ap-card);text-decoration:none}
 #rev svg{flex:none;width:46px;height:46px;padding:10px;border-radius:15px;background:var(--ap-soft);color:var(--ap-c)}
@@ -154,12 +166,14 @@ function course(c){
  trail(c,el.querySelector('.trail'));
  el.querySelector('.pk').innerHTML=`<div class="pick"><h3>جلسهٔ ${fa(n)}: ${c.sessions[n-1]}</h3><button type="button" class="ck" aria-pressed="${d.includes(n)}"><i>${ic('ok')}</i>خواندم</button></div><div class="two"><a href="${lh(c,n)}">درس متحرک</a><a href="${c.read}#s${n}">جزوه</a></div>`;
 }
-$('#courses').innerHTML=live.map(c=>`<section class="co app-${c.id}" id="c-${c.id}"><header>${ic(c.icon)}<div><h2>${c.t}</h2><p class="st"></p></div></header><div class="trail"></div><div class="pk"></div><div class="also"><a href="${c.quiz}">آزمون</a>${c.more.map(m=>`<a href="${m[1]}">${m[0]}</a>`).join('')}</div></section>`).join('');
+$('#courses').innerHTML=live.map(c=>`<section class="co app-${c.id}" id="c-${c.id}"><header>${ic(c.icon)}<div><h2>${c.t}</h2><p class="st"></p></div><button type="button" class="tg" aria-expanded="false" aria-controls="b-${c.id}" aria-label="${c.t}: باز و بسته کردن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></header><div class="bd" id="b-${c.id}"><div class="trail"></div><div class="pk"></div><div class="also"><a href="${c.quiz}">آزمون</a>${c.more.map(m=>`<a href="${m[1]}">${m[0]}</a>`).join('')}</div></div></section>`).join('');
+const openCo=id=>live.forEach(c=>{const s=$('#c-'+c.id),o=c.id===id;s.classList.toggle('open',o);s.querySelector('.tg').setAttribute('aria-expanded',o);if(o)course(c)});
 /* daily review */
 const rev=()=>Review.load().then(k=>{const p=Review.plan(k);$('#rev').innerHTML=`<a href="Daily-Review.html">${ic('deck')}<div><strong>${p.items.length?`مرور امروز: ${fa(p.items.length)} کارت`:'مرور امروز تمام است'}</strong><span>${p.known?`${fa(p.known)} کارت از ${fa(p.total)} در حافظهٔ شما جا افتاده است`:`${fa(p.total)} کارت و سؤال از ${fa(new Set(k.map(x=>x.c)).size)} درس`}</span></div><b>${p.items.length?'شروع':'تمرین'}</b></a>`}).catch(()=>{});
-const draw=()=>{cont();week();rev();live.forEach(course)};draw();
+const draw=()=>{cont();week();rev();live.forEach(course)};draw();openCo($('#cont').className.slice(4));
 $('#courses').addEventListener('click',e=>{
- const s=e.target.closest('.co');if(!s)return;const c=C.find(x=>'c-'+x.id===s.id),b=e.target.closest('.nd'),k=e.target.closest('.ck');
+ const s=e.target.closest('.co');if(!s)return;const c=C.find(x=>'c-'+x.id===s.id),g=e.target.closest('.tg'),b=e.target.closest('.nd'),k=e.target.closest('.ck');
+ if(g){const y=s.getBoundingClientRect().top;openCo(s.classList.contains('open')?'':c.id);scrollBy({top:s.getBoundingClientRect().top-y,behavior:'instant'})}
  if(b){sel[c.id]=+b.dataset.n;course(c);s.querySelector('.nd.sel').focus({preventScroll:true})}
  if(k){const n=sel[c.id];setDone(c.id,n,!done(c.id).includes(n));course(c);s.querySelector('.ck').focus({preventScroll:true})}
 });
@@ -188,7 +202,7 @@ $('#mvI').onclick=()=>{const[a,s]=sheet('وارد کردن کد پیشرفت','�
 const dk=document.createElement('nav');dk.className='app-dock';dk.setAttribute('aria-label','درس‌ها');
 dk.innerHTML=`<a href="#" class="app-on" aria-current="page">${ic('home')}<span>خانه</span></a>`+live.map(c=>`<a href="#c-${c.id}">${ic(c.icon)}<span>${c.s}</span></a>`).join('')+`<a href="Daily-Review.html">${ic('deck')}<span>مرور</span></a>`;
 dk.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.getAttribute('href')[0]!=='#')return;e.preventDefault();if($('#q').value){$('#q').value='';$('#q').dispatchEvent(new Event('input'))}
- const h=a.getAttribute('href');h==='#'?scrollTo({top:0,behavior:'smooth'}):$(h).scrollIntoView()});
+ const h=a.getAttribute('href');h==='#'?scrollTo({top:0,behavior:'smooth'}):(openCo(h.slice(3)),$(h).scrollIntoView())});
 document.body.appendChild(dk);
 })();
 </script>
