@@ -227,3 +227,6 @@ summary{font-weight:600;font-size:14px}
 .fb{box-shadow:none;opacity:.8}
 .dt{width:10px;height:10px;border-width:1.5px}
 .dots{gap:5px}
+.dz{margin:8px 0}.dz>div{padding:8px 2px;border-top:1px solid var(--line)}.dz dt{font-weight:700}.dz dd{margin:0}
+.src a{color:var(--a);font-weight:700}
+.lablink{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:12px;border:2px solid var(--a);border-radius:14px;color:var(--a);font-weight:700;text-decoration:none}
