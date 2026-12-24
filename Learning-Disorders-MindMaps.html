@@ -15,14 +15,14 @@
 body{font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--ink);height:100vh;display:flex;flex-direction:column;overflow:hidden}
 header.top{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--card)}
 header.top b{font-weight:900;font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header.top a,header.top button{font:inherit;font-size:13px;color:inherit;text-decoration:none;border:1px solid var(--line);background:var(--card-s);border-radius:99px;padding:4px 14px;cursor:pointer}
+header.top a,header.top button{font:inherit;font-size:13px;color:inherit;text-decoration:none;border:1px solid var(--line);background:var(--card-s);border-radius:99px;padding:4px 14px;cursor:pointer;min-height:36px;display:inline-flex;align-items:center}
 #host{flex:1;min-height:0}
 #host .ldmm{height:100%;border:0;border-radius:0;display:flex;flex-direction:column;overflow:auto}
-#host .ldmm .mm-stage:not(.list){flex:none;height:calc(100vh - 150px)!important;min-height:380px;touch-action:none}
+#host .ldmm .mm-stage:not(.list){flex:none;height:calc(100vh - 305px)!important;min-height:380px;touch-action:none}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="app/app.css"></head>
 <body>
-<header class="top"><b>🧠 نقشهٔ ذهنی تعاملی · اختلالات یادگیری</b><a href="Learning-Disorders-Animated-Lesson.html">← درس متحرک</a><button id="th" type="button" aria-label="تغییر تم">🌓</button></header>
+<header class="top"><b>نقشهٔ ذهنی اختلالات</b><a href="Learning-Disorders-Animated-Lesson.html">درس متحرک</a><button id="th" type="button" aria-label="تغییر تم"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500v17a8.500 8.500 0 0 0 0-17z" fill="currentColor"/></svg></button></header>
 <div id="host"></div>
 <script>
 (function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('ldTheme')}catch(e){}
