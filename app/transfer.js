@@ -1,6 +1,6 @@
 /* Moves reading progress between devices as a text code. Merging never lowers progress on this device. */
 (function(){
-const OK=/^(app:(done|last|days|srs|new)|ldmm:|ld(Read|Best|Last|Known|Wrong|HL|IK)$|cog(Read|Best|HL)$|lrn(Read|Best|Last|Act|Qz|HL)$|ce(Seen|Best)$|(disorders|cognitive)-(explorer|review|highlights?)|learning-illustrated-v1$|sk-v3$|skc2$|tw1$)/;
+const OK=/^(app:(done|last|days|srs|new)|ldmm:|ld(Read|Best|Last|Known|Wrong|HL|IK)$|cog(Read|Best|HL|Prac)$|lrn(Read|Best|Last|Act|Qz|HL)$|ce(Seen|Best)$|(disorders|cognitive)-(explorer|review|highlights?)|learning-illustrated-v1$|sk-v3$|skc2$|tw1$)/;
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const merge=(a,b)=>{
  if(a===undefined||a===null)return b;if(b===undefined||b===null)return a;
