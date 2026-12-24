@@ -4,7 +4,7 @@
 window.COURSES=[
  {id:'cog',t:'روان‌شناسی شناختی پیشرفته',s:'شناختی',icon:'brain',
   read:'Cognitive-Psychology-Sessions-1-6-Explorer.html',learn:'Cognitive-Psychology-Animated-Lesson.html',quiz:'Cognitive-Psychology-Animated-Lesson.html#quiz',
-  more:[['خطاهای شناختی: ۳۶ الگو','Cognitive-Errors-Animated-Lesson.html'],['فیلم خطاهای شناختی','Cognitive-Errors-Film.html']],
+  more:[['خطاهای شناختی: ۳۶ الگو','Cognitive-Errors-Animated-Lesson.html'],['فیلم خطاهای شناختی','Cognitive-Errors-Film.html'],['خلاصهٔ کتاب (۱۲ فصل)','Book-Summary-Cognitive.html']],
   /* sessions follow the dated notes; the lesson has 4 and 5 the other way round */
   learnMap:{4:5,5:4},
   sessions:['هوش، یادگیری و رشد مغز','زبان، شبیه‌سازی و شناخت','کاربردهای علوم شناختی و استرس','روش‌های اندازه‌گیری و تصویربرداری مغز','سلول‌ها و امواج مغز','ادراک و خطاهای ادراکی','پایان ادراک و مقدمهٔ بازی']},
