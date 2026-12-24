@@ -777,7 +777,7 @@ function confetti(){const cv=$('#conf'),c=cv.getContext('2d');cv.width=innerWidt
 
 /* ===== overview map + resume ===== */
 (()=>{const ov=$('#ov');const last=+(gt('ldLast')||-1);
- ov.innerHTML=`<h2>نقشهٔ درس</h2><p>نه جلسه؛ روی هر کارت بزنید. تیک سبز یعنی جلسه را خوانده‌اید.</p><div class="ovg">${S.map((s,i)=>`<a class="oc" href="#s${i+1}" style="--ac:${AC[i]}" data-i="${i}"><div class="n">جلسهٔ ${fa(i+1)} · ${s.d}</div><h3>${s.t}</h3><div class="tg">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="st"></span></a>`).join('')}</div>${last>=0&&last<S.length?`<a class="cta resume" href="#s${last+1}">▶ ادامه از جلسهٔ ${fa(last+1)}</a>`:''}`;
+ ov.innerHTML=`<h2>نقشهٔ درس</h2><p>دوازده جلسه؛ روی هر کارت بزنید. تیک سبز یعنی جلسه را خوانده‌اید.</p><div class="ovg">${S.map((s,i)=>`<a class="oc" href="#s${i+1}" style="--ac:${AC[i]}" data-i="${i}"><div class="n">جلسهٔ ${fa(i+1)} · ${s.d}</div><h3>${s.t}</h3><div class="tg">${s.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="st"></span></a>`).join('')}</div>${last>=0&&last<S.length?`<a class="cta resume" href="#s${last+1}">▶ ادامه از جلسهٔ ${fa(last+1)}</a>`:''}`;
  window.ovUpd=()=>$$('.oc',ov).forEach(c=>c.querySelector('.st').textContent=read.includes(+c.dataset.i)?'✓ خوانده‌شد':'');ovUpd()})();
 const _prog=prog;prog=function(){_prog();window.ovUpd&&ovUpd()};
 
