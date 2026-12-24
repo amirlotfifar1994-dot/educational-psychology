@@ -88,9 +88,9 @@ document.addEventListener('app:done',paint);
 
 /* ---- dock ---- */
 if(document.querySelector('#hero .spk')||file==='Skinner-Critique-Tribunal.html'||/Book-Summary/.test(file))return; /* these pages have their own bottom bar and home button */
-if(file==='Learning-Theories-World.html'){ /* same, but without a way home */
+if(file==='Learning-Theories-World.html'||file==='Skinner-Critique-Course.html'){ /* same, but without a way home */
  const add=(box,cls,before)=>{if(!box)return;const h=document.createElement('a');h.className=cls;h.href='index.html';h.setAttribute('aria-label','خانه');h.innerHTML=ic('home').replace('<svg','<svg width="20" height="20"');h.style.cssText='display:grid;place-items:center;color:inherit';box.insertBefore(h,before||null)};
- add(document.querySelector('.tb .in'),'ib');const g=document.querySelector('.gtop');add(g,'gico',g&&g.lastElementChild);return;
+ add(document.querySelector('.tb .in')||document.querySelector('.bar .in'),'ib');const g=document.querySelector('.gtop');add(g,'gico',g&&g.lastElementChild);return;
 }
 /* a div: several pages style the bare nav element */
 const dk=document.createElement('div');dk.className='app-dock app-'+c.id;dk.setAttribute('role','navigation');dk.setAttribute('aria-label','بخش‌های برنامه');
