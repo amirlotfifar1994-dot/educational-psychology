@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مرور امروز | ذهن‌نگار</title>
+<script src="app/theme.js"></script>
+<link rel="stylesheet" href="app/app.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--ap-bg);color:var(--ap-ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+button,a{font:inherit;color:inherit}
+:is(a,button):focus-visible{outline:3px solid var(--ap-c);outline-offset:3px}
+.hd,main{width:100%;max-width:640px;margin:0 auto;padding-inline:18px}
+.hd{display:flex;align-items:center;gap:14px;padding-block:calc(14px + env(safe-area-inset-top)) 10px}
+.hd a{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ap-card);display:grid;place-items:center}
+.hd svg{width:22px;height:22px}
+.pg{flex:1;height:14px;border-radius:9px;background:var(--ap-line);overflow:hidden}
+.pg i{display:block;height:100%;width:0;border-radius:9px;background:var(--ap-c);transition:width .35s}
+#n{min-width:3.4em;text-align:left;font-weight:700;color:var(--ap-mute);font-size:14.5px}
+.fl{display:flex;gap:8px;overflow:auto;scrollbar-width:none;padding:2px 0 12px}
+.fl button{flex:none;border:2px solid transparent;background:var(--ap-card);border-radius:12px;padding:6px 14px;font-size:14px;font-weight:700;cursor:pointer;min-height:42px}
+.fl button[aria-pressed=true]{border-color:var(--ap-c);color:var(--ap-c)}
+main{flex:1;display:flex;flex-direction:column;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+#box{flex:1 0 auto;display:flex;flex-direction:column}
+.card{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;background:var(--ap-card);border-radius:28px;padding:30px 24px;min-height:250px}
+.co{margin:0 0 10px;color:var(--ap-c);font-weight:700;font-size:14.5px}
+.card h1{margin:0;font-size:clamp(20px,5.4vw,27px);line-height:1.7;font-weight:800;text-wrap:balance}
+.en{margin:4px 0 0;color:var(--ap-mute);direction:ltr;text-align:right}
+.an{margin-top:20px;padding-top:18px;border-top:2px solid var(--ap-line);font-size:18px}
+.an p{margin:0}
+.op{display:grid;gap:9px;margin-top:20px}
+.op button{display:flex;gap:10px;align-items:center;text-align:start;border:2px solid var(--ap-line);background:none;border-radius:15px;padding:11px 15px;cursor:pointer;min-height:50px;line-height:1.6}
+.op button:disabled{cursor:default;opacity:1;color:var(--ap-ink)}
+.op .ok{border-color:var(--ap-ok);background:color-mix(in srgb,var(--ap-ok) 14%,transparent);font-weight:700}
+.op .no{border-color:#c43d3d;background:color-mix(in srgb,#c43d3d 13%,transparent)}
+.op svg{flex:none;width:19px;height:19px;margin-inline-start:auto}
+.ft{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;margin-top:14px;min-height:56px}
+.ft :is(button,a){display:grid;place-items:center;text-decoration:none;min-height:56px;border:2px solid var(--ap-c);border-radius:17px;background:none;color:var(--ap-c);font-weight:800;cursor:pointer;text-align:center;padding:6px 10px}
+.ft .p{background:var(--ap-c);color:var(--ap-on)}
+.end{justify-content:center;text-align:center;align-items:center}
+.end p{margin:10px 0 0;color:var(--ap-mute);max-width:34em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#080a1a"></head>
+<body>
+<header class="hd"><a href="index.html" aria-label="بستن مرور و بازگشت به خانه" id="x"></a><div class="pg" role="progressbar" aria-label="پیشرفت مرور" aria-valuemin="0" id="pg"><i></i></div><span id="n"></span></header>
+<main><div class="fl" id="fl" role="group" aria-label="انتخاب درس"></div><div id="box" aria-live="polite"></div></main>
+<script src="app/courses.js"></script>
+<script src="app/app.js"></script>
+<script src="app/review.js"></script>
+<script>
+(()=>{
+const {C,fa,ic}=App,$=s=>document.querySelector(s),box=$('#box');
+$('#x').innerHTML=ic('x');
+let cards=[],course=C.some(c=>'#'+c.id===location.hash)?location.hash.slice(1):'',q=[],total=0,ok=0,first=new Set(),free=false,done=0;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bar=()=>{$('#pg').firstChild.style.width=(total?done/total*100:0)+'%';$('#pg').setAttribute('aria-valuemax',total);$('#pg').setAttribute('aria-valuenow',done);$('#n').textContent=total?`${fa(done)} از ${fa(total)}`:''};
+const filters=()=>{const has=C.filter(c=>cards.some(x=>x.c===c.id));$('#fl').innerHTML=[['','همهٔ درس‌ها'],...has.map(c=>[c.id,c.s])].map(([i,t])=>`<button type="button" data-c="${i}" class="${i?'app-'+i:''}" aria-pressed="${i===course}">${t}</button>`).join('')};
+$('#fl').onclick=e=>{const b=e.target.closest('button');if(!b)return;course=b.dataset.c;history.replaceState(null,'',course?'#'+course:location.pathname);start()};
+function start(x){free=!!x;filters();q=x||Review.plan(cards,course).items;total=q.length;ok=done=0;first=new Set();total?show():rest()}
+function next(c,good){
+ if(!first.has(c.id)){first.add(c.id);if(good)ok++;if(!free)Review.answer(c,good)}
+ q.shift();if(good)done++;else q.splice(Math.min(3,q.length),0,c); /* a missed item comes back a little later */
+ bar();q.length?show():finish();
+}
+function show(){
+ bar();const c=q[0],k=C.find(x=>x.id===c.c),again=first.has(c.id);
+ box.className='app-'+c.c;
+ box.innerHTML=`<section class="card"><p class="co">${k.t}${again?'، دوباره':''}</p><h1 tabindex="-1">${esc(c.q)}</h1>${c.en?`<p class="en" lang="en">${esc(c.en)}</p>`:''}<div class="as"></div></section><div class="ft"></div>`;
+ const as=box.querySelector('.as'),ft=box.querySelector('.ft');
+ if(c.o){
+  const o=Review.shuffle(c.o.map((t,i)=>[t,i===c.i]));as.className='op';
+  as.innerHTML=o.map(([t,g])=>`<button type="button" data-g="${+g}">${esc(t)}</button>`).join('');
+  as.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const g=b.dataset.g==='1';
+   as.querySelectorAll('button').forEach(z=>{z.disabled=true;if(z.dataset.g==='1'){z.classList.add('ok');z.innerHTML+=ic('ok')}});if(!g){b.classList.add('no');b.innerHTML+=ic('x')}
+   if(c.e)as.insertAdjacentHTML('afterend',`<div class="an"><p>${esc(c.e)}</p></div>`);
+   ft.innerHTML='<button type="button" class="p">بعدی</button>';ft.firstChild.onclick=()=>next(c,g);ft.firstChild.focus({preventScroll:true})};
+ }else{
+  ft.innerHTML='<button type="button" class="p">پاسخ را نشان بده</button>';
+  ft.firstChild.onclick=()=>{as.className='an';as.innerHTML=`<p>${esc(c.a)}</p>`;ft.innerHTML='<button type="button" data-k="0">بلد نبودم</button><button type="button" class="p" data-k="1">بلد بودم</button>';ft.onclick=e=>{const b=e.target.closest('[data-k]');if(b)next(c,b.dataset.k==='1')};ft.lastChild.focus({preventScroll:true})};
+ }
+}
+const more=()=>{const b=box.querySelector('[data-x]');if(b)b.onclick=()=>start(Review.extra(cards,course))};
+function finish(){
+ box.className='';const p=Review.plan(cards,course);
+ box.innerHTML=`<section class="card end"><h1>${fa(ok)} از ${fa(total)} را بار اول درست گفتید</h1><p>${free?'این تمرین اضافه بود و زمان مرور کارت‌ها را تغییر نداد.':'چیزهایی که بلد نبودید فردا دوباره می‌آیند و بقیه چند روز بعد.'}</p></section><div class="ft">${p.items.length?'<button type="button" data-m>یک دور دیگر</button>':'<button type="button" data-x>تمرین بیشتر</button>'}<a class="p" href="index.html">بازگشت به خانه</a></div>`;
+ more();const m=box.querySelector('[data-m]');if(m)m.onclick=()=>start();
+}
+function rest(){
+ bar();box.className='';box.innerHTML='<section class="card end"><h1>مرور امروز تمام است</h1><p>کارت بعدی فردا یا چند روز دیگر می‌رسد. اگر نزدیک امتحان هستید، می‌توانید همین حالا بیشتر تمرین کنید.</p></section><div class="ft"><button type="button" data-x>تمرین بیشتر</button><a class="p" href="index.html">بازگشت به خانه</a></div>';more();
+}
+addEventListener('keydown',e=>{if(e.target.closest('#fl,.hd'))return;const n='1234'.indexOf(e.key);if(n>=0){const b=box.querySelectorAll('.op button')[n];if(b&&!b.disabled)b.click()}});
+/* study time counts here too */
+setInterval(()=>{if(document.hidden||!q.length)return;const d=App.J('app:days',{});d[App.day()]=(d[App.day()]||0)+20;App.W('app:days',d)},20000);
+Review.load().then(c=>{cards=c;if(!c.some(x=>x.c===course))course='';start()}).catch(()=>{box.innerHTML='<section class="card end"><h1>کارت‌ها بارگذاری نشدند</h1><p>اتصال اینترنت را بررسی کنید و صفحه را دوباره باز کنید.</p></section><div class="ft"><button type="button" class="p" onclick="location.reload()">دوباره امتحان کن</button></div>'});
+})();
+</script>
+<script src="assets/js/pwa-install.js" defer></script></body>
+</html>
