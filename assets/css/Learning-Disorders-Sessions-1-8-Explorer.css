@@ -347,3 +347,5 @@ html,body{overflow-x:clip}
 
 
 /*MODERN-END*/
+
+.lesson-deck small.mt{display:flex!important;align-items:center;gap:7px;white-space:nowrap}.lesson-deck small.mt i{flex:none;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.55}@media(max-width:700px){header.top>button,header.top .reader-options>summary{height:40px;display:inline-flex;align-items:center;margin-block:0;line-height:1}}
