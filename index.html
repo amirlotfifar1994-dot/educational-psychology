@@ -73,6 +73,19 @@ button,input{font:inherit;color:inherit}
 .also{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .also a{padding:8px 14px;border-radius:12px;background:var(--ap-soft);text-decoration:none;font-size:14px;font-weight:600}
 .none{margin:18px 4px 0;color:var(--ap-mute);font-size:14.500px}
+#rev a{display:flex;align-items:center;gap:14px;margin-top:14px;padding:16px 20px;border-radius:24px;background:var(--ap-card);text-decoration:none}
+#rev svg{flex:none;width:46px;height:46px;padding:10px;border-radius:15px;background:var(--ap-soft);color:var(--ap-c)}
+#rev strong{display:block;font-size:17px;line-height:1.6}
+#rev span{color:var(--ap-mute);font-size:14px}
+#rev b{margin-inline-start:auto;flex:none;padding:9px 18px;border-radius:13px;background:var(--ap-c);color:var(--ap-on)}
+.move{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:22px;padding:18px 4px;border-top:2px solid var(--ap-line)}
+.move div:first-child{flex:1 1 300px}
+.move h2{margin:0;font-size:16px;font-weight:800}.move p{margin:2px 0 0;color:var(--ap-mute);font-size:14px}
+.mb{display:flex;gap:9px}
+.mb button{border:2px solid var(--ap-c);color:var(--ap-c);background:none;border-radius:14px;min-height:48px;padding:0 18px;font-weight:700;cursor:pointer}
+.dlg .p{background:var(--ap-c);color:var(--ap-on)}
+.dlg textarea{width:100%;height:120px;border:2px solid var(--ap-line);border-radius:14px;background:var(--ap-soft);color:var(--ap-ink);font:14px/1.5 monospace;padding:10px;resize:none;direction:ltr}
+.dlg .mb{margin-top:12px}.dlg [role=status]{min-height:1.8em;margin:8px 0 0;font-weight:600}
 /* search results */
 .res{list-style:none;margin:0;padding:6px 18px;background:var(--ap-card);border-radius:22px}
 .res li+li{border-top:1px solid var(--ap-line)}
@@ -89,12 +102,16 @@ button,input{font:inherit;color:inherit}
  <div id="results" aria-live="polite" hidden></div>
  <main id="main">
   <div class="top"><div id="cont"></div><section class="week" id="week"></section></div>
+  <div id="rev"></div>
   <div class="courses" id="courses"></div>
   <p class="none" id="none"></p>
+  <section class="move"><div><h2>انتقال پیشرفت به دستگاه دیگر</h2><p>پیشرفت شما فقط روی همین مرورگر ذخیره می‌شود. کد را این‌جا بگیرید و در دستگاه دیگر وارد کنید.</p></div><div class="mb"><button type="button" id="mvO">گرفتن کد</button><button type="button" id="mvI">وارد کردن کد</button></div></section>
  </main>
 </div>
 <script src="app/courses.js"></script>
 <script src="app/app.js"></script>
+<script src="app/review.js"></script>
+<script src="app/transfer.js"></script>
 <script>
 (()=>{
 const {C,fa,ic,J,day,done,setDone,setTheme}=App,$=s=>document.querySelector(s),root=document.documentElement;
@@ -138,7 +155,9 @@ function course(c){
  el.querySelector('.pk').innerHTML=`<div class="pick"><h3>جلسهٔ ${fa(n)}: ${c.sessions[n-1]}</h3><button type="button" class="ck" aria-pressed="${d.includes(n)}"><i>${ic('ok')}</i>خواندم</button></div><div class="two"><a href="${lh(c,n)}">درس متحرک</a><a href="${c.read}#s${n}">جزوه</a></div>`;
 }
 $('#courses').innerHTML=live.map(c=>`<section class="co app-${c.id}" id="c-${c.id}"><header>${ic(c.icon)}<div><h2>${c.t}</h2><p class="st"></p></div></header><div class="trail"></div><div class="pk"></div><div class="also"><a href="${c.quiz}">آزمون</a>${c.more.map(m=>`<a href="${m[1]}">${m[0]}</a>`).join('')}</div></section>`).join('');
-const draw=()=>{cont();week();live.forEach(course)};draw();
+/* daily review */
+const rev=()=>Review.load().then(k=>{const p=Review.plan(k);$('#rev').innerHTML=`<a href="Daily-Review.html">${ic('deck')}<div><strong>${p.items.length?`مرور امروز: ${fa(p.items.length)} کارت`:'مرور امروز تمام است'}</strong><span>${p.known?`${fa(p.known)} کارت از ${fa(p.total)} در حافظهٔ شما جا افتاده است`:`${fa(p.total)} کارت و سؤال از ${fa(new Set(k.map(x=>x.c)).size)} درس`}</span></div><b>${p.items.length?'شروع':'تمرین'}</b></a>`}).catch(()=>{});
+const draw=()=>{cont();week();rev();live.forEach(course)};draw();
 $('#courses').addEventListener('click',e=>{
  const s=e.target.closest('.co');if(!s)return;const c=C.find(x=>'c-'+x.id===s.id),b=e.target.closest('.nd'),k=e.target.closest('.ck');
  if(b){sel[c.id]=+b.dataset.n;course(c);s.querySelector('.nd.sel').focus({preventScroll:true})}
@@ -155,10 +174,20 @@ $('#q').addEventListener('input',e=>{const v=norm(e.target.value),r=$('#results'
  const f=items.filter(x=>norm(x[1]+x[0].t).includes(v)).slice(0,20);
  r.innerHTML=f.length?`<ul class="res">${f.map(x=>`<li class="app-${x[0].id}"><a href="${x[2]}">${x[1]}<small>${x[0].t}</small></a></li>`).join('')}</ul>`:'<p class="none">چیزی با این عبارت پیدا نشد. نام یک نظریه، آزمون یا جلسه را بنویسید.</p>'});
 
+/* progress code */
+const dg=document.createElement('dialog');dg.className='app-sheet dlg';document.body.appendChild(dg);
+dg.addEventListener('click',e=>{if(e.target===dg||e.target.closest('.app-x'))dg.close()});
+const sheet=(t,p,b,ro)=>{dg.setAttribute('aria-label',t);dg.innerHTML=`<header><div><h2>${t}</h2><p>${p}</p></div><button type="button" class="app-x" aria-label="بستن">${ic('x')}</button></header><div class="app-scroll"><textarea ${ro?'readonly':''} spellcheck="false" aria-label="کد پیشرفت"></textarea><p role="status"></p><div class="mb">${b}</div></div>`;dg.showModal();return[dg.querySelector('textarea'),dg.querySelector('[role=status]')]};
+$('#mvO').onclick=async()=>{const code=await Transfer.code(),[a,s]=sheet('کد پیشرفت شما','این متن را برای خودتان بفرستید و در دستگاه دیگر وارد کنید.',`<button type="button" class="p" data-a="c">کپی کد</button>${navigator.share?'<button type="button" data-a="s">فرستادن</button>':''}`,true);a.value=code;
+ dg.querySelector('[data-a=c]').onclick=async()=>{try{await navigator.clipboard.writeText(code)}catch{a.select();document.execCommand('copy')}s.textContent='کد کپی شد.'};
+ const h=dg.querySelector('[data-a=s]');if(h)h.onclick=()=>navigator.share({text:code}).catch(()=>{})};
+$('#mvI').onclick=()=>{const[a,s]=sheet('وارد کردن کد پیشرفت','پیشرفت این دستگاه پاک نمی‌شود و با کد یکی می‌شود.','<button type="button" class="p" data-a="i">اضافه کن</button>');a.focus();
+ dg.querySelector('[data-a=i]').onclick=async()=>{try{await Transfer.apply(a.value);s.textContent='پیشرفت اضافه شد.';live.forEach(c=>delete sel[c.id]);draw()}catch{s.textContent='این متن کد پیشرفت نیست یا ناقص کپی شده است. کد را کامل بچسبانید.'}}};
+
 /* dock */
 const dk=document.createElement('nav');dk.className='app-dock';dk.setAttribute('aria-label','درس‌ها');
-dk.innerHTML=`<a href="#" class="app-on" aria-current="page">${ic('home')}<span>خانه</span></a>`+live.map(c=>`<a href="#c-${c.id}">${ic(c.icon)}<span>${c.s}</span></a>`).join('');
-dk.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();if($('#q').value){$('#q').value='';$('#q').dispatchEvent(new Event('input'))}
+dk.innerHTML=`<a href="#" class="app-on" aria-current="page">${ic('home')}<span>خانه</span></a>`+live.map(c=>`<a href="#c-${c.id}">${ic(c.icon)}<span>${c.s}</span></a>`).join('')+`<a href="Daily-Review.html">${ic('deck')}<span>مرور</span></a>`;
+dk.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.getAttribute('href')[0]!=='#')return;e.preventDefault();if($('#q').value){$('#q').value='';$('#q').dispatchEvent(new Event('input'))}
  const h=a.getAttribute('href');h==='#'?scrollTo({top:0,behavior:'smooth'}):$(h).scrollIntoView()});
 document.body.appendChild(dk);
 })();
