@@ -1,0 +1,61 @@
+
+:root{--c:#8f5200;--s1:#c2410c;--s2:#0b7285;--s3:#5b3fc4;--fs:17px}
+:root[data-app=dark]{--c:#ffc46b;--s1:#ff9d6e;--s2:#6fd3e3;--s3:#b9a8ff}
+*{box-sizing:border-box}
+html{background:var(--ap-bg);scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ap-bg);color:var(--ap-ink);font:400 var(--fs)/2 Vazirmatn,Tahoma,sans-serif}
+button,input{font:inherit;color:inherit}
+:is(a,button,input):focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.tb{position:sticky;top:0;z-index:30;background:var(--ap-bg);border-bottom:1px solid var(--ap-line);padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
+.tb>div{max-width:1080px;margin:auto;display:flex;gap:8px;align-items:center}
+.tb input{flex:1;min-width:0;height:44px;border-radius:14px;border:2px solid transparent;background:var(--ap-card);padding:0 14px;font-size:16px;outline:0}
+.tb input:focus{border-color:var(--c)}
+.tb input::placeholder{color:var(--ap-mute);opacity:1}
+.tb button{height:44px;min-width:44px;border:0;border-radius:14px;background:var(--ap-card);cursor:pointer;font-size:14px;font-weight:700;padding:0 12px;white-space:nowrap}
+.tb button[aria-pressed=true]{background:var(--c);color:var(--ap-card)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:0 40px}
+.intro{padding:34px 0 8px;max-width:720px}
+.intro h1{font-size:clamp(28px,6.4vw,44px);line-height:1.4;font-weight:900;margin:0 0 8px;text-wrap:balance}
+.intro p{margin:0;color:var(--ap-mute)}
+.toc{margin:20px 0 0}
+.toc a{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--ap-line);color:inherit;text-decoration:none;font-size:15.5px;line-height:1.7}
+.toc b{color:var(--c);min-width:1.2em}
+.toc a.on{font-weight:800}
+@media(min-width:980px){.wrap{grid-template-columns:minmax(0,1fr) 260px}.intro{grid-column:1/-1}.toc{grid-column:2;grid-row:2;position:sticky;top:86px;align-self:start;margin-top:40px}.main{grid-column:1;grid-row:2}}
+section{padding-top:44px}
+section>header{margin-bottom:14px}
+section>header small{color:var(--c);font-weight:800;font-size:15px}
+h2{font-size:clamp(23px,5vw,31px);line-height:1.5;font-weight:900;margin:0;text-wrap:balance}
+section>header p{margin:4px 0 0;color:var(--ap-mute);max-width:62ch}
+article{background:var(--ap-card);border-radius:22px;padding:20px 22px;margin-bottom:12px;scroll-margin-top:80px}
+@media(max-width:520px){article{padding:18px 16px;border-radius:18px}}
+h3{font-size:1.14em;font-weight:800;line-height:1.7;margin:0 0 6px}
+h4{font-size:1em;font-weight:800;margin:16px 0 2px}
+article p{margin:0 0 10px;max-width:68ch}
+article ul,article ol{margin:0 0 10px;padding-inline-start:22px;max-width:66ch}
+article li{margin-bottom:5px}
+article li::marker{color:var(--c);font-weight:800}
+article>:last-child{margin-bottom:0}
+b{font-weight:800}
+aside{border-radius:14px;padding:12px 16px;margin:12px 0;background:var(--ap-soft);max-width:70ch}
+aside::before{display:block;font-weight:800;font-size:.86em;color:var(--k)}
+aside.d{--k:var(--s2)}aside.d::before{content:"تعریف"}
+aside.x{--k:var(--s1)}aside.x::before{content:"مثال"}
+aside.t{--k:var(--c)}aside.t::before{content:"تأکید استاد"}
+aside.w{--k:var(--s3)}aside.w::before{content:"یادداشت ویرایش"}
+.tw{overflow-x:auto;margin:12px 0;border-radius:14px;border:1px solid var(--ap-line)}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:.92em;line-height:1.8}
+th,td{text-align:start;padding:10px 14px;vertical-align:top;border-bottom:1px solid var(--ap-line)}
+tr:last-child td{border-bottom:0}
+th{background:var(--ap-soft);font-weight:800}
+mark{background:color-mix(in srgb,var(--c) 34%,transparent);color:inherit;border-radius:4px}
+.cz article b{background:var(--ap-line);color:transparent;border-radius:6px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:color .2s,background .2s}
+.cz article b.o{background:color-mix(in srgb,var(--c) 20%,transparent);color:inherit}
+.cz article b mark{background:none}
+#no{padding:40px 0;color:var(--ap-mute)}
+[hidden]{display:none!important}
+.sr .intro{display:none}
+@media(max-width:979px){.sr .toc{display:none}}
+footer{margin-top:36px;color:var(--ap-mute);font-size:14.5px;max-width:70ch}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.tb,.toc{display:none}article{break-inside:avoid;border:1px solid #ccc}}
