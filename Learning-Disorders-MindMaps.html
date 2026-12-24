@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-<head>
+<head><script src="app/theme.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نقشهٔ ذهنی تعاملی | اختلالات یادگیری</title>
@@ -20,7 +20,7 @@ header.top a,header.top button{font:inherit;font-size:13px;color:inherit;text-de
 #host .ldmm{height:100%;border:0;border-radius:0;display:flex;flex-direction:column;overflow:auto}
 #host .ldmm .mm-stage:not(.list){flex:none;height:calc(100vh - 150px)!important;min-height:380px;touch-action:none}
 </style>
-<link rel="manifest" href="manifest.webmanifest"></head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="app/app.css"></head>
 <body>
 <header class="top"><b>🧠 نقشهٔ ذهنی تعاملی · اختلالات یادگیری</b><a href="Learning-Disorders-Animated-Lesson.html">← درس متحرک</a><button id="th" type="button" aria-label="تغییر تم">🌓</button></header>
 <div id="host"></div>
@@ -35,5 +35,5 @@ var m=location.hash.match(/^#s(1[0-2]|[1-9])$/);
 window._mm=LDMindMap.mount(document.getElementById('host'),{data:'ld-data/mindmap.json',session:m?+m[1]:0});
 addEventListener('hashchange',function(){var k=location.hash.match(/^#s(1[0-2]|[1-9])$/);if(k)window._mm&&window._mm.setSession(+k[1])});
 </script>
-<script src="assets/js/pwa-install.js" defer></script></body>
+<script src="assets/js/pwa-install.js" defer></script><script src="app/courses.js"></script><script src="app/app.js"></script></body>
 </html>
