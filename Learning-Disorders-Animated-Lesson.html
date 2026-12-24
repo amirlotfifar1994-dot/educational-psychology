@@ -38,7 +38,7 @@ window.fillMap=function(sec,i){const p=$('[data-p="3"]',sec);if(p.dataset.done)r
 (()=>{
  /* global flashcards section (native text cards) */
  const fc=$('#fcs');
- fc.insertAdjacentHTML('beforebegin',`<section class="finale" id="icards"><h2>🃏 فلش‌کارت‌های دکتر آقایی</h2><p class="lead">۷۷ فلش‌کارت متنی و متحرک؛ فیلتر جلسه، حالت مرور تک‌کارتی و ذخیرهٔ «بلدم».</p><div id="icb"></div></section>`);
+ fc.insertAdjacentHTML('beforebegin',`<section class="finale" id="icards"><h2>🃏 فلش‌کارت‌های دکتر آقایی</h2><p class="lead">۷۷ کارت دکتر آقایی برای جلسه‌های ۱ تا ۹ و ۲۷ کارت از روی جزوه برای جلسه‌های ۱۰ تا ۱۲؛ فیلتر جلسه، حالت مرور تک‌کارتی و ذخیرهٔ «بلدم».</p><div id="icb"></div></section>`);
  const b=$('#icb');
  let loaded=false;const boot=()=>{if(loaded)return;loaded=true;loadMod('ld-modules/ld-cards.js').then(function(){LDCards.mount(b,{session:0,chips:true})}).catch(function(){b.textContent='بارگذاری کارت‌ها ناموفق بود'})};
  if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){boot();o.disconnect()}},{rootMargin:'900px'}).observe($('#icards'))}else boot();
