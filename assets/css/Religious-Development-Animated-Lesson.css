@@ -224,6 +224,7 @@ footer{color:var(--ap-mute);font-size:14.500px;padding:44px 0 30px;max-width:66c
 .walk .bob{animation:bob .42s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-9px) rotate(1.5deg)}}
 .bob{transform-box:fill-box;transform-origin:50% 100%}
 #play{display:inline-flex;gap:8px;align-items:center;flex:none;padding:8px 14px}
+@media(max-width:480px){.age{flex-wrap:wrap;justify-content:space-between;gap:4px 16px}.age input{order:3;flex:1 0 100%}}
 #play svg{width:18px;height:18px;fill:currentColor}
 .ds{display:flex;gap:6px;margin-inline-start:auto}
 .ds i{width:11px;height:11px;border-radius:50%;background:var(--ap-line);transition:background .3s,transform .3s}
