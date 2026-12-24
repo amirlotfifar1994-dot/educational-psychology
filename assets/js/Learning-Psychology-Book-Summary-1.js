@@ -41,11 +41,13 @@ const norm=s=>s.replace(/<[^>]+>/g,' ').replace(/ي/g,'ی').replace(/ك/g,'ک').
 const head=h=>{const m=h.match(/^(.*?)\s*\(([^()]*)\)$/);return m?`<h2>${m[1]}<small>${m[2]}</small></h2>`:`<h2>${h}</h2>`};
 const table=t=>`<div class="tb" id="tb">${t.slice(1).map(r=>`<div class="rw"><h3>${r[0]}</h3><div class="cv">${r.slice(1).map((c,i)=>c?`<p>${t[0].length>2&&t[0][i+1]?`<small>${t[0][i+1]}</small>`:''}<span>${c}</span></p>`:'').join('')}</div></div>`).join('')}</div>`;
 /* ---------- steps ---------- */
-const labsOf=c=>[...(c.n===3?['pavlov']:c.n===9?['span']:[]),'sort'];
+const oldLabs=c=>[...(c.n===3?['pavlov']:c.n===9?['span']:[]),'sort'];
+const MORE={2:['order'],4:['maze','order'],6:['order'],10:['kolb'],12:['order','ucurve']};
+const labsOf=c=>[...oldLabs(c),...(MORE[c.n]||[])];
 const steps=c=>[{k:'intro'},...c.sec.map((s,i)=>({k:'sec',s,i})),...labsOf(c).map(lab=>({k:'lab',lab})),{k:'recap'},{k:'terms'},...c.quiz.map((q,i)=>({k:'q',q,i})),{k:'essay'},{k:'end'}];
-if(S.v!==4){/* earlier versions had no activity steps: shift saved positions past them */
- for(const c of CH){const add=labsOf(c).length,mv=i=>i>c.sec.length?i+add:i;let s=S.seen[c.n];if(!s&&S.max[c.n]!=null)s=range(S.max[c.n]+1);if(s)S.seen[c.n]=s.map(mv);if(S.pos[c.n]!=null)S.pos[c.n]=mv(S.pos[c.n])}
- S.v=4;save()}
+if(S.v!==5){/* activity steps were added over time: shift saved positions past them */
+ for(const c of CH){const had=S.v===4?oldLabs(c).length:0,add=labsOf(c).length-had,mv=i=>i>c.sec.length+had?i+add:i;let s=S.seen[c.n];if(!s&&S.max[c.n]!=null)s=range(S.max[c.n]+1);if(s)S.seen[c.n]=s.map(mv);if(S.pos[c.n]!=null)S.pos[c.n]=mv(S.pos[c.n])}
+ S.v=5;save()}
 const pct=c=>{const n=steps(c).length-1;return Math.min(100,Math.round((S.seen[c.n]||[]).filter(i=>i>0).length/n*100))};
 const total=()=>Math.round(CH.reduce((a,c)=>a+pct(c),0)/CH.length);
 const hue=n=>`--h:${HUE[n-1]}`;
@@ -82,7 +84,7 @@ function paintStep(dir){run++;const {c,st,n,i,ans}=cur,x=st[i];S.pos[c.n]=i;S.se
  app.innerHTML=`<div class="player" style="${hue(c.n)}"><div class="bar"><a class="ib" href="#home" aria-label="بستن فصل">${ic('x')}</a><div class="pbar" role="progressbar" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${i+1}"><i style="width:${(i+1)/n*100}%"></i></div><span>${fa(i+1)} از ${fa(n)}</span></div>
  <div class="step ${dir>0?'fw':dir<0?'bk':''}" id="step">${body}</div>
  <div class="acts"><button class="prev" data-go="-1" ${i===0?'disabled':''} aria-label="قبلی">${ic('back')}</button>${i<n-1?`<button class="next ${x.k==='lab'?'quiet':''}" data-go="1">${i===0?'شروع فصل':x.k==='q'&&ans[x.i]==null?'رد کردن':'ادامه'} ${ic('fwd')}</button>`:''}</div></div>`;
- if(x.k==='lab')({sort:sortLab,pavlov:pavlovLab,span:spanLab})[x.lab]($('#lab'),c);
+ if(x.k==='lab')({sort:sortLab,pavlov:pavlovLab,span:spanLab,order:orderLab,maze:mazeLab,kolb:kolbLab,ucurve:ucurveLab})[x.lab]($('#lab'),c);
  if(dir)scrollTo(0,0)}
 const go=d=>{if(!cur)return;const j=cur.i+d;if(j<0||j>=cur.n)return;cur.i=j;paintStep(d)};
 /* ---------- activity: sort ---------- */
@@ -120,6 +122,34 @@ function spanLab(el){let len=4,best=0,seq='';
    if(val===seq){best=len;len++;shell(`<div class="fb ok" role="status"><b>درست است</b><p>${fa(best)} رقم را نگه داشتید.</p></div><button class="cta" data-s>حالا ${fa(len)} رقم</button>`);$('[data-s]',el).onclick=show}
    else{S.best.span=Math.max(S.best.span||0,best);save();shell(`<p class="score"><b>${fa(best)}</b> رقم</p><p class="idea">رشته <bdi dir="ltr">${fa(seq)}</bdi> بود. میلر گنجایش حافظهٔ کوتاه‌مدت را ۷±۲ مورد می‌دانست و کوان حدود ۴. اگر رقم‌ها را گروه‌گروه کنید (تقطیع)، بیشتر نگه می‌دارید.</p><p class="muted">بهترین نتیجهٔ شما: ${fa(S.best.span)} رقم</p><button class="cta" data-s>دوباره، این بار با تقطیع</button>`);len=4;best=0;$('[data-s]',el).onclick=show}}};
  start()}
+/* ---------- activity: put in order ---------- */
+const ORDER={2:['گام‌های روش علمی را به ترتیب بزنید',['بیان مسئله','بررسی پیشینه','بیان فرضیه','آزمون فرضیه','مشاهده، اندازه‌گیری و ثبت','نتیجه‌گیری','تکرار پژوهش','انتشار یافته‌ها']],
+4:['پنج مرحلهٔ یادگیری بینشی را بچینید',['نیاز','آمادگی: گردآوری و تحلیل داده','نهفتگی: کار ذهنی آرام','الهام: جرقهٔ راه‌حل','تأیید: آزمودن در عمل']],
+6:['جیگساو چگونه پیش می‌رود؟',['گروه تشکیل می‌شود','هر عضو یک بخش از مطلب را می‌گیرد','متخصصان هم‌بخش با هم مشورت می‌کنند','هر عضو به گروه خود آموزش می‌دهد']],
+12:['نیازهای مازلو را از پایین به بالا بزنید',['فیزیولوژیک','ایمنی','تعلق و عشق','احترام و عزت‌نفس','خودشکوفایی']]};
+function orderLab(el,c){const [t,l]=ORDER[c.n];let mix=shuffle(range(l.length)),k=0,bad=0;if(mix.every((v,i)=>v===i))mix.reverse();
+ el.innerHTML=`<span class="kick">به ترتیب</span><h2>${t}</h2><ol class="slots">${l.map(()=>'<li></li>').join('')}</ol><div class="pool">${mix.map(i=>`<button data-i="${i}">${l[i]}</button>`).join('')}</div><div id="om" role="status"></div>`;
+ $$('.pool button',el).forEach(b=>b.onclick=()=>{if(+b.dataset.i!==k){bad++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');$('#om',el).innerHTML='<p class="muted">هنوز نوبت این نیست.</p>';return}
+  const s=$$('.slots li',el)[k];s.textContent=l[k];s.classList.add('on');b.remove();k++;$('#om',el).innerHTML='';
+  if(k===l.length){$('#om',el).innerHTML=`<div class="fb ok"><b>ترتیب کامل شد</b><p>${bad?fa(bad)+' انتخاب نادرست داشتید.':'بدون هیچ اشتباهی.'}</p></div><button class="ghost" data-re>دوباره</button>`;$('[data-re]',el).onclick=()=>orderLab(el,c)}})}
+/* ---------- activity: Tolman's latent learning ---------- */
+function mazeLab(el){const X=d=>24+(d-1)*17.2,Y=e=>138-e*11,fall=(a,b,r,d)=>b+(a-b)*Math.exp(-r*(d-1));
+ const A=range(17).map(i=>fall(10,1.5,.22,i+1)),B=range(17).map(i=>fall(10,7,.12,i+1)),C=range(17).map(i=>i<11?B[i]+.15:A[i]+(i===11?.5:0));
+ const path=(v,n)=>v.slice(0,n).map((e,i)=>(i?'L':'M')+X(i+1).toFixed(1)+' '+Y(e).toFixed(1)).join('');
+ const paint=n=>`<div class="sim"><svg viewBox="0 0 320 170" role="img" aria-label="خطای سه گروه موش در ماز"><path class="ax" d="M20 12V140H308"/><path class="gd" d="M${X(11)} 14V140"/><path class="ln g1" d="${path(A,n)}"/><path class="ln g2" d="${path(B,n)}"/><path class="ln g3" d="${path(C,n)}"/><text x="${X(11)}" y="156" text-anchor="middle">روز ۱۱</text><text x="312" y="10" text-anchor="start">تعداد خطا</text></svg><p class="lg"><i class="g1"></i>همیشه پاداش <i class="g2"></i>هرگز پاداش <i class="g3"></i>پاداش از روز ۱۱</p></div>`;
+ el.innerHTML=`<span class="kick">آزمایش ماز تولمن</span><h2>پیش‌بینی کنید</h2><div id="mz">${paint(11)}</div><p>گروه سوم ده روز بی‌پاداش در ماز گشته و خطایش هنوز زیاد است. از روز ۱۱ غذا می‌گیرد. بعد چه می‌شود؟</p><div class="opts">${['خطا آرام‌آرام کم می‌شود، مثل شروع آموزش','خطا ناگهان به اندازهٔ گروه اول پایین می‌آید','چیزی تغییر نمی‌کند'].map((t,j)=>`<button data-z="${j}"><i>${fa(j+1)}</i><span>${t}</span></button>`).join('')}</div><div id="mm"></div>`;
+ $$('[data-z]',el).forEach(b=>b.onclick=async()=>{const me=run,p=+b.dataset.z;$$('[data-z]',el).forEach((x,j)=>{x.disabled=true;if(j===1)x.classList.add('ok');else if(j===p)x.classList.add('no')});$('#mz',el).scrollIntoView({block:'center'});
+  for(let n=12;n<=17;n++){await wait(330);if(me!==run)return;$('#mz',el).innerHTML=paint(n)}
+  $('#mm',el).innerHTML=feedback(p===1,'افت ناگهانی خطا','موش‌ها بی‌پاداش هم راه را یاد گرفته بودند و پاداش فقط آن را آشکار کرد: <b>یادگیری نهفته</b>.')+'<p class="muted sm">نمودار الگوی نتیجه را نشان می‌دهد، نه عددهای دقیق آزمایش را.</p>'})}
+/* ---------- activity: Kolb styles ---------- */
+function kolbLab(el){const p={};const ST={'AC+AE':['همگرا','حل مسئله و کاربرد؛ دنبال یک پاسخ درست.','مهندسی و علوم فنی'],'CE+RO':['واگرا','خیال‌پردازی، دیدگاه‌های متعدد و بارش فکری.','هنر و مشاوره'],'AC+RO':['جذب‌کننده','استدلال استقرایی و ساختن مدل نظری.','علوم پایه و ریاضی'],'CE+AE':['انطباق‌یابنده','عمل‌گرا، خطرپذیر و شهودی.','فروش و تجارت']};
+ const G=[['a','تجربه را چگونه می‌گیرد؟',[['CE','تجربهٔ عینی'],['AC','مفهوم‌سازی انتزاعی']]],['b','با آن چه می‌کند؟',[['RO','مشاهدهٔ تأملی'],['AE','آزمایش فعال']]]];
+ el.innerHTML=`<span class="kick">سبک‌ساز کلب</span><h2>دو انتخاب، یک سبک</h2>${G.map(([k,t,o])=>`<h3>${t}</h3><div class="pair">${o.map(([v,n])=>`<button data-k="${k}" data-v="${v}" aria-pressed="false"><b>${n}</b><small>${v}</small></button>`).join('')}</div>`).join('')}<div id="ko" role="status"><p class="muted">از هر ردیف یکی را بزنید تا سبک ساخته شود.</p></div>`;
+ $$('[data-k]',el).forEach(b=>b.onclick=()=>{p[b.dataset.k]=b.dataset.v;$$('[data-k='+b.dataset.k+']',el).forEach(x=>x.setAttribute('aria-pressed',x===b));if(p.a&&p.b){const s=ST[p.a+'+'+p.b];$('#ko',el).innerHTML=`<div class="res plate"><small><bdi dir="ltr">${p.a} + ${p.b}</bdi></small><b>${s[0]}</b><p>${s[1]}</p><p>حوزه‌های رایج: ${s[2]}</p></div>`}})}
+/* ---------- activity: inverted U ---------- */
+function ucurveLab(el){const f=x=>Math.exp(-Math.pow((x-50)/24,2)),X=x=>20+x*2.8,Y=y=>138-y*112;
+ el.innerHTML=`<span class="kick">انگیزش و عملکرد</span><h2>بهترین نقطه را پیدا کنید</h2><div class="sim"><svg viewBox="0 0 320 170" role="img" aria-label="منحنی یو وارونه"><path class="ax" d="M20 12V140H308"/><path class="ln" d="${range(51).map(i=>(i?'L':'M')+X(i*2)+' '+Y(f(i*2)).toFixed(1)).join('')}"/><circle id="ud" r="8"/><text x="308" y="160" text-anchor="start">انگیزش</text><text x="312" y="10" text-anchor="start">عملکرد</text></svg></div><input id="ur" type="range" min="0" max="100" value="12" dir="ltr" aria-label="سطح انگیزش"><p class="say" id="ut" role="status"></p><p class="muted sm">منحنی الگوی کلی را نشان می‌دهد، نه دادهٔ یک پژوهش.</p>`;
+ const r=$('#ur',el),d=()=>{const x=+r.value;$('#ud',el).setAttribute('cx',X(x));$('#ud',el).setAttribute('cy',Y(f(x)));$('#ut',el).innerHTML=x<35?'<b>انگیزش کم:</b> درس مهم به نظر نمی‌آید و تلاش کم است.':x>65?'<b>انگیزش بیش از حد:</b> فشار و اضطراب تمرکز را می‌گیرد و عملکرد افت می‌کند.':'<b>سطح متوسط:</b> تلاش هست و اضطراب مزاحم نیست؛ بهترین عملکرد همین‌جاست.'};r.oninput=d;d()}
 /* ---------- review: flashcards and matching ---------- */
 const seg=a=>`<nav class="seg" aria-label="نوع مرور"><a href="#cards" ${a?'':'aria-current="page"'}>کارت‌ها</a><a href="#match" ${a?'aria-current="page"':''}>جورکردنی</a></nav>`;
 function cards(){const all=CH.flatMap(c=>c.terms.map(([a,b])=>({a,b,c,id:c.n+':'+a})));const left=all.filter(x=>!S.known[x.id]).sort((p,q)=>(S.later[p.id]||0)-(S.later[q.id]||0)),kn=all.length-left.length,x=left[0];
@@ -135,10 +165,22 @@ function match(){const me=++run,N=5;const seen=new Set(),pick=shuffle(CH.flatMap
   if(o.dataset.m.slice(1)===b.dataset.m.slice(1)){[o,b].forEach(x=>{x.classList.add('hitd');x.disabled=true});
    if(++done===N){const s=Math.round((Date.now()-t0)/1000),rec=!S.best.match||s<S.best.match;if(rec){S.best.match=s;save()}$('#mr').innerHTML=`<p class="score"><b>${fa(s)}</b> ثانیه، ${miss?fa(miss)+' اشتباه':'بدون اشتباه'}${rec?'؛ رکورد تازه':''}</p><button class="cta" data-newmatch>پنج اصطلاح دیگر</button>`;$('#mr').scrollIntoView({block:'nearest'})}}
   else{miss++;[o,b].forEach(x=>x.classList.add('bad'));await wait(450);if(me===run)[o,b].forEach(x=>x.classList.remove('bad'))}})}
+/* ---------- timed exam: no feedback until the end ---------- */
+let rx=null;
+const clock=()=>{const s=Math.max(0,Math.ceil((rx.end-Date.now())/1000));return fa(Math.floor(s/60)+':'+String(s%60).padStart(2,'0'))};
+setInterval(()=>{if(!rx||rx.over)return;if(Date.now()>=rx.end){rx.late=true;finish();if(location.hash==='#quiz')exam();return}const t=$('#clk');if(t)t.textContent=clock()},500);
+function finish(){if(rx.over)return;rx.over=true;rx.l.forEach(([c,q],i)=>{if(rx.a[i]!=null)mark(c.n+':'+c.quiz.indexOf(q),rx.a[i]===q[2])})}
+function real(){const {l,a,i}=rx;
+ if(rx.over){const ok=l.filter(([,q],j)=>a[j]===q[2]).length,bl=l.filter((_,j)=>a[j]==null).length;
+  app.innerHTML=`<div class="scr"><p class="score xl"><b>${fa((ok/l.length*20).toFixed(1)).replace('.','٫')}</b> از ۲۰</p><h2>${fa(ok)} درست، ${fa(l.length-ok-bl)} نادرست، ${fa(bl)} بی‌پاسخ</h2><p class="muted">${rx.late?'زمان تمام شد. ':''}نمرهٔ منفی حساب نشده است.</p>${ok<l.length?'<h3>مرور پرسش‌های ازدست‌رفته</h3>':''}${l.map(([c,q],j)=>a[j]===q[2]?'':`<details class="es"><summary>${q[0]}</summary><p>${a[j]!=null?'پاسخ شما: '+q[1][a[j]]+'<br>':''}<b>پاسخ درست: ${q[1][q[2]]}</b><br>${q[3]}<br><a href="#c${c.n}">فصل ${fa(c.n)}، ${c.title}</a></p></details>`).join('')}<button class="cta" data-rnew>بازگشت به آزمون‌ها</button></div>`;return}
+ const [c,[q,o]]=l[i],left=l.length-Object.keys(a).length;
+ app.innerHTML=`<div class="player" style="${hue(c.n)}"><div class="bar"><button class="ib" data-rquit aria-label="${rx.ask?'ادامهٔ امتحان':'پایان امتحان'}">${ic('x')}</button><div class="pbar"><i style="width:${(l.length-left)/l.length*100}%"></i></div><span class="clk" id="clk" role="timer">${clock()}</span></div>
+ <div class="step">${rx.ask?`<h2>امتحان را تمام می‌کنید؟</h2><p class="idea">${left?fa(left)+' پرسش بی‌پاسخ مانده است.':'به همهٔ پرسش‌ها پاسخ داده‌اید.'}</p><button class="cta" data-rend>پایان و دیدن نمره</button><button class="ghost" data-rquit>ادامهٔ امتحان</button>`:`<span class="kick">پرسش ${fa(i+1)} از ${fa(l.length)}</span><h2 class="qt">${q}</h2><div class="opts">${o.map((t,j)=>`<button data-r="${j}" class="${a[i]===j?'sel':''}" aria-pressed="${a[i]===j}"><i>${fa(j+1)}</i><span>${t}</span></button>`).join('')}</div><nav class="nums" aria-label="پرسش‌ها">${l.map((_,j)=>`<button data-rj="${j}" class="${a[j]!=null?'dn':''}" ${j===i?'aria-current="true"':''}>${fa(j+1)}</button>`).join('')}</nav>`}</div>
+ ${rx.ask?'':`<div class="acts"><button class="prev" data-rj="${i-1}" ${i?'':'disabled'} aria-label="قبلی">${ic('back')}</button>${i<l.length-1?`<button class="next" data-rj="${i+1}">${a[i]==null?'رد کردن':'بعدی'} ${ic('fwd')}</button>`:'<button class="next" data-rquit>پایان امتحان</button>'}</div>`}</div>`}
 /* ---------- mixed quiz ---------- */
 let ex=null;
-function exam(){const ms=Object.keys(S.miss).length;
- if(!ex){app.innerHTML=`<div class="scr"><h2>آزمون جامع</h2><p class="muted">پرسش‌های تصادفی از هر ۱۲ فصل، با توضیح پس از هر پاسخ</p><div class="opts pick"><button data-exam="10"><b>۱۰ پرسش</b><span>مرور کوتاه</span></button><button data-exam="20"><b>۲۰ پرسش</b><span>مثل یک امتحان واقعی</span></button><button data-exam="999"><b>همهٔ پرسش‌ها</b><span>${fa(CH.reduce((a,c)=>a+c.quiz.length,0))} پرسش</span></button>${ms?`<button data-exam="miss"><b>فقط غلط‌ها</b><span>${fa(ms)} پرسشی که اشتباه زدید</span></button>`:''}</div></div>`;return}
+function exam(){if(rx)return real();const ms=Object.keys(S.miss).length;
+ if(!ex){app.innerHTML=`<div class="scr"><h2>آزمون جامع</h2><p class="muted">پرسش‌های تصادفی از هر ۱۲ فصل، با توضیح پس از هر پاسخ</p><div class="opts pick"><button data-real><b>امتحان شبیه‌سازی‌شده</b><span>۳۰ پرسش، ۳۰ دقیقه، پاسخ‌ها در پایان</span></button><button data-exam="10"><b>۱۰ پرسش</b><span>مرور کوتاه</span></button><button data-exam="20"><b>۲۰ پرسش</b><span>مرور کامل‌تر</span></button><button data-exam="999"><b>همهٔ پرسش‌ها</b><span>${fa(CH.reduce((a,c)=>a+c.quiz.length,0))} پرسش</span></button>${ms?`<button data-exam="miss"><b>فقط غلط‌ها</b><span>${fa(ms)} پرسشی که اشتباه زدید</span></button>`:''}</div></div>`;return}
  const {l,i,ok,p}=ex;
  if(i>=l.length){const pc=Math.round(ok/l.length*100),by={};l.forEach(([c])=>{by[c.n]=(by[c.n]||0)+1});
   app.innerHTML=`<div class="scr"><p class="score xl"><b>${fa(pc)}٪</b></p><h2>${fa(ok)} پاسخ درست از ${fa(l.length)}</h2><p class="muted">${pc>=80?'آماده‌اید.':pc>=50?'خوب است؛ فصل‌های زیر را دوباره ببینید.':'فصل‌های زیر را بخوانید و دوباره امتحان دهید.'}</p>${Object.keys(ex.miss).sort((a,b)=>a-b).map(n=>`<a class="hit row" style="${hue(+n)}" href="#c${n}"><span class="th plate">${art(+n)}</span><span><b>${CH[n-1].title}</b><small>${fa(ex.miss[n])} اشتباه از ${fa(by[n])} پرسش</small></span></a>`).join('')}<button class="cta" data-newexam>آزمون تازه</button></div>`;return}
@@ -169,6 +211,12 @@ document.addEventListener('click',e=>{const t=s=>e.target.closest(s);let b;
  if(b=t('[data-again]')){S.later[b.dataset.again]=Date.now();save();cards();return}
  if(t('[data-reset]')){S.known={};save();cards();return}
  if(t('[data-newmatch]')){match();scrollTo(0,0);return}
+ if(t('[data-real]')){rx={l:shuffle(CH.flatMap(c=>shuffle(c.quiz).slice(0,3).map(q=>[c,q]))).slice(0,30),a:{},i:0,end:Date.now()+18e5};exam();scrollTo(0,0);return}
+ if(b=t('[data-r]')){rx.a[rx.i]=+b.dataset.r;const y=scrollY;exam();scrollTo(0,y);return}
+ if(b=t('[data-rj]')){rx.i=+b.dataset.rj;exam();scrollTo(0,0);return}
+ if(t('[data-rquit]')){rx.ask=!rx.ask;exam();scrollTo(0,0);return}
+ if(t('[data-rend]')){finish();exam();scrollTo(0,0);return}
+ if(t('[data-rnew]')){rx=null;exam();scrollTo(0,0);return}
  if(b=t('[data-exam]')){const l=shuffle(CH.flatMap(c=>c.quiz.map((q,i)=>[c,q,i])).filter(([c,q,i])=>b.dataset.exam!=='miss'||S.miss[c.n+':'+i])).slice(0,+b.dataset.exam||999);ex={l,i:0,ok:0,p:null,miss:{}};exam();scrollTo(0,0);return}
  if(b=t('[data-e]')){ex.p=+b.dataset.e;const [c,q]=ex.l[ex.i];if(ex.p===q[2])ex.ok++;else ex.miss[c.n]=(ex.miss[c.n]||0)+1;mark(c.n+':'+c.quiz.indexOf(q),ex.p===q[2]);exam();$('.fb').scrollIntoView({block:'nearest'});return}
  if(b=t('[data-mark]')){const k=b.dataset.mark;if(S.marks[k])delete S.marks[k];else S.marks[k]=1;save();b.setAttribute('aria-pressed',!!S.marks[k]);return}
@@ -178,10 +226,10 @@ document.addEventListener('click',e=>{const t=s=>e.target.closest(s);let b;
  if(t('[data-newexam]')){ex=null;exam();scrollTo(0,0)}});
 addEventListener('keydown',e=>{if(e.target.closest('input'))return;
  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.hid .rw')){e.preventDefault();e.target.click();return}
- const d='۱۲۳۴'.indexOf(e.key)+1||+e.key;if(d>=1&&d<=4){const b=$$('[data-o],[data-e],[data-b]')[d-1];if(b&&!b.disabled){b.click();return}}
+ const d='۱۲۳۴'.indexOf(e.key)+1||+e.key;if(d>=1&&d<=4){const b=$$('[data-o],[data-e],[data-b],[data-r],[data-z]')[d-1];if(b&&!b.disabled){b.click();return}}
  if(!cur)return;if(e.key==='ArrowLeft')go(1);else if(e.key==='ArrowRight')go(-1);else if(e.key==='Escape')location.hash='home'});
 let sx=0,sy=0;addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-addEventListener('touchend',e=>{if(!cur)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<50)go(dx>0?1:-1)},{passive:true});
+addEventListener('touchend',e=>{if(!cur||e.target.closest('input'))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<50)go(dx>0?1:-1)},{passive:true});
 dock.innerHTML=[['home','book','فصل‌ها'],['cards','cards','مرور'],['quiz','target','آزمون'],['compare','compare','جزوه‌ها']].map(([h,i,t])=>`<a href="#${h}">${ic(i)}<span>${t}</span></a>`).join('');
 document.documentElement.style.setProperty('--z',get('lpbook-zoom',1));
 const th=get('lpbook-theme');if(th)document.documentElement.dataset.theme=th;
