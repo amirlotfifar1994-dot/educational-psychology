@@ -2,155 +2,166 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ذهن‌نگار | فهرست جزوه‌ها</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ذهن‌نگار | درس‌های روان‌شناسی</title>
+<meta name="description" content="جزوه، درس متحرک، نقشهٔ ذهنی و آزمون برای درس‌های روان‌شناسی">
+<script src="app/theme.js"></script>
+<link rel="stylesheet" href="app/app.css">
 <style>
-:root{--bg:#070b1a;--card:rgba(20,26,52,.62);--text:#e9edff;--mute:#9aa6d1;--line:rgba(140,160,255,.18)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:radial-gradient(1200px 700px at 80% -10%,#1b2160 0%,transparent 60%),radial-gradient(900px 600px at 0% 100%,#3a1457 0%,transparent 55%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;line-height:1.8;overflow-x:hidden}
-#net{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-.wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:56px 18px 80px}
-header{text-align:center;margin-bottom:44px}
-.logo{font-size:3rem;filter:drop-shadow(0 0 18px #7c8cff);animation:float 5s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
-h1{margin:6px 0 4px;font-size:clamp(1.8rem,5vw,2.8rem);background:linear-gradient(90deg,#8fa2ff,#e08bff,#6fe3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mute);margin:0}
-.search{margin:22px auto 0;max-width:380px;position:relative}
-.search input{width:100%;padding:11px 18px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font:inherit;outline:none;backdrop-filter:blur(8px);transition:.25s}
-.search input:focus{border-color:#8fa2ff;box-shadow:0 0 0 4px rgba(143,162,255,.15)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;perspective:1000px}
-.card{--c:#8fa2ff;position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(14px);cursor:pointer;transition:transform .15s ease,border-color .3s,box-shadow .3s,opacity .3s;transform-style:preserve-3d;overflow:hidden;outline:none}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--c) 30%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover::before,.card.open::before{opacity:1}
-.card:hover,.card:focus-visible,.card.open{border-color:var(--c);box-shadow:0 14px 50px -14px var(--c)}
-.card.hide{display:none}
-.head{display:flex;align-items:center;gap:14px;position:relative}
-.ic{flex:none;width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:1.8rem;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,transparent),transparent);border:1px solid var(--c)}
-.head h2{margin:0;font-size:1.15rem}
-.head small{color:var(--mute)}
-.no{position:absolute;left:0;top:-6px;font-size:2.6rem;font-weight:800;color:var(--c);opacity:.18}
-.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease;position:relative}
-.card.open .panel{grid-template-rows:1fr}
-.panel>div{overflow:hidden}
-.links{display:flex;flex-direction:column;gap:8px;padding-top:16px}
-.links a{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:12px;color:var(--text);text-decoration:none;background:rgba(255,255,255,.06);border:1px solid transparent;transition:.2s}
-.links a:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);transform:translateX(-4px)}
-.links a span{color:var(--c)}
-.hint{margin-top:14px;font-size:.8rem;color:var(--mute);position:relative}
-.card.empty{opacity:.55}
-.card.empty .hint{display:none}
-.none{padding-top:14px;font-size:.88rem;color:var(--mute)}
-.count{margin-top:12px;font-size:.8rem;color:var(--mute);text-align:center;min-height:1.6em}
-footer{text-align:center;margin-top:40px;color:var(--mute);font-size:.8rem}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{background:var(--ap-bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ap-bg);color:var(--ap-ink);font:16px/1.75 Vazirmatn,Tahoma,sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:is(a,button,input):focus-visible{outline:3px solid var(--ap-c);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.bar{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 0 14px}
+.bar h1{flex:1;margin:0;font-size:23px;font-weight:900;letter-spacing:-.01em}
+.rb{border:0;width:46px;height:46px;border-radius:50%;background:var(--ap-card);display:grid;place-items:center;cursor:pointer}
+.rb svg{width:22px;height:22px}
+.find{position:relative;margin-bottom:18px}
+.find svg{position:absolute;inset-inline-start:16px;top:14px;width:22px;height:22px;color:var(--ap-mute);pointer-events:none}
+.find input{width:100%;height:50px;border-radius:16px;border:2px solid transparent;background:var(--ap-card);padding:0 50px 0 16px;outline:0}
+.find input:focus{border-color:var(--ap-c)}
+.find input::placeholder{color:var(--ap-mute);opacity:1}
+.top{display:grid;gap:14px}
+@media(min-width:860px){.top{grid-template-columns:1.7fr 1fr}.courses{grid-template-columns:1fr 1fr}.co:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* continue */
+.go{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:190px;padding:24px;border-radius:28px;background:var(--ap-c);color:var(--ap-on);text-decoration:none}
+.go p{margin:0;font-weight:600}
+.go strong{display:block;font-size:clamp(23px,5.6vw,33px);font-weight:900;line-height:1.45;text-wrap:balance}
+.go span.b{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--ap-on);color:var(--ap-c);font-weight:800;padding:11px 20px;border-radius:14px}
+.go .b svg{width:18px;height:18px;transform:scaleX(-1)}
+.go .b path{fill:currentColor}
+
+/* week */
+.week{background:var(--ap-card);border-radius:28px;padding:20px 22px}
+.week h2{margin:0;font-size:16px;font-weight:800}
+.week p{margin:0;color:var(--ap-mute);font-size:14px}
+.days{display:flex;gap:6px;align-items:flex-end;height:96px;margin-top:10px}
+.days div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%;font-size:12.5px;color:var(--ap-mute)}
+.days i{width:100%;max-width:26px;min-height:6px;border-radius:7px;background:var(--ap-line)}
+.days .has i{background:var(--ap-c)}
+.days .now{color:var(--ap-ink);font-weight:800}
+
+/* courses */
+.courses{display:grid;gap:14px;margin-top:14px;align-items:start}
+.co{background:var(--ap-card);border-radius:28px;padding:22px 20px 20px;scroll-margin-top:12px;min-width:0}
+.co header{display:flex;align-items:center;gap:13px}
+.co header>svg{flex:none;width:46px;height:46px;padding:10px;border-radius:15px;background:var(--ap-c);color:var(--ap-on)}
+.co h2{margin:0;font-size:18.500px;font-weight:800;line-height:1.5}
+.co header p{margin:0;color:var(--ap-mute);font-size:14px}
+.trail{position:relative;margin:16px 0 4px}
+.trail svg.ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ln path{fill:none;stroke:var(--ap-line);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.ln path.f{stroke:var(--ap-c)}
+.nd{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid var(--ap-line);background:var(--ap-card);font-weight:800;font-size:16px;line-height:1;display:grid;place-items:center;padding:0;cursor:pointer;transition:transform .16s}
+.nd:active{transform:scale(.92)}
+.nd.dn{background:var(--ap-c);border-color:var(--ap-c);color:var(--ap-on)}
+.nd.sel{border-color:var(--ap-c);box-shadow:0 0 0 4px var(--ap-card),0 0 0 7px var(--ap-c)}
+.pick{display:flex;align-items:center;gap:8px;margin-top:12px;min-height:56px}
+.pick h3{flex:1;margin:0;font-size:16px;font-weight:700;line-height:1.6}
+.ck{flex:none;display:inline-flex;align-items:center;gap:7px;border:0;background:none;cursor:pointer;min-height:44px;padding:0 4px;font-size:14px;font-weight:600;color:var(--ap-mute)}
+.ck i{width:24px;height:24px;border-radius:50%;border:2px solid var(--ap-mute);display:grid;place-items:center;color:transparent}
+.ck svg{width:14px;height:14px;stroke-width:3.200}
+.ck[aria-pressed=true]{color:var(--ap-ok)}
+.ck[aria-pressed=true] i{background:var(--ap-ok);border-color:var(--ap-ok);color:var(--ap-card)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.two a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:15px;font-weight:800;text-decoration:none;border:2px solid var(--ap-c);color:var(--ap-c)}
+.two a:first-child{background:var(--ap-c);color:var(--ap-on)}
+.also{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.also a{padding:8px 14px;border-radius:12px;background:var(--ap-soft);text-decoration:none;font-size:14px;font-weight:600}
+.none{margin:18px 4px 0;color:var(--ap-mute);font-size:14.500px}
+/* search results */
+.res{list-style:none;margin:0;padding:6px 18px;background:var(--ap-card);border-radius:22px}
+.res li+li{border-top:1px solid var(--ap-line)}
+.res a{display:block;padding:13px 0;text-decoration:none;font-weight:700}
+.res small{display:block;font-weight:500;color:var(--ap-c);font-size:13.500px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#080a1a"></head>
 <body>
-<canvas id="net"></canvas>
 <div class="wrap">
-  <header>
-    <div class="logo">🧠</div>
-    <h1>فهرست جزوه‌های درسی</h1>
-    <p class="sub">روی هر درس بزنید تا صفحه‌هایش باز شود</p>
-    <div class="search"><input id="q" type="search" placeholder="جستجوی درس…" autocomplete="off"></div>
-  </header>
-  <div class="grid" id="grid"></div>
-  <div class="count" id="count"></div>
-  <footer>کلید‌های ۱ تا ۵ هم درس‌ها را باز می‌کنند</footer>
+ <div class="bar"><h1>ذهن‌نگار</h1><button class="rb" id="tm" type="button"></button></div>
+ <div class="find"><span id="fi"></span><input id="q" type="search" placeholder="جست‌وجوی جلسه یا موضوع" aria-label="جست‌وجوی جلسه یا موضوع" autocomplete="off"></div>
+ <div id="results" aria-live="polite" hidden></div>
+ <main id="main">
+  <div class="top"><div id="cont"></div><section class="week" id="week"></section></div>
+  <div class="courses" id="courses"></div>
+  <p class="none" id="none"></p>
+ </main>
 </div>
+<script src="app/courses.js"></script>
+<script src="app/app.js"></script>
 <script>
-// برای افزودن صفحه‌ی جدید فقط یک ردیف به links اضافه کنید.
-const courses=[
- {t:"روان‌شناسی شناختی پیشرفته",d:"جلسات ۱ تا ۷",i:"🧠",c:"#8fa2ff",links:[
-  ["مرورگر جلسات","Cognitive-Psychology-Sessions-1-6-Explorer.html"],
-  ["درس متحرک (تا جلسهٔ ۷: ادراک و بازی)","Cognitive-Psychology-Animated-Lesson.html"],
-  ["خطاهای شناختی (۳۶ الگو، کلیپ انیمیشنی)","Cognitive-Errors-Animated-Lesson.html"],
-  ["🎬 فیلم خطاهای شناختی (۳۶ صحنه + سناریو)","Cognitive-Errors-Film.html"]]},
- {t:"روان‌شناسی یادگیری",d:"جلسات ۱ تا ۸ + نقد اسکینر",i:"💡",c:"#6fe3ff",links:[
-  ["جزوهٔ مصور","Learning-Psychology-Sessions-1-6-Illustrated.html"],
-  ["📘 خلاصهٔ کتاب (۱۲ فصل)","Learning-Psychology-Book-Summary.html"],
-  ["درس متحرک","Learning-Psychology-Animated-Lesson.html"],
-  ["🎬 کلیپ نقد اسکینر","Skinner-Critique-Clip.html"],
-  ["میزگرد نقد اسکینر","Skinner-Critique-Tribunal.html"],
-  ["🌐 جهان نظریه‌های یادگیری","Learning-Theories-World.html"]]},
- {t:"اختلالات یادگیری",d:"جلسات ۱ تا ۱۲",i:"🧩",c:"#ff9ad5",links:[
-  ["مرورگر جلسات","Learning-Disorders-Sessions-1-8-Explorer.html"],
-  ["درس متحرک","Learning-Disorders-Animated-Lesson.html"],
-  ["نقشهٔ ذهنی تعاملی","Learning-Disorders-MindMaps.html"],
-  ["فلش‌کارت‌های متحرک","Learning-Disorders-Animated-Lesson.html#icards"]]},
- {t:"الگوهای آموزشی",d:"",i:"🎓",c:"#ffd36f",links:[]},
- {t:"روان‌شناسی تحولی دینی",d:"",i:"🌱",c:"#7dffb0",links:[]}
-];
-const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
-const grid=document.getElementById("grid");
-grid.innerHTML=courses.map((c,i)=>`
-<div class="card ${c.links.length?"":"empty"}" style="--c:${c.c}" tabindex="0" role="button" aria-expanded="false" data-i="${i}" data-name="${c.t}">
-  <div class="no">${fa(i+1)}</div>
-  <div class="head"><div class="ic">${c.i}</div><div><h2>${c.t}</h2><small>${c.d||"&nbsp;"}</small></div></div>
-  <div class="panel"><div>${c.links.length
-    ?`<div class="links">${c.links.map(l=>`<a href="${l[1]}">${l[0]}<span>←</span></a>`).join("")}</div>`
-    :`<div class="none">صفحه‌ای برای این درس اضافه نشده است.</div>`}</div></div>
-  <div class="hint">${c.links.length?`${fa(c.links.length)} صفحه · برای باز کردن بزنید`:""}</div>
-</div>`).join("");
-const cards=[...grid.children];
-function toggle(card){
-  const was=card.classList.contains("open");
-  cards.forEach(x=>{x.classList.remove("open");x.setAttribute("aria-expanded","false")});
-  if(!was){card.classList.add("open");card.setAttribute("aria-expanded","true")}
-}
-cards.forEach(card=>{
-  card.addEventListener("click",e=>{if(e.target.closest("a"))return;toggle(card)});
-  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(card)}});
-  card.addEventListener("pointermove",e=>{
-    const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-    card.style.setProperty("--mx",x*100+"%");card.style.setProperty("--my",y*100+"%");
-    card.style.transform=`rotateY(${(x-.5)*-8}deg) rotateX(${(y-.5)*8}deg) translateZ(0)`;
-  });
-  card.addEventListener("pointerleave",()=>card.style.transform="");
-});
-document.addEventListener("keydown",e=>{
-  if(e.target.tagName==="INPUT")return;
-  const n=parseInt(e.key);if(n>=1&&n<=cards.length)toggle(cards[n-1]);
-});
-const q=document.getElementById("q"),cnt=document.getElementById("count");
-q.addEventListener("input",()=>{
-  const v=q.value.trim();let k=0;
-  cards.forEach(c=>{const m=!v||c.dataset.name.includes(v);c.classList.toggle("hide",!m);if(m)k++});
-  cnt.textContent=k?"":"درسی پیدا نشد";
-});
+(()=>{
+const {C,fa,ic,J,day,done,setDone,setTheme}=App,$=s=>document.querySelector(s),root=document.documentElement;
+const live=C.filter(c=>c.read);
+const lh=(c,n)=>c.learn+'#s'+(c.learnMap&&c.learnMap[n]||n);
+const sel={};
+const nextOf=c=>{const d=done(c.id);return c.sessions.findIndex((_,i)=>!d.includes(i+1))+1};
 
-// پس‌زمینه: شبکه‌ی عصبی که به ماوس واکنش نشان می‌دهد
-const cv=document.getElementById("net"),ctx=cv.getContext("2d");
-let W,H,pts=[],mouse={x:-999,y:-999};
-function size(){
-  const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
-  const n=Math.min(90,Math.floor(W*H/16000));
-  pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.8}));
+/* theme */
+const tm=()=>{const k=root.dataset.app==='dark';$('#tm').innerHTML=ic(k?'sun':'moon');$('#tm').setAttribute('aria-label',k?'تم روشن':'تم تاریک')};
+$('#tm').onclick=()=>{setTheme(root.dataset.app==='dark'?'light':'dark');tm()};tm();
+$('#fi').outerHTML=ic('find');
+
+/* continue where the reader stopped */
+function cont(){
+ const a=J('app:last',{}),k=Object.keys(a).filter(k=>live.some(c=>c.id===k)&&a[k].n).sort((x,y)=>a[y].at-a[x].at)[0];
+ const st=live.find(c=>done(c.id).length&&nextOf(c)),c=k?C.find(x=>x.id===k):st||live[0],n=k?a[k].n:nextOf(c)||1,u=k?a[k].u===c.read?c.read+'#s'+n:lh(c,n):lh(c,n);
+ $('#cont').className='app-'+c.id;$('#cont').style.display='grid';
+ $('#cont').innerHTML=`<a class="go" href="${u}"><div><p>${c.t}، جلسهٔ ${fa(n)}</p><strong>${c.sessions[n-1]||c.t}</strong></div><span class="b">${ic('play')}${k||st?'ادامه بده':'شروع کن'}</span></a>`;
 }
-addEventListener("resize",size);size();
-addEventListener("pointermove",e=>{mouse.x=e.clientX;mouse.y=e.clientY});
-const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-function frame(){
-  ctx.clearRect(0,0,W,H);
-  for(const p of pts){
-    if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
-    const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy);
-    if(d<140&&!still){p.x+=dx/d*.8;p.y+=dy/d*.8}
-  }
-  for(let i=0;i<pts.length;i++){
-    const a=pts[i];
-    for(let j=i+1;j<pts.length;j++){
-      const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
-      if(d<130){ctx.strokeStyle=`rgba(143,162,255,${(1-d/130)*.35})`;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
-    }
-    const m=Math.hypot(a.x-mouse.x,a.y-mouse.y);
-    if(m<170){ctx.strokeStyle=`rgba(224,139,255,${(1-m/170)*.6})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke()}
-    ctx.fillStyle="rgba(190,200,255,.8)";ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,7);ctx.fill();
-  }
-  if(!still)requestAnimationFrame(frame)
+/* minutes studied in the last seven days, today on the left end of the row */
+function week(){
+ const d=J('app:days',{}),nm=['ی','د','س','چ','پ','ج','ش'],v=[...Array(7)].map((_,i)=>({m:Math.round((d[day(i-6)]||0)/60),w:nm[(new Date().getDay()+i-6+7)%7]}));
+ const sum=v.reduce((s,x)=>s+x.m,0),mx=Math.max(20,...v.map(x=>x.m));
+ $('#week').innerHTML=`<h2>${sum?`${fa(sum)} دقیقه مطالعه در این هفته`:'هفتهٔ شما'}</h2><p>${sum?`${fa(v.filter(x=>x.m).length)} روز از ۷ روز`:'با اولین مطالعه، دقیقه‌ها این‌جا ثبت می‌شود.'}</p>${sum?`<div class="days" role="img" aria-label="${v.map(x=>x.w+' '+fa(x.m)+' دقیقه').join('، ')}">${v.map((x,i)=>`<div class="${x.m?'has':''} ${i===6?'now':''}"><i style="height:${x.m?Math.max(10,x.m/mx*64):6}px"></i>${x.w}</div>`).join('')}</div>`:''}`;
 }
-frame();
+/* the trail: sessions on a path that turns back at each row, filled as they are read */
+function trail(c,el){
+ const N=c.sessions.length,w=el.clientWidth||300,d=done(c.id),per=Math.max(4,Math.min(N,Math.floor((w-50)/58)+1)),row=66,x0=25,gap=(w-50)/(per-1);
+ const pt=i=>{const r=Math.floor(i/per),k=i%per,q=r%2?per-1-k:k;return[w-x0-q*gap,27+r*row]};
+ const seg=(a,b)=>{const[p,q]=[pt(a),pt(b)];if(p[1]===q[1])return`L${q[0]} ${q[1]}`;const s=p[0]<w/2?-1:1;return`C${p[0]+s*26} ${p[1]} ${q[0]+s*26} ${q[1]} ${q[0]} ${q[1]}`};
+ const path=m=>{let s=`M${pt(0).join(' ')}`;for(let i=1;i<=m;i++)s+=seg(i-1,i);return s};
+ let run=0;while(d.includes(run+1))run++;
+ el.style.height=27*2+(Math.ceil(N/per)-1)*row+'px';
+ el.innerHTML=`<svg class="ln" aria-hidden="true"><path d="${path(N-1)}"/>${run>1?`<path class="f" d="${path(run-1)}"/>`:''}</svg>`+c.sessions.map((t,i)=>{const[x,y]=pt(i),k=d.includes(i+1);return`<button type="button" class="nd ${k?'dn':''} ${sel[c.id]===i+1?'sel':''}" style="left:${x}px;top:${y}px" data-n="${i+1}" aria-pressed="${sel[c.id]===i+1}" aria-label="جلسهٔ ${fa(i+1)}: ${t}${k?'، خوانده شده':''}">${fa(i+1)}</button>`}).join('');
+}
+function course(c){
+ const el=$('#c-'+c.id),n=sel[c.id]||(sel[c.id]=nextOf(c)||1),d=done(c.id);
+ el.querySelector('.st').textContent=d.length?`${fa(d.length)} جلسه از ${fa(c.sessions.length)} را خوانده‌اید`:`${fa(c.sessions.length)} جلسه`;
+ trail(c,el.querySelector('.trail'));
+ el.querySelector('.pk').innerHTML=`<div class="pick"><h3>جلسهٔ ${fa(n)}: ${c.sessions[n-1]}</h3><button type="button" class="ck" aria-pressed="${d.includes(n)}"><i>${ic('ok')}</i>خواندم</button></div><div class="two"><a href="${lh(c,n)}">درس متحرک</a><a href="${c.read}#s${n}">جزوه</a></div>`;
+}
+$('#courses').innerHTML=live.map(c=>`<section class="co app-${c.id}" id="c-${c.id}"><header>${ic(c.icon)}<div><h2>${c.t}</h2><p class="st"></p></div></header><div class="trail"></div><div class="pk"></div><div class="also"><a href="${c.quiz}">آزمون</a>${c.more.map(m=>`<a href="${m[1]}">${m[0]}</a>`).join('')}</div></section>`).join('');
+const draw=()=>{cont();week();live.forEach(course)};draw();
+$('#courses').addEventListener('click',e=>{
+ const s=e.target.closest('.co');if(!s)return;const c=C.find(x=>'c-'+x.id===s.id),b=e.target.closest('.nd'),k=e.target.closest('.ck');
+ if(b){sel[c.id]=+b.dataset.n;course(c);s.querySelector('.nd.sel').focus({preventScroll:true})}
+ if(k){const n=sel[c.id];setDone(c.id,n,!done(c.id).includes(n));course(c);s.querySelector('.ck').focus({preventScroll:true})}
+});
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;live.forEach(course)}});
+addEventListener('pageshow',e=>{if(e.persisted)draw()});
+const empty=C.filter(c=>!c.read);$('#none').textContent=empty.length?'هنوز جزوه‌ای ندارند: '+empty.map(c=>c.t).join('، '):'';
+
+/* search */
+const norm=s=>s.replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[أإآ]/g,'ا').replace(/ة|ۀ/g,'ه').replace(/[\u200c\u064b-\u0654\s]/g,'');
+const items=live.flatMap(c=>[...c.sessions.map((t,i)=>[c,`جلسهٔ ${fa(i+1)}: ${t}`,lh(c,i+1)]),[c,'آزمون',c.quiz],...c.more.map(m=>[c,...m])]);
+$('#q').addEventListener('input',e=>{const v=norm(e.target.value),r=$('#results');r.hidden=!v;$('#main').hidden=!!v;if(!v)return live.forEach(course);
+ const f=items.filter(x=>norm(x[1]+x[0].t).includes(v)).slice(0,20);
+ r.innerHTML=f.length?`<ul class="res">${f.map(x=>`<li class="app-${x[0].id}"><a href="${x[2]}">${x[1]}<small>${x[0].t}</small></a></li>`).join('')}</ul>`:'<p class="none">چیزی با این عبارت پیدا نشد. نام یک نظریه، آزمون یا جلسه را بنویسید.</p>'});
+
+/* dock */
+const dk=document.createElement('nav');dk.className='app-dock';dk.setAttribute('aria-label','درس‌ها');
+dk.innerHTML=`<a href="#" class="app-on" aria-current="page">${ic('home')}<span>خانه</span></a>`+live.map(c=>`<a href="#c-${c.id}">${ic(c.icon)}<span>${c.s}</span></a>`).join('');
+dk.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();if($('#q').value){$('#q').value='';$('#q').dispatchEvent(new Event('input'))}
+ const h=a.getAttribute('href');h==='#'?scrollTo({top:0,behavior:'smooth'}):$(h).scrollIntoView()});
+document.body.appendChild(dk);
+})();
 </script>
 <script src="assets/js/pwa-install.js" defer></script></body>
 </html>
