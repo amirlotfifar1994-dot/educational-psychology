@@ -10,7 +10,7 @@ window.COURSES=[
   sessions:['هوش، یادگیری و رشد مغز','زبان، شبیه‌سازی و شناخت','کاربردهای علوم شناختی و استرس','روش‌های اندازه‌گیری و تصویربرداری مغز','سلول‌ها و امواج مغز','ادراک و خطاهای ادراکی','پایان ادراک و مقدمهٔ بازی']},
  {id:'lrn',t:'روان‌شناسی یادگیری',s:'یادگیری',icon:'bulb',
   read:'Learning-Psychology-Sessions-1-6-Illustrated.html',learn:'Learning-Psychology-Animated-Lesson.html',quiz:'Learning-Psychology-Animated-Lesson.html#quiz',
-  more:[['کلیپ نقد اسکینر','Skinner-Critique-Clip.html'],['میزگرد نقد اسکینر','Skinner-Critique-Tribunal.html'],['جهان نظریه‌های یادگیری','Learning-Theories-World.html']],
+  more:[['خلاصهٔ کتاب (۱۲ فصل)','Learning-Psychology-Book-Summary.html'],['کلیپ نقد اسکینر','Skinner-Critique-Clip.html'],['میزگرد نقد اسکینر','Skinner-Critique-Tribunal.html'],['جهان نظریه‌های یادگیری','Learning-Theories-World.html']],
   sessions:['جایگاه یادگیری و تعریف آن','پیاژه، نظریه‌ها و روش پژوهش','تاریخچه، انتقال و حافظه','مکاتب نخست و ثورندایک','تجدیدنظر ثورندایک و ورود به اسکینر','شرطی‌سازی کنشگر اسکینر','برنامه‌های تقویت در نظریهٔ اسکینر','تولمن و رفتارگرایی هدفمند']},
  {id:'ld',t:'اختلالات یادگیری',s:'اختلالات',icon:'puzzle',
   read:'Learning-Disorders-Sessions-1-8-Explorer.html',learn:'Learning-Disorders-Animated-Lesson.html',quiz:'Learning-Disorders-Animated-Lesson.html#quiz',
