@@ -1,5 +1,5 @@
 /* LDCards — native text flashcards (HTML/CSS 3D flip), no images.
-   LDCards.mount(host, {data:'ld-data/cards.json', session:0|1..9, chips:true}) */
+   LDCards.mount(host, {data:'ld-data/cards.json', session:0|1..12, chips:true}) */
 (function (G) {
   'use strict';
   var ACC = ['#8b5cf6', '#0ea5c6', '#ec4899', '#14b8a6', '#d99a00', '#3b82f6', '#d946a0', '#16a34a', '#f97316'];
@@ -122,7 +122,7 @@
       var h = '<div class="c-bar">';
       if (opts.chips) {
         h += '<button type="button" data-s="0" class="' + (st.ses === 0 ? 'on' : '') + '">همه</button>';
-        for (var i = 1; i <= 9; i++) h += '<button type="button" data-s="' + i + '" class="' + (st.ses === i ? 'on' : '') + '">جلسهٔ ' + fa(i) + '</button>';
+        for (var i = 1, mx = Math.max.apply(null, DATA.map(function (c) { return Math.max.apply(null, c.s); })); i <= mx; i++) h += '<button type="button" data-s="' + i + '" class="' + (st.ses === i ? 'on' : '') + '">جلسهٔ ' + fa(i) + '</button>';
       }
       h += '<span class="sp"></span><span class="c-cnt">' + fa(shown.length) + ' کارت · بلدم: ' + fa(gotN) + '</span>' +
         '<button type="button" data-a="only" class="' + (st.only ? 'on' : '') + '">فقط بلد نبودن‌ها</button>' +
