@@ -127,3 +127,28 @@ article .st{list-style:none;padding:0;margin:12px 0;max-width:none;display:grid;
 :root[data-motion=off] .st.go li,:root[data-motion=off] details[open] p{animation:none}
 @media print{.scn{display:none}}
 .mv{min-height:44px;margin-top:10px;padding:6px 16px;border-radius:14px;border:2px solid var(--c);background:none;color:var(--c);font-weight:700;font-size:15px;cursor:pointer}
+
+/* art: richer scenes */
+.scn{height:clamp(170px,30vw,270px);border-radius:28px}
+.scn text{font-size:15px}
+.zm{transform-origin:400px 240px!important}
+.scn .ln{fill:none;stroke:#8d7fd6;stroke-width:4;stroke-dasharray:2 11;stroke-linecap:round}
+.ey{transform-box:fill-box;transform-origin:50% 50%;animation:ey 4.6s infinite}@keyframes ey{0%,93%,100%{transform:none}96.5%{transform:scaleY(.08)}}
+.hh{transform-origin:0 14px;animation:hh 3.8s ease-in-out infinite alternate}@keyframes hh{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.scn .sw{transform-box:fill-box;transform-origin:50% 100%;animation:hh 2.4s ease-in-out infinite alternate}
+.scn .cl{animation:cl 18s ease-in-out var(--d,0s) infinite alternate}@keyframes cl{from{transform:translateX(-34px)}to{transform:translateX(34px)}}
+.scn .sm{animation:sm 7s ease-in-out var(--d,0s) infinite alternate}@keyframes sm{from{transform:translate(-18px,5px)}to{transform:translate(22px,-6px)}}
+.tl{transform-origin:-2px 0;animation:tl .5s ease-in-out infinite alternate}@keyframes tl{from{transform:scaleX(1)}to{transform:scaleX(.55)}}
+.bu{animation:bu 4s ease-in var(--d) infinite both}@keyframes bu{0%{transform:translateY(20px);opacity:0}20%{opacity:.9}100%{transform:translateY(-118px);opacity:0}}
+:root[data-motion=off] :is(.ey,.hh,.tl,.bu,.sw,.cl,.sm){animation:none}
+.dg{background:none;color:inherit;border-radius:0;overflow:visible;max-width:480px;margin:14px auto 16px}
+.dg svg{aspect-ratio:auto;overflow:visible}
+.dg text{font-family:Vazirmatn,Tahoma,sans-serif;font-weight:600;text-anchor:middle;fill:var(--ap-ink)}
+.dg .b{font-weight:800}.dg .on{fill:var(--ap-card)}.dg .mu{fill:var(--ap-mute)}
+.dg figcaption{color:var(--ap-mute);font-weight:500;font-size:14px;line-height:1.75;padding-top:8px}
+.dg .fl{stroke-dasharray:10 9;animation:dfl 1s linear infinite}@keyframes dfl{to{stroke-dashoffset:-19}}
+.dg .in{transform-box:fill-box;transform-origin:50% 50%}
+:root[data-motion=on] .dg:not(.go) .in{opacity:0}
+.dg.go .in{animation:din .6s cubic-bezier(.2,1.3,.4,1) var(--d) both}@keyframes din{from{opacity:0;transform:scale(.72)}}
+:root[data-motion=off] .dg *{animation:none!important}
+@media print{.dg .in{opacity:1!important}}
