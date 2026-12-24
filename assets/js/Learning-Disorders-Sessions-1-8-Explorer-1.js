@@ -398,6 +398,26 @@ drawReview();
   }
   return result;
  }
+ /* متن جزوه ویرایش می‌شود؛ جای هر هایلایت با جملهٔ ذخیره‌شده‌اش تطبیق داده می‌شود. */
+ const plain=t=>t.replace(/[^\p{L}\p{N}]/gu,'');
+ const flatCache=new Map();
+ function flat(topic){
+  if(!flatCache.has(topic)){
+   const raw=pieces(byTopic.get(topic)).map(p=>p.node.data).join(''),map=[];let text='';
+   for(let i=0;i<raw.length;i++)if(plain(raw[i])){text+=raw[i];map.push(i);}
+   flatCache.set(topic,{raw,text,map});
+  }
+  return flatCache.get(topic);
+ }
+ for(const item of stored){
+  const want=plain(item.quote);if(!want)continue;
+  const {raw,text,map}=flat(item.topic);
+  if(plain(raw.slice(item.start,item.end))===want)continue;
+  let best=-1;
+  for(let at=text.indexOf(want);at>=0;at=text.indexOf(want,at+1))
+   if(best<0||Math.abs(map[at]-item.start)<Math.abs(map[best]-item.start))best=at;
+  if(best>=0){item.start=map[best];item.end=map[best+want.length-1]+1;}
+ }
  function rangeFor(item, nodes){
   const first=nodes.find(n=>item.start<n.end),last=nodes.find(n=>item.end<=n.end);
   if(!first||!last||item.start<first.offset||item.end<=last.offset)return null;
